@@ -50,6 +50,24 @@
       --nav-pill-border: rgba(255, 255, 255, 0.12);
       --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.35);
       --shadow-card-hover: 0 18px 38px rgba(59, 130, 246, 0.2);
+
+      /* Warna Kartu ID & Tali Lanyard (Dark Mode) */
+      --strap-bg: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      --strap-border: rgba(255, 255, 255, 0.14);
+      --strap-text: #e2e8f0;
+      --badge-front-bg: linear-gradient(155deg, #0f172a 0%, #17233c 100%);
+      --badge-back-bg: linear-gradient(155deg, #090e1c 0%, #111827 100%);
+      --badge-border: rgba(255, 255, 255, 0.16);
+      --badge-slot-bg: #334155;
+      --badge-pill-bg: #2563eb;
+      --badge-pill-text: #ffffff;
+      --badge-year-text: #94a3b8;
+      --badge-headline: #ffffff;
+      --badge-ribbon-bg: #1e293b;
+      --badge-ribbon-border: rgba(255, 255, 255, 0.12);
+      --badge-ribbon-text: #f8fafc;
+      --badge-bottom-border: rgba(255, 255, 255, 0.1);
+      --badge-bottom-text: #cbd5e1;
     }
 
     [data-theme="light"] {
@@ -73,6 +91,24 @@
       --nav-pill-border: rgba(15, 23, 42, 0.1);
       --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
       --shadow-card-hover: 0 16px 34px rgba(37, 99, 235, 0.12);
+
+      /* Warna Kartu ID & Tali Lanyard (Light Mode) */
+      --strap-bg: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 100%);
+      --strap-border: #cbd5e1;
+      --strap-text: #0f172a;
+      --badge-front-bg: linear-gradient(155deg, #ffffff 0%, #f8fafc 100%);
+      --badge-back-bg: linear-gradient(155deg, #f1f5f9 0%, #e2e8f0 100%);
+      --badge-border: rgba(15, 23, 42, 0.12);
+      --badge-slot-bg: #cbd5e1;
+      --badge-pill-bg: #0f172a;
+      --badge-pill-text: #ffffff;
+      --badge-year-text: #64748b;
+      --badge-headline: #0f172a;
+      --badge-ribbon-bg: #0f172a;
+      --badge-ribbon-border: transparent;
+      --badge-ribbon-text: #ffffff;
+      --badge-bottom-border: #e2e8f0;
+      --badge-bottom-text: #334155;
     }
 
     html {
@@ -136,7 +172,7 @@
       border: 1px solid var(--nav-pill-border);
       padding: 7px 10px;
       border-radius: 999px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
       transition: all 0.3s ease;
     }
 
@@ -186,7 +222,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(128, 128, 128, 0.08);
       border: 1px solid var(--nav-pill-border);
       border-radius: 999px;
       padding: 3px;
@@ -223,7 +259,7 @@
       height: 34px;
       border-radius: 50%;
       border: none;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(128, 128, 128, 0.12);
       color: var(--text-heading);
       align-items: center;
       justify-content: center;
@@ -285,7 +321,6 @@
       z-index: 3;
     }
 
-    /* Left Typography - Proporsi Rapi & Estetik */
     .hero-greeting {
       font-size: clamp(1.65rem, 2.6vw, 2.25rem);
       font-weight: 800;
@@ -340,7 +375,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.38);
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
       transition: all 0.25s ease;
     }
 
@@ -348,11 +383,11 @@
       background: var(--primary-blue-hover);
       color: #ffffff;
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(59, 130, 246, 0.5);
+      box-shadow: 0 12px 28px rgba(59, 130, 246, 0.45);
     }
 
     .btn-lanyard-secondary {
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--pill-bg);
       border: 1px solid var(--card-border);
       color: var(--text-heading);
       font-size: 13.5px;
@@ -368,9 +403,8 @@
     }
 
     .btn-lanyard-secondary:hover {
-      background: rgba(255, 255, 255, 0.12);
       border-color: var(--accent-sky);
-      color: var(--text-heading);
+      color: var(--primary-blue);
       transform: translateY(-2px);
     }
 
@@ -393,7 +427,7 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--pill-bg);
       border: 1px solid var(--card-border);
       color: var(--text-muted);
       display: inline-flex;
@@ -412,19 +446,18 @@
     }
 
     /* ==========================================================
-       INTERACTIVE 3D SPRING LANYARD ID CARD (TERHUBUNG PRESISI)
+       INTERACTIVE 3D SPRING LANYARD ID CARD (ADAPTIF LIGHT & DARK)
        ========================================================== */
     .lanyard-stage {
       position: relative;
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      min-height: 490px;
+      min-height: 460px;
       perspective: 1200px;
       touch-action: none;
     }
 
-    /* Tali Lanyard yang menempel presisi dari atas layar ke klip */
     .lanyard-strap-dynamic {
       position: absolute;
       top: -210px;
@@ -432,17 +465,18 @@
       width: 28px;
       height: 242px;
       margin-left: -14px;
-      background: linear-gradient(180deg, #cbd5e1 0%, #f8fafc 100%);
-      border-left: 1px solid #cbd5e1;
-      border-right: 1px solid #cbd5e1;
+      background: var(--strap-bg);
+      border-left: 1px solid var(--strap-border);
+      border-right: 1px solid var(--strap-border);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
       transform-origin: 50% 0%;
       z-index: 2;
       pointer-events: none;
       will-change: transform;
+      transition: background 0.35s ease, border-color 0.35s ease;
     }
 
     .lanyard-strap-text {
@@ -451,13 +485,13 @@
       font-size: 7.5px;
       font-weight: 800;
       letter-spacing: 0.14em;
-      color: #0f172a;
+      color: var(--strap-text);
       text-transform: uppercase;
       white-space: nowrap;
       padding-top: 50px;
+      transition: color 0.35s ease;
     }
 
-    /* Rig Kartu 3D - Hanya aktif saat ditarik kursor */
     .lanyard-rig {
       position: relative;
       margin-top: 26px;
@@ -509,38 +543,43 @@
       -webkit-backface-visibility: hidden;
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 28px 55px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.65) inset;
+      border: 1px solid var(--badge-border);
+      box-shadow: 0 26px 52px rgba(0, 0, 0, 0.45);
+      transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+    }
+
+    [data-theme="light"] .id-badge-face {
+      box-shadow: 0 22px 45px rgba(15, 23, 42, 0.16);
     }
 
     .id-badge-front {
-      background: #f8fafc;
+      background: var(--badge-front-bg);
       padding: 16px 16px 14px 16px;
-      color: #0f172a;
+      color: var(--badge-headline);
     }
 
     .id-badge-glare {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.45), transparent 65%);
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.4), transparent 65%);
       opacity: 0;
       pointer-events: none;
       mix-blend-mode: overlay;
     }
 
     .id-badge-back {
-      background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
-      color: #f8fafc;
+      background: var(--badge-back-bg);
+      color: var(--text-heading);
       transform: rotateY(180deg);
       padding: 22px 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
     .id-back-header {
       text-align: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid var(--badge-bottom-border);
       padding-bottom: 12px;
     }
 
@@ -548,13 +587,13 @@
       font-size: 13px;
       font-weight: 800;
       letter-spacing: 0.08em;
-      color: #60a5fa;
+      color: var(--primary-blue);
       margin: 0 0 4px 0;
     }
 
     .id-back-header span {
       font-size: 10px;
-      color: #94a3b8;
+      color: var(--text-muted);
     }
 
     .id-back-specs {
@@ -563,32 +602,33 @@
       margin: 0;
       font-size: 11px;
       line-height: 1.7;
-      color: #cbd5e1;
+      color: var(--text-body);
     }
 
     .id-back-specs li strong {
-      color: #ffffff;
+      color: var(--text-heading);
     }
 
     .id-back-barcode {
       text-align: center;
       padding-top: 10px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.2);
+      border-top: 1px dashed var(--badge-bottom-border);
     }
 
     .barcode-bars {
       height: 28px;
       background: repeating-linear-gradient(
         90deg,
-        #f8fafc 0px,
-        #f8fafc 2px,
+        currentColor 0px,
+        currentColor 2px,
         transparent 2px,
         transparent 5px,
-        #f8fafc 5px,
-        #f8fafc 9px,
+        currentColor 5px,
+        currentColor 9px,
         transparent 9px,
         transparent 11px
       );
+      color: var(--text-heading);
       opacity: 0.85;
       margin-bottom: 6px;
     }
@@ -596,16 +636,17 @@
     .id-back-barcode small {
       font-size: 9px;
       letter-spacing: 0.2em;
-      color: #94a3b8;
+      color: var(--text-muted);
     }
 
     .id-badge-slot {
       width: 42px;
       height: 6px;
-      background: #cbd5e1;
+      background: var(--badge-slot-bg);
       border-radius: 99px;
       margin: 0 auto 12px auto;
       box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+      transition: background 0.35s ease;
     }
 
     .id-badge-top-row {
@@ -616,29 +657,31 @@
     }
 
     .id-degree-pill {
-      background: #0f172a;
-      color: #ffffff;
+      background: var(--badge-pill-bg);
+      color: var(--badge-pill-text);
       font-size: 8.5px;
       font-weight: 800;
       padding: 3px 9px;
       border-radius: 4px;
       letter-spacing: 0.06em;
+      transition: background 0.35s ease;
     }
 
     .id-year-code {
       font-size: 9px;
       font-weight: 700;
-      color: #64748b;
+      color: var(--badge-year-text);
     }
 
     .id-role-headline {
       font-size: 20px;
       font-weight: 900;
-      color: #0f172a;
+      color: var(--badge-headline);
       letter-spacing: -0.03em;
       line-height: 1.05;
       margin-bottom: 8px;
       text-transform: uppercase;
+      transition: color 0.35s ease;
     }
 
     .id-photo-frame {
@@ -675,8 +718,9 @@
     }
 
     .id-name-ribbon {
-      background: #0f172a;
-      color: #ffffff;
+      background: var(--badge-ribbon-bg);
+      border: 1px solid var(--badge-ribbon-border);
+      color: var(--badge-ribbon-text);
       font-size: 9.5px;
       font-weight: 800;
       letter-spacing: 0.05em;
@@ -685,42 +729,29 @@
       border-radius: 4px;
       margin-bottom: 8px;
       text-transform: uppercase;
+      transition: background 0.35s ease, color 0.35s ease;
     }
 
     .id-card-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--badge-bottom-border);
       padding-top: 7px;
+      transition: border-color 0.35s ease;
     }
 
     .id-card-bottom span {
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.08em;
-      color: #334155;
+      color: var(--badge-bottom-text);
+      transition: color 0.35s ease;
     }
 
     .id-card-bottom i {
-      color: #2563eb;
+      color: var(--primary-blue);
       font-size: 13px;
-    }
-
-    .lanyard-hint {
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 11px;
-      color: var(--text-muted);
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--card-border);
-      padding: 5px 14px;
-      border-radius: 999px;
-      white-space: nowrap;
-      pointer-events: none;
-      z-index: 10;
     }
 
     @media (max-width: 991px) {
@@ -739,7 +770,7 @@
       }
       .lanyard-stage {
         margin-top: 30px;
-        min-height: 440px;
+        min-height: 410px;
       }
       .lanyard-strap-dynamic {
         top: -95px;
@@ -1378,7 +1409,7 @@
             </div>
           </div>
 
-          <!-- Kolom Kanan: ID Card 3D Interaktif (Tersambung Presisi & Hanya Bergerak Saat Ditarik/Diklik) -->
+          <!-- Kolom Kanan: ID Card 3D Interaktif (Adaptif Dark & Light Mode) -->
           <div class="col-lg-5" data-aos="zoom-in" data-aos-delay="200">
             <div class="lanyard-stage" id="lanyard-stage">
               <!-- Tali Lanyard yang menempel presisi ke klip -->
@@ -1439,8 +1470,6 @@
                   </div>
                 </div>
               </div>
-
-              <div class="lanyard-hint"><i class="bi bi-hand-index-thumb"></i> Tarik atau klik kartu untuk memutar 3D</div>
             </div>
           </div>
 
@@ -2114,7 +2143,7 @@
       window.addEventListener('resize', resizeCanvas);
     })();
 
-    // 2. Interactive 3D Spring Lanyard Physics (Tali Tersambung Presisi & Hanya Bergerak Saat Ditarik/Diklik)
+    // 2. Interactive 3D Spring Lanyard Physics
     (function init3DLanyard() {
       const rig = document.getElementById('lanyard-rig');
       const strap = document.getElementById('lanyard-strap');
@@ -2252,7 +2281,7 @@
         if (glare) {
           const glareX = 50 + (rotY % 180) * 0.35;
           const glareY = 50 - rotX * 1.2;
-          glare.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.5), transparent 65%)`;
+          glare.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.45), transparent 65%)`;
           glare.style.opacity = Math.min(0.75, (Math.abs(posX) + Math.abs(posY) + Math.abs(velRotY) * 3) / 150);
         }
 
