@@ -87,7 +87,6 @@
       transition: background-color 0.35s ease, color 0.35s ease;
     }
 
-    /* Sembunyikan sidebar & preloader bawaan */
     .header,
     #preloader {
       display: none !important;
@@ -112,7 +111,7 @@
     }
 
     /* ==========================================================
-       FLOATING CENTER PILL NAVBAR (SEPERTI REFERENSI)
+       FLOATING CENTER PILL NAVBAR
        ========================================================== */
     .floating-nav-wrapper {
       position: fixed;
@@ -260,7 +259,7 @@
     }
 
     /* ==========================================================
-       HERO SECTION DENGAN STARFIELD & LANYARD ID CARD GANTUNG
+       HERO SECTION DENGAN STARFIELD & 3D LANYARD ID CARD
        ========================================================== */
     .lanyard-hero {
       position: relative;
@@ -272,7 +271,6 @@
       padding: 120px 0 80px 0 !important;
     }
 
-    /* Starfield Particles Canvas */
     #starfield-canvas {
       position: absolute;
       inset: 0;
@@ -287,7 +285,6 @@
       z-index: 3;
     }
 
-    /* Left Typography (Persis Struktur Referensi) */
     .hero-greeting {
       font-size: clamp(2rem, 3.6vw, 3.1rem);
       font-weight: 800;
@@ -374,7 +371,6 @@
       transform: translateY(-2px);
     }
 
-    /* Find Me Strip */
     .find-me-row {
       display: flex;
       align-items: center;
@@ -413,49 +409,37 @@
     }
 
     /* ==========================================================
-       INTERACTIVE HANGING LANYARD ID CARD (SISI KANAN)
+       INTERACTIVE 3D SPRING LANYARD ID CARD (DRAGGABLE + 3D FLIP)
        ========================================================== */
-    @keyframes swingPendulum {
-      0%, 100% { transform: rotate(-5.5deg); }
-      50% { transform: rotate(-1.5deg); }
-    }
-
     .lanyard-stage {
       position: relative;
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      min-height: 460px;
+      min-height: 480px;
+      perspective: 1200px;
+      touch-action: none;
     }
 
-    .lanyard-rig {
-      position: relative;
-      transform-origin: 50% -180px;
-      animation: swingPendulum 5.5s ease-in-out infinite;
-      cursor: grab;
-      user-select: none;
-      transition: transform 0.15s ease-out;
-    }
-
-    .lanyard-rig:active {
-      cursor: grabbing;
-      animation-play-state: paused;
-    }
-
-    /* Tali Lanyard Vertikal */
-    .lanyard-strap {
+    /* Tali Lanyard Dinamis (ikut tertarik & miring mengikuti kartu) */
+    .lanyard-strap-dynamic {
+      position: absolute;
+      top: -190px;
+      left: 50%;
       width: 30px;
-      height: 210px;
-      margin: -185px auto 0 auto;
-      background: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 100%);
+      height: 225px;
+      margin-left: -15px;
+      background: linear-gradient(180deg, #cbd5e1 0%, #f8fafc 100%);
       border-left: 1px solid #cbd5e1;
       border-right: 1px solid #cbd5e1;
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-      position: relative;
+      transform-origin: 50% 0%;
       z-index: 2;
+      pointer-events: none;
+      will-change: transform;
     }
 
     .lanyard-strap-text {
@@ -467,14 +451,30 @@
       color: #0f172a;
       text-transform: uppercase;
       white-space: nowrap;
-      padding-top: 45px;
+      padding-top: 40px;
+    }
+
+    /* Rig Kartu 3D yang bisa ditarik & diputar */
+    .lanyard-rig {
+      position: relative;
+      margin-top: 25px;
+      transform-style: preserve-3d;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      z-index: 4;
+      will-change: transform;
+    }
+
+    .lanyard-rig.is-dragging {
+      cursor: grabbing;
     }
 
     /* Pengait Besi & Klip Hitam */
     .lanyard-clasp-metal {
       width: 14px;
       height: 18px;
-      margin: -2px auto 0 auto;
+      margin: 0 auto;
       background: linear-gradient(90deg, #94a3b8, #f1f5f9, #64748b);
       border-radius: 4px;
       position: relative;
@@ -487,25 +487,121 @@
       margin: -3px auto -6px auto;
       background: #0f172a;
       border-radius: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       position: relative;
       z-index: 4;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
     }
 
-    /* Kartu ID Putih Tegak */
-    .id-badge-card {
-      width: 245px;
-      background: #f8fafc;
-      border-radius: 16px;
-      padding: 16px 16px 14px 16px;
-      box-shadow: 0 28px 55px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+    /* Wrapper 3D Depan & Belakang Kartu */
+    .id-badge-3d-body {
       position: relative;
+      width: 250px;
+      height: 365px;
+      transform-style: preserve-3d;
+    }
+
+    .id-badge-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
       overflow: hidden;
+      box-shadow: 0 28px 55px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.65) inset;
+    }
+
+    /* Sisi Depan Kartu */
+    .id-badge-front {
+      background: #f8fafc;
+      padding: 16px 16px 14px 16px;
       color: #0f172a;
     }
 
-    /* Lubang Slot ID Card */
+    /* Kilau Cahaya Dinamis (Holographic Glare) */
+    .id-badge-glare {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.45), transparent 65%);
+      opacity: 0;
+      pointer-events: none;
+      mix-blend-mode: overlay;
+      transition: opacity 0.2s ease;
+    }
+
+    /* Sisi Belakang Kartu (Terlihat saat diputar 3D) */
+    .id-badge-back {
+      background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      transform: rotateY(180deg);
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .id-back-header {
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 12px;
+    }
+
+    .id-back-header h5 {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #60a5fa;
+      margin: 0 0 4px 0;
+    }
+
+    .id-back-header span {
+      font-size: 10px;
+      color: #94a3b8;
+    }
+
+    .id-back-specs {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.7;
+      color: #cbd5e1;
+    }
+
+    .id-back-specs li strong {
+      color: #ffffff;
+    }
+
+    .id-back-barcode {
+      text-align: center;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.2);
+    }
+
+    .barcode-bars {
+      height: 28px;
+      background: repeating-linear-gradient(
+        90deg,
+        #f8fafc 0px,
+        #f8fafc 2px,
+        transparent 2px,
+        transparent 5px,
+        #f8fafc 5px,
+        #f8fafc 9px,
+        transparent 9px,
+        transparent 11px
+      );
+      opacity: 0.85;
+      margin-bottom: 6px;
+    }
+
+    .id-back-barcode small {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: #94a3b8;
+    }
+
     .id-badge-slot {
       width: 42px;
       height: 6px;
@@ -515,7 +611,6 @@
       box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
     }
 
-    /* Header Pill Hitam di Kartu */
     .id-badge-top-row {
       display: flex;
       align-items: center;
@@ -539,7 +634,6 @@
       color: #64748b;
     }
 
-    /* Judul Profesi Besar di Kartu */
     .id-role-headline {
       font-size: 20px;
       font-weight: 900;
@@ -550,7 +644,6 @@
       text-transform: uppercase;
     }
 
-    /* Area Foto Profil di Kartu */
     .id-photo-frame {
       position: relative;
       width: 100%;
@@ -559,6 +652,7 @@
       overflow: hidden;
       background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 100%);
       margin-bottom: 10px;
+      pointer-events: none;
     }
 
     .id-photo-frame img {
@@ -566,13 +660,13 @@
       height: 100%;
       object-fit: cover;
       object-position: center 12%;
+      pointer-events: none;
     }
 
-    /* Stiker Dekorasi Kecil di Kartu (Mirip Referensi) */
     .id-sticker-badge {
       position: absolute;
       right: 8px;
-      bottom: 34px;
+      bottom: 10px;
       background: #2563eb;
       color: #ffffff;
       font-size: 8px;
@@ -583,7 +677,6 @@
       box-shadow: 0 4px 10px rgba(37, 99, 235, 0.4);
     }
 
-    /* Strip Nama Hitam & Footer Portofolio */
     .id-name-ribbon {
       background: #0f172a;
       color: #ffffff;
@@ -617,6 +710,21 @@
       font-size: 13px;
     }
 
+    .lanyard-hint {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
     @media (max-width: 991px) {
       .lanyard-hero {
         padding-top: 105px !important;
@@ -632,16 +740,16 @@
       }
       .lanyard-stage {
         margin-top: 30px;
-        min-height: 410px;
+        min-height: 440px;
       }
-      .lanyard-strap {
-        height: 110px;
-        margin-top: -60px;
+      .lanyard-strap-dynamic {
+        top: -95px;
+        height: 130px;
       }
     }
 
     /* ==========================================================
-       SECTIONS & CARDS STYLING (KONSISTEN DENGAN TEMA)
+       SECTIONS & CARDS STYLING
        ========================================================== */
     .section-title h2 {
       font-size: 28px;
@@ -1211,7 +1319,7 @@
 
       <span class="nav-divider d-none d-lg-inline-block"></span>
 
-      <!-- Sakelar Sun / Moon seperti di referensi -->
+      <!-- Sakelar Sun / Moon -->
       <div class="nav-theme-switch">
         <button type="button" class="nav-theme-btn" id="btn-light-mode" onclick="applyTheme('light')" title="Mode Terang" aria-label="Light Mode">
           <i class="bi bi-sun"></i>
@@ -1225,7 +1333,7 @@
 
   <main class="main">
 
-    <!-- HERO SECTION DENGAN STARFIELD & HANGING LANYARD ID CARD -->
+    <!-- HERO SECTION DENGAN STARFIELD & 3D INTERACTIVE LANYARD ID CARD -->
     <section id="hero" class="lanyard-hero">
 
       <!-- Canvas Bintang Kelap-kelip -->
@@ -1271,45 +1379,69 @@
             </div>
           </div>
 
-          <!-- Kolom Kanan: ID Card Gantung Interaktif (Lanyard Badge) -->
+          <!-- Kolom Kanan: ID Card 3D Interaktif (Bisa ditarik, melar, dan berputar 360°) -->
           <div class="col-lg-5" data-aos="zoom-in" data-aos-delay="200">
-            <div class="lanyard-stage">
-              <div class="lanyard-rig" id="lanyard-rig" title="Arahkan kursor atau tarik kartu ID">
+            <div class="lanyard-stage" id="lanyard-stage">
+              <!-- Tali Lanyard yang ikut memanjang & berayun -->
+              <div class="lanyard-strap-dynamic" id="lanyard-strap">
+                <span class="lanyard-strap-text">RAVENDIARTHA M. ALDINO &nbsp;✦&nbsp; DIGITAL MARKETING</span>
+              </div>
 
-                <!-- Tali Lanyard Putih -->
-                <div class="lanyard-strap">
-                  <span class="lanyard-strap-text">RAVENDIARTHA M. ALDINO &nbsp;✦&nbsp; DIGITAL MARKETING</span>
-                </div>
-
-                <!-- Pengait Besi & Klip -->
+              <!-- Rig ID Card 3D -->
+              <div class="lanyard-rig" id="lanyard-rig">
                 <div class="lanyard-clasp-metal"></div>
                 <div class="lanyard-clasp-clip"></div>
 
-                <!-- Kartu ID Badge -->
-                <div class="id-badge-card">
-                  <div class="id-badge-slot"></div>
+                <div class="id-badge-3d-body">
+                  <!-- SISI DEPAN -->
+                  <div class="id-badge-face id-badge-front">
+                    <div class="id-badge-glare" id="id-badge-glare"></div>
+                    <div class="id-badge-slot"></div>
 
-                  <div class="id-badge-top-row">
-                    <span class="id-degree-pill">S1 BISNIS DIGITAL</span>
-                    <span class="id-year-code">ULBI • 2026</span>
+                    <div class="id-badge-top-row">
+                      <span class="id-degree-pill">S1 BISNIS DIGITAL</span>
+                      <span class="id-year-code">ULBI • 2026</span>
+                    </div>
+
+                    <div class="id-role-headline">DIGITAL ADS</div>
+
+                    <div class="id-photo-frame">
+                      <img src="assets/img/raven1.png" alt="Ravendiartha Muchlas Aldino, S.Bns." draggable="false">
+                      <div class="id-sticker-badge">IPK 3.37</div>
+                    </div>
+
+                    <div class="id-name-ribbon">RAVENDIARTHA MUCHLAS ALDINO</div>
+
+                    <div class="id-card-bottom">
+                      <span>PORTOFOLIO</span>
+                      <i class="bi bi-patch-check-fill"></i>
+                    </div>
                   </div>
 
-                  <div class="id-role-headline">DIGITAL ADS</div>
+                  <!-- SISI BELAKANG (Terlihat saat kartu diputar 3D) -->
+                  <div class="id-badge-face id-badge-back">
+                    <div class="id-back-header">
+                      <h5>VERIFIED SPECIALIST</h5>
+                      <span>Digital Marketing &amp; Performance Ads</span>
+                    </div>
 
-                  <div class="id-photo-frame">
-                    <img src="assets/img/raven1.png" alt="Ravendiartha Muchlas Aldino, S.Bns.">
-                    <div class="id-sticker-badge">IPK 3.37</div>
-                  </div>
+                    <ul class="id-back-specs">
+                      <li><strong>Nama:</strong> Ravendiartha M. A., S.Bns.</li>
+                      <li><strong>Keahlian:</strong> Meta, Google &amp; TikTok Ads</li>
+                      <li><strong>Analitik:</strong> GA4, CRO &amp; Excel</li>
+                      <li><strong>Domisili:</strong> Kota Bandung</li>
+                      <li><strong>Status:</strong> Open to Work</li>
+                    </ul>
 
-                  <div class="id-name-ribbon">RAVENDIARTHA MUCHLAS ALDINO</div>
-
-                  <div class="id-card-bottom">
-                    <span>PORTOFOLIO</span>
-                    <i class="bi bi-patch-check-fill"></i>
+                    <div class="id-back-barcode">
+                      <div class="barcode-bars"></div>
+                      <small>ID-2026-SBNS-ULBI</small>
+                    </div>
                   </div>
                 </div>
-
               </div>
+
+              <div class="lanyard-hint"><i class="bi bi-hand-index-thumb"></i> Tarik atau klik kartu untuk memutar 3D</div>
             </div>
           </div>
 
@@ -1937,7 +2069,7 @@
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
 
-  <!-- Interactive Starfield, Lanyard Swing Physics, Floating Pill Nav & Theme Script -->
+  <!-- Interactive Starfield, 3D Spring Lanyard Physics, Floating Pill Nav & Theme Script -->
   <script>
     // 1. Starfield Background Generator
     (function initStarfield() {
@@ -1983,23 +2115,117 @@
       window.addEventListener('resize', resizeCanvas);
     })();
 
-    // 2. Interactive Lanyard ID Card Tilt & Swing on Mouse Move
-    const rig = document.getElementById('lanyard-rig');
-    if (rig) {
-      rig.addEventListener('mousemove', (e) => {
-        if (window.innerWidth < 992) return;
-        const rect = rig.getBoundingClientRect();
-        const relX = (e.clientX - rect.left) / rect.width - 0.5;
-        const relY = (e.clientY - rect.top) / rect.height - 0.5;
-        rig.style.animation = 'none';
-        rig.style.transform = `rotate(${relX * 18}deg) rotateY(${relX * 22}deg) rotateX(${-relY * 14}deg)`;
+    // 2. Interactive 3D Spring Lanyard Physics (Bisa ditarik, melar talinya & berputar 3D)
+    (function init3DLanyard() {
+      const stage = document.getElementById('lanyard-stage');
+      const rig = document.getElementById('lanyard-rig');
+      const strap = document.getElementById('lanyard-strap');
+      const glare = document.getElementById('id-badge-glare');
+      if (!rig || !strap || !stage) return;
+
+      let posX = 0, posY = 0;
+      let velX = 0, velY = 0;
+      let rotX = 0, rotY = 0, rotZ = -3;
+      let velRotY = 0;
+      let flipAngle = 0;
+
+      let isDragging = false;
+      let hasMoved = false;
+      let startX = 0, startY = 0;
+      let lastX = 0, lastY = 0;
+      let clock = 0;
+
+      const stiffness = 0.085;
+      const damping = 0.84;
+
+      rig.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        hasMoved = false;
+        rig.classList.add('is-dragging');
+        rig.setPointerCapture(e.pointerId);
+        startX = e.clientX - posX;
+        startY = e.clientY - posY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        velX = 0;
+        velY = 0;
       });
 
-      rig.addEventListener('mouseleave', () => {
-        rig.style.transform = '';
-        rig.style.animation = 'swingPendulum 5.5s ease-in-out infinite';
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) hasMoved = true;
+
+        const rawX = e.clientX - startX;
+        const rawY = e.clientY - startY;
+        posX = Math.max(-180, Math.min(180, rawX));
+        posY = Math.max(-90, Math.min(180, rawY));
+
+        velRotY += dx * 0.45;
+        velX = dx * 0.4;
+        velY = dy * 0.4;
+
+        lastX = e.clientX;
+        lastY = e.clientY;
       });
-    }
+
+      window.addEventListener('pointerup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        rig.classList.remove('is-dragging');
+
+        if (!hasMoved) {
+          flipAngle = flipAngle === 0 ? 180 : 0;
+          velRotY += 14;
+        }
+      });
+
+      function physicsLoop() {
+        clock += 0.03;
+
+        if (!isDragging) {
+          const idleSwayX = Math.sin(clock) * 6;
+          const forceX = (idleSwayX - posX) * stiffness;
+          const forceY = (0 - posY) * stiffness;
+
+          velX = (velX + forceX) * damping;
+          velY = (velY + forceY) * damping;
+
+          posX += velX;
+          posY += velY;
+
+          const rotDiff = flipAngle - rotY;
+          velRotY = (velRotY + rotDiff * 0.08) * 0.85;
+          rotY += velRotY;
+        } else {
+          rotY += velRotY;
+          velRotY *= 0.85;
+        }
+
+        const targetRotZ = -posX * 0.14 - velX * 0.35;
+        const targetRotX = posY * 0.12 + velY * 0.25;
+        rotZ += (targetRotZ - rotZ) * 0.2;
+        rotX += (targetRotX - rotX) * 0.2;
+
+        rig.style.transform = `translate3d(${posX.toFixed(2)}px, ${posY.toFixed(2)}px, 0px) rotateZ(${rotZ.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+
+        const strapAngle = Math.atan2(-posX, 225 + posY) * (180 / Math.PI);
+        const strapStretch = Math.max(0.75, (225 + posY) / 225);
+        strap.style.transform = `rotate(${strapAngle.toFixed(2)}deg) scaleY(${strapStretch.toFixed(3)})`;
+
+        if (glare) {
+          const glareX = 50 + (rotY % 180) * 0.4;
+          const glareY = 50 - rotX * 1.5;
+          glare.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.55), transparent 65%)`;
+          glare.style.opacity = Math.min(0.85, (Math.abs(posX) + Math.abs(posY) + Math.abs(velRotY) * 4) / 140);
+        }
+
+        requestAnimationFrame(physicsLoop);
+      }
+
+      physicsLoop();
+    })();
 
     // 3. Mobile Pill Menu Toggle
     function togglePillMenu() {
