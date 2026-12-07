@@ -285,37 +285,40 @@
       z-index: 3;
     }
 
+    /* Left Typography - Proporsi Rapi & Estetik */
     .hero-greeting {
-      font-size: clamp(2rem, 3.6vw, 3.1rem);
+      font-size: clamp(1.65rem, 2.6vw, 2.25rem);
       font-weight: 800;
       color: var(--accent-sky);
-      line-height: 1.12;
-      margin-bottom: 2px;
-      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 4px;
+      letter-spacing: -0.025em;
     }
 
     .hero-fullname {
-      font-size: clamp(2.1rem, 3.9vw, 3.35rem);
+      font-size: clamp(1.85rem, 3vw, 2.55rem);
       font-weight: 800;
       color: var(--text-heading);
-      line-height: 1.15;
-      margin-bottom: 14px;
+      line-height: 1.18;
+      margin-bottom: 12px;
       letter-spacing: -0.03em;
+      max-width: 560px;
     }
 
     .hero-subtitle-role {
-      font-size: 16.5px;
+      font-size: 14.5px;
       font-weight: 600;
       color: var(--text-body);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
     }
 
     .hero-bio-text {
-      font-size: 14.5px;
+      font-size: 14px;
       line-height: 1.75;
       color: var(--text-muted);
-      max-width: 520px;
-      margin-bottom: 30px;
+      max-width: 495px;
+      margin-bottom: 28px;
     }
 
     .hero-btn-row {
@@ -409,26 +412,26 @@
     }
 
     /* ==========================================================
-       INTERACTIVE 3D SPRING LANYARD ID CARD (DRAGGABLE + 3D FLIP)
+       INTERACTIVE 3D SPRING LANYARD ID CARD (TERHUBUNG PRESISI)
        ========================================================== */
     .lanyard-stage {
       position: relative;
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      min-height: 480px;
+      min-height: 490px;
       perspective: 1200px;
       touch-action: none;
     }
 
-    /* Tali Lanyard Dinamis (ikut tertarik & miring mengikuti kartu) */
+    /* Tali Lanyard yang menempel presisi dari atas layar ke klip */
     .lanyard-strap-dynamic {
       position: absolute;
-      top: -190px;
+      top: -210px;
       left: 50%;
-      width: 30px;
-      height: 225px;
-      margin-left: -15px;
+      width: 28px;
+      height: 242px;
+      margin-left: -14px;
       background: linear-gradient(180deg, #cbd5e1 0%, #f8fafc 100%);
       border-left: 1px solid #cbd5e1;
       border-right: 1px solid #cbd5e1;
@@ -451,13 +454,13 @@
       color: #0f172a;
       text-transform: uppercase;
       white-space: nowrap;
-      padding-top: 40px;
+      padding-top: 50px;
     }
 
-    /* Rig Kartu 3D yang bisa ditarik & diputar */
+    /* Rig Kartu 3D - Hanya aktif saat ditarik kursor */
     .lanyard-rig {
       position: relative;
-      margin-top: 25px;
+      margin-top: 26px;
       transform-style: preserve-3d;
       cursor: grab;
       user-select: none;
@@ -470,10 +473,9 @@
       cursor: grabbing;
     }
 
-    /* Pengait Besi & Klip Hitam */
     .lanyard-clasp-metal {
       width: 14px;
-      height: 18px;
+      height: 16px;
       margin: 0 auto;
       background: linear-gradient(90deg, #94a3b8, #f1f5f9, #64748b);
       border-radius: 4px;
@@ -493,11 +495,10 @@
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
     }
 
-    /* Wrapper 3D Depan & Belakang Kartu */
     .id-badge-3d-body {
       position: relative;
-      width: 250px;
-      height: 365px;
+      width: 245px;
+      height: 360px;
       transform-style: preserve-3d;
     }
 
@@ -511,14 +512,12 @@
       box-shadow: 0 28px 55px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.65) inset;
     }
 
-    /* Sisi Depan Kartu */
     .id-badge-front {
       background: #f8fafc;
       padding: 16px 16px 14px 16px;
       color: #0f172a;
     }
 
-    /* Kilau Cahaya Dinamis (Holographic Glare) */
     .id-badge-glare {
       position: absolute;
       inset: 0;
@@ -526,10 +525,8 @@
       opacity: 0;
       pointer-events: none;
       mix-blend-mode: overlay;
-      transition: opacity 0.2s ease;
     }
 
-    /* Sisi Belakang Kartu (Terlihat saat diputar 3D) */
     .id-badge-back {
       background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
       color: #f8fafc;
@@ -647,7 +644,7 @@
     .id-photo-frame {
       position: relative;
       width: 100%;
-      height: 195px;
+      height: 190px;
       border-radius: 10px;
       overflow: hidden;
       background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 100%);
@@ -712,17 +709,18 @@
 
     .lanyard-hint {
       position: absolute;
-      bottom: 8px;
+      bottom: 10px;
       left: 50%;
       transform: translateX(-50%);
       font-size: 11px;
       color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(15, 23, 42, 0.85);
       border: 1px solid var(--card-border);
-      padding: 4px 12px;
+      padding: 5px 14px;
       border-radius: 999px;
       white-space: nowrap;
       pointer-events: none;
+      z-index: 10;
     }
 
     @media (max-width: 991px) {
@@ -730,6 +728,7 @@
         padding-top: 105px !important;
         text-align: center;
       }
+      .hero-fullname,
       .hero-bio-text {
         margin-left: auto;
         margin-right: auto;
@@ -1379,10 +1378,10 @@
             </div>
           </div>
 
-          <!-- Kolom Kanan: ID Card 3D Interaktif (Bisa ditarik, melar, dan berputar 360°) -->
+          <!-- Kolom Kanan: ID Card 3D Interaktif (Tersambung Presisi & Hanya Bergerak Saat Ditarik/Diklik) -->
           <div class="col-lg-5" data-aos="zoom-in" data-aos-delay="200">
             <div class="lanyard-stage" id="lanyard-stage">
-              <!-- Tali Lanyard yang ikut memanjang & berayun -->
+              <!-- Tali Lanyard yang menempel presisi ke klip -->
               <div class="lanyard-strap-dynamic" id="lanyard-strap">
                 <span class="lanyard-strap-text">RAVENDIARTHA M. ALDINO &nbsp;✦&nbsp; DIGITAL MARKETING</span>
               </div>
@@ -1418,7 +1417,7 @@
                     </div>
                   </div>
 
-                  <!-- SISI BELAKANG (Terlihat saat kartu diputar 3D) -->
+                  <!-- SISI BELAKANG (Terlihat saat kartu diklik / diputar 3D) -->
                   <div class="id-badge-face id-badge-back">
                     <div class="id-back-header">
                       <h5>VERIFIED SPECIALIST</h5>
@@ -2115,13 +2114,14 @@
       window.addEventListener('resize', resizeCanvas);
     })();
 
-    // 2. Interactive 3D Spring Lanyard Physics (Bisa ditarik, melar talinya & berputar 3D)
+    // 2. Interactive 3D Spring Lanyard Physics (Tali Tersambung Presisi & Hanya Bergerak Saat Ditarik/Diklik)
     (function init3DLanyard() {
-      const stage = document.getElementById('lanyard-stage');
       const rig = document.getElementById('lanyard-rig');
       const strap = document.getElementById('lanyard-strap');
       const glare = document.getElementById('id-badge-glare');
-      if (!rig || !strap || !stage) return;
+      if (!rig || !strap) return;
+
+      const anchorOffsetY = 236;
 
       let posX = 0, posY = 0;
       let velX = 0, velY = 0;
@@ -2131,94 +2131,129 @@
 
       let isDragging = false;
       let hasMoved = false;
-      let startX = 0, startY = 0;
-      let lastX = 0, lastY = 0;
-      let clock = 0;
+      let pointerStartX = 0, pointerStartY = 0;
+      let initialPosX = 0, initialPosY = 0;
+      let prevClientX = 0, prevClientY = 0;
+      let idleTime = 0;
 
-      const stiffness = 0.085;
-      const damping = 0.84;
-
-      rig.addEventListener('pointerdown', (e) => {
+      function onDragStart(clientX, clientY) {
         isDragging = true;
         hasMoved = false;
         rig.classList.add('is-dragging');
-        rig.setPointerCapture(e.pointerId);
-        startX = e.clientX - posX;
-        startY = e.clientY - posY;
-        lastX = e.clientX;
-        lastY = e.clientY;
+        pointerStartX = clientX;
+        pointerStartY = clientY;
+        initialPosX = posX;
+        initialPosY = posY;
+        prevClientX = clientX;
+        prevClientY = clientY;
         velX = 0;
         velY = 0;
-      });
+      }
 
-      window.addEventListener('pointermove', (e) => {
+      function onDragMove(clientX, clientY) {
         if (!isDragging) return;
-        const dx = e.clientX - lastX;
-        const dy = e.clientY - lastY;
-        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) hasMoved = true;
 
-        const rawX = e.clientX - startX;
-        const rawY = e.clientY - startY;
-        posX = Math.max(-180, Math.min(180, rawX));
-        posY = Math.max(-90, Math.min(180, rawY));
+        const moveDist = Math.hypot(clientX - pointerStartX, clientY - pointerStartY);
+        if (moveDist > 4) hasMoved = true;
 
-        velRotY += dx * 0.45;
-        velX = dx * 0.4;
-        velY = dy * 0.4;
+        const dx = clientX - prevClientX;
+        const dy = clientY - prevClientY;
 
-        lastX = e.clientX;
-        lastY = e.clientY;
-      });
+        const targetX = initialPosX + (clientX - pointerStartX);
+        const targetY = initialPosY + (clientY - pointerStartY);
 
-      window.addEventListener('pointerup', () => {
+        posX = Math.max(-170, Math.min(170, targetX));
+        posY = Math.max(-70, Math.min(160, targetY));
+
+        velRotY += dx * 0.38;
+        velX = dx * 0.35;
+        velY = dy * 0.35;
+
+        prevClientX = clientX;
+        prevClientY = clientY;
+      }
+
+      function onDragEnd() {
         if (!isDragging) return;
         isDragging = false;
         rig.classList.remove('is-dragging');
 
         if (!hasMoved) {
           flipAngle = flipAngle === 0 ? 180 : 0;
-          velRotY += 14;
+          velRotY += 12;
         }
+      }
+
+      rig.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        onDragStart(e.clientX, e.clientY);
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (isDragging) onDragMove(e.clientX, e.clientY);
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isDragging) onDragEnd();
+      });
+
+      rig.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          onDragStart(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (isDragging && e.touches.length === 1) {
+          onDragMove(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchend', () => {
+        if (isDragging) onDragEnd();
       });
 
       function physicsLoop() {
-        clock += 0.03;
+        idleTime += 0.025;
 
         if (!isDragging) {
-          const idleSwayX = Math.sin(clock) * 6;
-          const forceX = (idleSwayX - posX) * stiffness;
-          const forceY = (0 - posY) * stiffness;
+          const idleX = Math.sin(idleTime) * 3;
+          const forceX = (idleX - posX) * 0.075;
+          const forceY = (0 - posY) * 0.075;
 
-          velX = (velX + forceX) * damping;
-          velY = (velY + forceY) * damping;
+          velX = (velX + forceX) * 0.84;
+          velY = (velY + forceY) * 0.84;
 
           posX += velX;
           posY += velY;
 
-          const rotDiff = flipAngle - rotY;
-          velRotY = (velRotY + rotDiff * 0.08) * 0.85;
+          const diffRotY = flipAngle - rotY;
+          velRotY = (velRotY + diffRotY * 0.08) * 0.84;
           rotY += velRotY;
         } else {
           rotY += velRotY;
-          velRotY *= 0.85;
+          velRotY *= 0.82;
         }
 
-        const targetRotZ = -posX * 0.14 - velX * 0.35;
-        const targetRotX = posY * 0.12 + velY * 0.25;
-        rotZ += (targetRotZ - rotZ) * 0.2;
-        rotX += (targetRotX - rotX) * 0.2;
+        const totalY = anchorOffsetY + posY;
+        const ropeLength = Math.hypot(posX, totalY);
+        const ropeAngleDeg = Math.atan2(-posX, totalY) * (180 / Math.PI);
+        const ropeScaleY = ropeLength / 242;
+
+        strap.style.transform = `rotate(${ropeAngleDeg.toFixed(2)}deg) scaleY(${ropeScaleY.toFixed(4)})`;
+
+        const targetRotZ = ropeAngleDeg - velX * 0.25;
+        const targetRotX = posY * 0.08 + velY * 0.2;
+        rotZ += (targetRotZ - rotZ) * 0.25;
+        rotX += (targetRotX - rotX) * 0.25;
 
         rig.style.transform = `translate3d(${posX.toFixed(2)}px, ${posY.toFixed(2)}px, 0px) rotateZ(${rotZ.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
 
-        const strapAngle = Math.atan2(-posX, 225 + posY) * (180 / Math.PI);
-        const strapStretch = Math.max(0.75, (225 + posY) / 225);
-        strap.style.transform = `rotate(${strapAngle.toFixed(2)}deg) scaleY(${strapStretch.toFixed(3)})`;
-
         if (glare) {
-          const glareX = 50 + (rotY % 180) * 0.4;
-          const glareY = 50 - rotX * 1.5;
-          glare.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.55), transparent 65%)`;
-          glare.style.opacity = Math.min(0.85, (Math.abs(posX) + Math.abs(posY) + Math.abs(velRotY) * 4) / 140);
+          const glareX = 50 + (rotY % 180) * 0.35;
+          const glareY = 50 - rotX * 1.2;
+          glare.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.5), transparent 65%)`;
+          glare.style.opacity = Math.min(0.75, (Math.abs(posX) + Math.abs(posY) + Math.abs(velRotY) * 3) / 150);
         }
 
         requestAnimationFrame(physicsLoop);
