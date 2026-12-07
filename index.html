@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 
 <head>
   <meta charset="utf-8">
@@ -27,20 +27,51 @@
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
 
-  <!-- Modern Aesthetic & Animation Stylesheet -->
+  <!-- Modern Aesthetic, Animations & Light/Dark Theme Stylesheet -->
   <style>
-    :root {
+    :root,
+    [data-theme="light"] {
       --primary-indigo: #4f46e5;
       --primary-indigo-hover: #4338ca;
       --accent-cyan: #06b6d4;
       --accent-emerald: #10b981;
       --primary-soft: rgba(79, 70, 229, 0.09);
-      --dark-slate: #0f172a;
-      --dark-deep: #020617;
-      --light-bg: #f8fafc;
+      --bg-main: #ffffff;
+      --bg-section-alt: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #f1f5f9;
       --card-border: #e2e8f0;
-      --text-main: #0f172a;
-      --text-muted: #475569;
+      --card-border-hover: #c7d2fe;
+      --text-heading: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --pill-bg: #f1f5f9;
+      --pill-text: #334155;
+      --pill-border: #e2e8f0;
+      --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.04);
+      --shadow-card-hover: 0 18px 36px rgba(79, 70, 229, 0.1);
+    }
+
+    [data-theme="dark"] {
+      --primary-indigo: #818cf8;
+      --primary-indigo-hover: #6366f1;
+      --accent-cyan: #22d3ee;
+      --accent-emerald: #34d399;
+      --primary-soft: rgba(129, 140, 248, 0.14);
+      --bg-main: #0b1120;
+      --bg-section-alt: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-subtle: #162032;
+      --card-border: rgba(255, 255, 255, 0.09);
+      --card-border-hover: rgba(129, 140, 248, 0.45);
+      --text-heading: #f8fafc;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --pill-bg: rgba(255, 255, 255, 0.06);
+      --pill-text: #e2e8f0;
+      --pill-border: rgba(255, 255, 255, 0.1);
+      --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.25);
+      --shadow-card-hover: 0 18px 38px rgba(99, 102, 241, 0.22);
     }
 
     html {
@@ -49,14 +80,25 @@
 
     body {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-      color: var(--text-main);
-      background-color: #ffffff;
+      color: var(--text-body);
+      background-color: var(--bg-main);
       overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
     h1, h2, h3, h4, h5, h6 {
       font-family: 'Plus Jakarta Sans', sans-serif;
       letter-spacing: -0.02em;
+    }
+
+    section, .section {
+      background-color: var(--bg-main) !important;
+      color: var(--text-body) !important;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    section.light-background, .section.light-background {
+      background-color: var(--bg-section-alt) !important;
     }
 
     /* Top Scroll Progress Indicator */
@@ -100,6 +142,55 @@
       100% { transform: translateX(-50%); }
     }
 
+    /* Theme Toggle Buttons (Sidebar & Floating Mobile/Quick Access) */
+    .theme-toggle-sidebar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 12px auto 16px auto;
+      padding: 8px 18px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .theme-toggle-sidebar:hover {
+      background: rgba(99, 102, 241, 0.35);
+      border-color: #818cf8;
+      transform: translateY(-2px);
+    }
+
+    .theme-fab {
+      position: fixed;
+      bottom: 70px;
+      right: 15px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--card-border);
+      color: var(--primary-indigo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      cursor: pointer;
+      z-index: 9998;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .theme-fab:hover {
+      transform: scale(1.1) rotate(15deg);
+      border-color: var(--primary-indigo);
+    }
+
     /* Sidebar / Header Modern */
     .header.dark-background {
       background: linear-gradient(180deg, #0f172a 0%, #020617 100%) !important;
@@ -110,7 +201,7 @@
     .profile-img {
       position: relative;
       display: inline-block;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .profile-img::after {
@@ -131,8 +222,8 @@
     }
 
     .profile-img img {
-      width: 150px !important;
-      height: 150px !important;
+      width: 145px !important;
+      height: 145px !important;
       object-fit: cover;
       object-position: center 20%;
       border-radius: 50% !important;
@@ -145,7 +236,7 @@
     }
 
     .header .logo h1 {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 700;
       line-height: 1.4;
       padding: 0 10px;
@@ -158,7 +249,7 @@
     }
 
     .header .social-links a:hover {
-      background: var(--primary-indigo);
+      background: #4f46e5;
       border-color: #818cf8;
       transform: translateY(-4px) scale(1.08);
       box-shadow: 0 6px 15px rgba(79, 70, 229, 0.4);
@@ -168,12 +259,12 @@
       transition: all 0.25s ease;
       border-radius: 10px;
       margin: 2px 10px;
-      padding: 10px 14px !important;
+      padding: 9px 14px !important;
     }
 
     .navmenu a:hover, .navmenu .active {
       color: #ffffff !important;
-      background: rgba(99, 102, 241, 0.16);
+      background: rgba(99, 102, 241, 0.18);
       transform: translateX(4px);
     }
 
@@ -183,34 +274,31 @@
 
     /* Section Headings */
     .section-title h2 {
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 800;
-      color: var(--dark-slate);
-      margin-bottom: 16px;
-      padding-bottom: 16px;
+      color: var(--text-heading) !important;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
     }
 
     .section-title h2::after {
       background: linear-gradient(90deg, var(--primary-indigo), var(--accent-cyan));
       height: 4px;
-      width: 65px;
+      width: 60px;
       border-radius: 4px;
     }
 
     .section-title p {
-      color: var(--text-muted);
-      font-size: 15.5px;
+      color: var(--text-muted) !important;
+      font-size: 15px;
       line-height: 1.7;
-    }
-
-    .light-background {
-      background-color: var(--light-bg) !important;
     }
 
     /* Hero Section with Ambient Aurora Orbs */
     .hero {
       position: relative;
       overflow: hidden;
+      background-color: #0f172a !important;
     }
 
     .hero::before {
@@ -268,7 +356,7 @@
     .hero-badge .dot {
       width: 9px;
       height: 9px;
-      background-color: var(--accent-emerald);
+      background-color: #10b981;
       border-radius: 50%;
       animation: pulseRing 2s infinite;
     }
@@ -298,14 +386,12 @@
     }
 
     .btn-hero-primary {
-      position: relative;
-      overflow: hidden;
       background: linear-gradient(135deg, #4f46e5, #6366f1);
       color: #ffffff;
       padding: 13px 28px;
       border-radius: 12px;
       font-weight: 600;
-      font-size: 15px;
+      font-size: 14.5px;
       display: inline-flex;
       align-items: center;
       gap: 9px;
@@ -329,7 +415,7 @@
       padding: 13px 28px;
       border-radius: 12px;
       font-weight: 600;
-      font-size: 15px;
+      font-size: 14.5px;
       display: inline-flex;
       align-items: center;
       gap: 9px;
@@ -349,7 +435,7 @@
       background: #0f172a;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 14px 0;
+      padding: 13px 0;
       overflow: hidden;
       white-space: nowrap;
       position: relative;
@@ -369,7 +455,7 @@
       align-items: center;
       gap: 10px;
       color: #cbd5e1;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       letter-spacing: 0.03em;
       padding: 0 24px;
@@ -377,21 +463,21 @@
 
     .marquee-item i {
       color: #38bdf8;
-      font-size: 15px;
+      font-size: 14px;
     }
 
     /* About Section */
     .about-photo-card {
       border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+      box-shadow: var(--shadow-card);
       border: 1px solid var(--card-border);
       transition: transform 0.4s ease, box-shadow 0.4s ease;
     }
 
     .about-photo-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 25px 50px rgba(79, 70, 229, 0.16);
+      box-shadow: var(--shadow-card-hover);
     }
 
     .about-photo-card img {
@@ -404,74 +490,93 @@
 
     .about .content h2 {
       font-weight: 700;
-      color: var(--dark-slate);
-      font-size: 24px;
+      color: var(--text-heading) !important;
+      font-size: 23px;
+    }
+
+    .about .content p,
+    .about .content ul li {
+      color: var(--text-body) !important;
     }
 
     .about .content ul li i {
       color: var(--primary-indigo) !important;
     }
 
-    /* Stats Cards */
+    /* Stats Cards (FIXED TYPOGRAPHY & AESTHETIC) */
     .stats .stats-item {
-      background: #ffffff;
+      background: var(--bg-card) !important;
       border: 1px solid var(--card-border);
       border-radius: 18px;
-      padding: 28px 24px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      padding: 24px 22px !important;
+      box-shadow: var(--shadow-card);
       transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       height: 100%;
     }
 
     .stats .stats-item:hover {
       transform: translateY(-6px);
-      border-color: #c7d2fe;
-      box-shadow: 0 16px 32px rgba(79, 70, 229, 0.1);
+      border-color: var(--card-border-hover);
+      box-shadow: var(--shadow-card-hover);
     }
 
     .stats .stats-item i {
       color: var(--primary-indigo) !important;
       background: var(--primary-soft);
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      display: inline-flex;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: inline-flex !important;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
-      margin-bottom: 12px;
+      font-size: 22px !important;
+      margin-bottom: 14px;
       float: none !important;
       transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
     }
 
     .stats .stats-item:hover i {
-      background: var(--primary-indigo);
+      background: #4f46e5;
       color: #ffffff !important;
       transform: rotate(-6deg) scale(1.08);
     }
 
-    .stats .stats-item span {
+    .stats .stats-item .purecounter {
       margin-left: 0 !important;
-      font-size: 36px !important;
+      font-size: 32px !important;
+      line-height: 1.1 !important;
       font-weight: 800 !important;
-      color: var(--dark-slate) !important;
-      display: block;
+      color: var(--text-heading) !important;
+      display: block !important;
+      margin-bottom: 6px;
     }
 
-    .stats .stats-item p {
-      margin-left: 0 !important;
-      padding-top: 6px !important;
-      color: var(--text-muted);
+    .stats .stats-item .stat-title {
+      font-size: 15px !important;
+      font-weight: 700 !important;
+      color: var(--text-heading) !important;
+      margin: 0 0 4px 0 !important;
+      padding: 0 !important;
+      line-height: 1.35 !important;
+    }
+
+    .stats .stats-item .stat-desc {
+      font-size: 13.5px !important;
+      font-weight: 400 !important;
+      color: var(--text-muted) !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      line-height: 1.5 !important;
     }
 
     /* Modern Skill Bento Cards */
     .skill-bento-card {
-      background: #ffffff;
+      background: var(--bg-card);
       border: 1px solid var(--card-border);
       border-radius: 20px;
-      padding: 28px;
+      padding: 26px;
       height: 100%;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+      box-shadow: var(--shadow-card);
       transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       position: relative;
       overflow: hidden;
@@ -496,8 +601,8 @@
 
     .skill-bento-card:hover {
       transform: translateY(-6px);
-      border-color: #c7d2fe;
-      box-shadow: 0 18px 36px rgba(79, 70, 229, 0.09);
+      border-color: var(--card-border-hover);
+      box-shadow: var(--shadow-card-hover);
     }
 
     .skill-bento-header {
@@ -508,30 +613,30 @@
     }
 
     .skill-bento-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
       background: var(--primary-soft);
       color: var(--primary-indigo);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 21px;
       flex-shrink: 0;
       transition: all 0.3s ease;
     }
 
     .skill-bento-card:hover .skill-bento-icon {
-      background: var(--primary-indigo);
+      background: #4f46e5;
       color: #ffffff;
       transform: scale(1.08);
     }
 
     .skill-bento-header h4 {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 700;
       margin: 0;
-      color: var(--dark-slate);
+      color: var(--text-heading);
     }
 
     .skill-pill-wrap {
@@ -541,45 +646,43 @@
     }
 
     .skill-pill {
-      background: #f1f5f9;
-      color: #334155;
-      font-size: 13px;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 8px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--pill-border);
       transition: all 0.25s ease;
     }
 
     .skill-bento-card:hover .skill-pill {
-      background: #eef2ff;
-      color: var(--primary-indigo);
-      border-color: #c7d2fe;
+      border-color: var(--card-border-hover);
     }
 
     .skill-pill:hover {
-      background: var(--primary-indigo) !important;
+      background: #4f46e5 !important;
       color: #ffffff !important;
       transform: translateY(-2px);
     }
 
     /* Modern Resume Cards */
     .resume .resume-title {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
-      color: var(--dark-slate);
-      margin-top: 28px;
-      margin-bottom: 18px;
+      color: var(--text-heading) !important;
+      margin-top: 26px;
+      margin-bottom: 16px;
     }
 
     .resume .resume-item {
-      background: #ffffff;
+      background: var(--bg-card) !important;
       border: 1px solid var(--card-border);
       border-left: 4px solid var(--primary-indigo) !important;
       border-radius: 16px;
-      padding: 22px 24px !important;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+      padding: 20px 22px !important;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
       transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
@@ -589,14 +692,14 @@
 
     .resume .resume-item:hover {
       transform: translateX(6px) translateY(-2px);
-      border-color: #c7d2fe;
-      box-shadow: 0 12px 28px rgba(79, 70, 229, 0.08);
+      border-color: var(--card-border-hover);
+      box-shadow: var(--shadow-card-hover);
     }
 
     .resume .resume-item h4 {
-      color: var(--dark-slate) !important;
+      color: var(--text-heading) !important;
       font-weight: 700;
-      font-size: 17px;
+      font-size: 16.5px;
     }
 
     .resume .resume-item h5 {
@@ -604,15 +707,16 @@
       color: var(--primary-indigo) !important;
       border-radius: 6px;
       font-weight: 600;
-      font-size: 13px;
-      padding: 5px 12px;
+      font-size: 12.5px;
+      padding: 4px 11px;
     }
 
+    .resume .resume-item p,
     .resume .resume-item ul li {
-      color: var(--text-muted);
-      font-size: 14.5px;
+      color: var(--text-body) !important;
+      font-size: 14px;
       line-height: 1.65;
-      padding-bottom: 8px;
+      padding-bottom: 7px;
     }
 
     /* Organization Section */
@@ -621,30 +725,30 @@
     }
 
     .organization-item {
-      background: #ffffff;
+      background: var(--bg-card);
       border: 1px solid var(--card-border);
       border-radius: 18px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
-      padding: 22px;
+      box-shadow: var(--shadow-card);
+      padding: 20px;
       transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       height: 100%;
     }
 
     .organization-item:hover {
       transform: translateY(-7px);
-      border-color: #c7d2fe;
-      box-shadow: 0 18px 35px rgba(79, 70, 229, 0.09);
+      border-color: var(--card-border-hover);
+      box-shadow: var(--shadow-card-hover);
     }
 
     .organization-img {
       margin-bottom: 16px;
       border-radius: 12px;
       overflow: hidden;
-      height: 260px;
+      height: 250px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #f1f5f9;
+      background: var(--bg-card-subtle);
     }
 
     .organization-img img {
@@ -659,29 +763,29 @@
     }
 
     .organization-content h4 {
-      color: var(--dark-slate);
-      font-size: 18px;
+      color: var(--text-heading);
+      font-size: 17px;
       font-weight: 700;
       margin-bottom: 6px;
     }
 
     .organization-content h5 {
       color: var(--primary-indigo);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       margin-bottom: 6px;
     }
 
     .organization-content .period {
-      color: #64748b;
+      color: var(--text-muted);
       font-size: 12.5px;
       font-weight: 500;
       margin-bottom: 10px;
     }
 
     .organization-content p:last-child {
-      color: var(--text-muted);
-      font-size: 14px;
+      color: var(--text-body);
+      font-size: 13.5px;
       line-height: 1.6;
       margin-bottom: 0;
     }
@@ -692,10 +796,10 @@
     }
 
     .certificate-item-v2 {
-      background-color: #ffffff;
+      background-color: var(--bg-card);
       border: 1px solid var(--card-border);
       border-radius: 18px;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+      box-shadow: var(--shadow-card);
       overflow: hidden;
       position: relative;
       transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -706,17 +810,17 @@
 
     .certificate-item-v2:hover {
       transform: translateY(-8px);
-      border-color: #c7d2fe;
-      box-shadow: 0 18px 36px rgba(79, 70, 229, 0.11);
+      border-color: var(--card-border-hover);
+      box-shadow: var(--shadow-card-hover);
     }
 
     .certificate-img-wrapper {
-      height: 220px;
+      height: 210px;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: #f8fafc;
+      background: var(--bg-card-subtle);
       overflow: hidden;
     }
 
@@ -733,9 +837,9 @@
     }
 
     .certificate-content-v2 {
-      padding: 18px 20px;
+      padding: 16px 18px;
       text-align: center;
-      border-top: 1px solid #f1f5f9;
+      border-top: 1px solid var(--card-border);
       flex-grow: 1;
       display: flex;
       align-items: center;
@@ -743,8 +847,8 @@
     }
 
     .certificate-content-v2 h4 {
-      color: var(--dark-slate);
-      font-size: 15px;
+      color: var(--text-heading);
+      font-size: 14.5px;
       font-weight: 700;
       line-height: 1.45;
       margin: 0;
@@ -754,11 +858,11 @@
       position: absolute;
       top: 14px;
       right: 14px;
-      background-color: var(--primary-indigo);
+      background-color: #4f46e5;
       color: #ffffff;
       padding: 5px 12px;
       border-radius: 50px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       z-index: 10;
       box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
@@ -775,14 +879,15 @@
     /* Portfolio Section */
     .portfolio-filters li {
       border-radius: 50px !important;
-      padding: 8px 20px !important;
+      padding: 7px 18px !important;
       font-weight: 600 !important;
-      font-size: 13.5px !important;
+      font-size: 13px !important;
+      color: var(--text-body) !important;
       transition: all 0.25s ease;
     }
 
     .portfolio-filters li.filter-active, .portfolio-filters li:hover {
-      background: var(--primary-indigo) !important;
+      background: #4f46e5 !important;
       color: #ffffff !important;
       box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
     }
@@ -797,10 +902,10 @@
     }
 
     .portfolio-card {
-      background: #ffffff;
+      background: var(--bg-card);
       border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      box-shadow: var(--shadow-card);
       border: 1px solid var(--card-border);
       height: 100%;
       display: flex;
@@ -809,8 +914,8 @@
     }
 
     .portfolio-item:hover .portfolio-card {
-      border-color: #c7d2fe;
-      box-shadow: 0 18px 36px rgba(79, 70, 229, 0.1);
+      border-color: var(--card-border-hover);
+      box-shadow: var(--shadow-card-hover);
     }
 
     .portfolio-image {
@@ -829,97 +934,97 @@
     }
 
     .portfolio-content {
-      padding: 22px 24px 24px 24px;
+      padding: 20px 22px 22px 22px;
       flex-grow: 1;
       display: flex;
       flex-direction: column;
     }
 
     .portfolio-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
-      color: var(--dark-slate);
+      color: var(--text-heading);
       margin-bottom: 10px;
     }
 
     .portfolio-tags {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .portfolio-tags .tag {
       display: inline-block;
       background-color: var(--primary-soft);
       color: var(--primary-indigo);
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: 6px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       margin-right: 6px;
       margin-bottom: 6px;
     }
 
     .portfolio-description {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-muted);
       line-height: 1.6;
       flex-grow: 1;
     }
 
     .portfolio-actions {
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     .btn-portfolio {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 10px 20px;
+      padding: 9px 18px;
       border-radius: 10px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       text-decoration: none;
       transition: all 0.25s ease;
       border: 1.5px solid var(--card-border);
-      color: var(--dark-slate);
-      background: #ffffff;
+      color: var(--text-heading);
+      background: var(--bg-card);
     }
 
     .btn-portfolio:hover {
-      background: var(--primary-indigo);
-      border-color: var(--primary-indigo);
+      background: #4f46e5;
+      border-color: #4f46e5;
       color: #ffffff;
       transform: translateY(-2px);
     }
 
     /* Modern Direct Contact Cards */
     .contact-hub-card {
-      background: #ffffff;
+      background: var(--bg-card);
       border: 1px solid var(--card-border);
       border-radius: 20px;
-      padding: 30px 24px;
+      padding: 28px 22px;
       text-align: center;
       height: 100%;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      box-shadow: var(--shadow-card);
       transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .contact-hub-card:hover {
       transform: translateY(-7px);
-      border-color: #c7d2fe;
-      box-shadow: 0 18px 36px rgba(79, 70, 229, 0.1);
+      border-color: var(--card-border-hover);
+      box-shadow: var(--shadow-card-hover);
     }
 
     .contact-hub-icon {
-      width: 60px;
-      height: 60px;
-      border-radius: 16px;
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
       background: var(--primary-soft);
       color: var(--primary-indigo);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
-      margin-bottom: 16px;
+      font-size: 24px;
+      margin-bottom: 14px;
       transition: transform 0.3s ease;
     }
 
@@ -928,16 +1033,16 @@
     }
 
     .contact-hub-card h4 {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
-      color: var(--dark-slate);
-      margin-bottom: 8px;
+      color: var(--text-heading);
+      margin-bottom: 6px;
     }
 
     .contact-hub-card p {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-muted);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .btn-contact-action {
@@ -946,20 +1051,24 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 12px 18px;
+      padding: 11px 16px;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       text-decoration: none;
-      background: var(--dark-slate);
+      background: #0f172a;
       color: #ffffff;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.1);
       cursor: pointer;
       transition: all 0.25s ease;
     }
 
+    [data-theme="dark"] .btn-contact-action {
+      background: #334155;
+    }
+
     .btn-contact-action:hover {
-      background: var(--primary-indigo);
+      background: #4f46e5;
       color: #ffffff;
       transform: translateY(-2px);
     }
@@ -996,8 +1105,8 @@
     }
 
     .footer.dark-background .social-links a:hover {
-      background-color: var(--primary-indigo);
-      border-color: var(--primary-indigo);
+      background-color: #4f46e5;
+      border-color: #4f46e5;
       transform: translateY(-4px) scale(1.08);
     }
 
@@ -1021,6 +1130,11 @@
   <!-- Top Scroll Progress Line -->
   <div id="scroll-progress"></div>
 
+  <!-- Floating Quick Theme Toggle (Visible on Mobile & Desktop) -->
+  <button type="button" id="theme-fab" class="theme-fab" onclick="toggleTheme()" title="Ganti Mode Siang / Malam" aria-label="Toggle Theme">
+    <i class="bi bi-moon-stars-fill" id="fab-theme-icon"></i>
+  </button>
+
   <header id="header" class="header dark-background d-flex flex-column">
     <i class="header-toggle d-xl-none bi bi-list"></i>
 
@@ -1037,6 +1151,12 @@
       <a href="https://wa.me/6282246871839" class="google-plus" target="_blank" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
       <a href="https://www.linkedin.com/in/ravendiartha-aldino/" class="linkedin" target="_blank" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
     </div>
+
+    <!-- Sidebar Day/Night Mode Switch -->
+    <button type="button" class="theme-toggle-sidebar" onclick="toggleTheme()" id="sidebar-theme-btn">
+      <i class="bi bi-moon-stars-fill" id="sidebar-theme-icon"></i>
+      <span id="sidebar-theme-text">Mode Malam</span>
+    </button>
 
     <nav id="navmenu" class="navmenu">
       <ul>
@@ -1123,7 +1243,7 @@
           </div>
           <div class="col-lg-8 content">
             <h2>Digital Marketing Ads, Performance Marketing &amp; E-Commerce Specialist.</h2>
-            <p class="fst-italic py-3 text-muted">
+            <p class="fst-italic py-3">
               Berpengalaman menganalisis dan merekonsiliasi ribuan titik data operasional di Perum DAMRI BTS Bandung serta mengeksekusi strategi digital marketing, CRO, dan pengembangan produk digital pada berbagai proyek bisnis. Mahir mengoperasikan Meta Ads Manager, Google Ads, TikTok Ads, Google Analytics (GA4), dan Shopee/TikTok Seller Center.
             </p>
             <div class="row">
@@ -1150,7 +1270,7 @@
 
     </section><!-- /About Section -->
 
-    <!-- Stats Section -->
+    <!-- Stats Section (Clean & Proportional Typography) -->
     <section id="stats" class="stats section light-background">
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -1161,7 +1281,8 @@
             <div class="stats-item tilt-card">
               <i class="bi bi-megaphone"></i>
               <span data-purecounter-start="0" data-purecounter-end="3" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Paid Ads Platforms</strong><br><span>Meta Ads, Google Ads &amp; TikTok Ads</span></p>
+              <div class="stat-title">Paid Ads Platforms</div>
+              <div class="stat-desc">Meta Ads, Google Ads &amp; TikTok Ads</div>
             </div>
           </div>
 
@@ -1169,7 +1290,8 @@
             <div class="stats-item tilt-card">
               <i class="bi bi-graph-up-arrow"></i>
               <span data-purecounter-start="0" data-purecounter-end="4" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Digital &amp; Business Projects</strong><br><span>E-Commerce, CRO &amp; App Development</span></p>
+              <div class="stat-title">Digital &amp; Business Projects</div>
+              <div class="stat-desc">E-Commerce, CRO &amp; App Development</div>
             </div>
           </div>
 
@@ -1177,7 +1299,8 @@
             <div class="stats-item tilt-card">
               <i class="bi bi-patch-check"></i>
               <span data-purecounter-start="0" data-purecounter-end="7" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Certifications &amp; Awards</strong><br><span>Digital Marketing, Performance Ads &amp; SAP</span></p>
+              <div class="stat-title">Certifications &amp; Awards</div>
+              <div class="stat-desc">Digital Marketing, Performance Ads &amp; SAP</div>
             </div>
           </div>
 
@@ -1688,7 +1811,7 @@
           <!-- WhatsApp Card -->
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
             <div class="contact-hub-card tilt-card">
-              <div class="contact-hub-icon" style="background: rgba(22, 163, 74, 0.1); color: #16a34a;">
+              <div class="contact-hub-icon" style="background: rgba(22, 163, 74, 0.12); color: #16a34a;">
                 <i class="bi bi-whatsapp"></i>
               </div>
               <h4>WhatsApp</h4>
@@ -1716,7 +1839,7 @@
           <!-- LinkedIn Card -->
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
             <div class="contact-hub-card tilt-card">
-              <div class="contact-hub-icon" style="background: rgba(14, 165, 233, 0.1); color: #0284c7;">
+              <div class="contact-hub-icon" style="background: rgba(14, 165, 233, 0.12); color: #0284c7;">
                 <i class="bi bi-linkedin"></i>
               </div>
               <h4>LinkedIn</h4>
@@ -1776,9 +1899,40 @@
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
 
-  <!-- Interactive Animations Script (Scroll Progress, 3D Tilt & Copy Email) -->
+  <!-- Interactive Animations & Day/Night Mode Script -->
   <script>
-    // 1. Scroll Progress Bar
+    // 1. Light / Dark Mode Management
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('portfolio-theme', theme);
+
+      const sidebarIcon = document.getElementById('sidebar-theme-icon');
+      const sidebarText = document.getElementById('sidebar-theme-text');
+      const fabIcon = document.getElementById('fab-theme-icon');
+
+      if (theme === 'dark') {
+        sidebarIcon.className = 'bi bi-sun-fill text-warning';
+        sidebarText.textContent = 'Mode Siang';
+        fabIcon.className = 'bi bi-sun-fill text-warning';
+      } else {
+        sidebarIcon.className = 'bi bi-moon-stars-fill';
+        sidebarText.textContent = 'Mode Malam';
+        fabIcon.className = 'bi bi-moon-stars-fill';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      applyTheme(current === 'light' ? 'dark' : 'light');
+    }
+
+    // Load saved theme on page startup
+    (function initTheme() {
+      const savedTheme = localStorage.getItem('portfolio-theme') || 'light';
+      applyTheme(savedTheme);
+    })();
+
+    // 2. Scroll Progress Bar
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -1786,7 +1940,7 @@
       document.getElementById('scroll-progress').style.width = scrollPercent + '%';
     });
 
-    // 2. Subtle 3D Tilt Effect on Cards (Desktop)
+    // 3. Subtle 3D Tilt Effect on Cards (Desktop)
     document.querySelectorAll('.tilt-card').forEach(card => {
       card.addEventListener('mousemove', e => {
         if (window.innerWidth < 992) return;
@@ -1805,7 +1959,7 @@
       });
     });
 
-    // 3. Copy Email Button
+    // 4. Copy Email Button
     function copyEmail() {
       navigator.clipboard.writeText("ravendiartha5@gmail.com");
       const btn = document.getElementById("copy-btn");
