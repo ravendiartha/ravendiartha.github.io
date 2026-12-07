@@ -15,7 +15,7 @@
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -26,6 +26,765 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- Modern Custom Stylesheet -->
+  <style>
+    :root {
+      --primary-indigo: #4f46e5;
+      --primary-indigo-hover: #4338ca;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+      --dark-slate: #0f172a;
+      --dark-surface: #1e293b;
+      --light-bg: #f8fafc;
+      --card-border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      color: var(--text-main);
+      background-color: #ffffff;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Sidebar / Header Modern */
+    .header.dark-background {
+      background: linear-gradient(180deg, #0f172a 0%, #020617 100%) !important;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .profile-img {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 18px;
+    }
+
+    .profile-img img {
+      width: 150px !important;
+      height: 150px !important;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 50% !important;
+      border: 3px solid rgba(99, 102, 241, 0.6);
+      box-shadow: 0 10px 30px rgba(79, 70, 229, 0.25);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .profile-img img:hover {
+      transform: scale(1.05);
+      border-color: #818cf8;
+    }
+
+    .header .logo h1 {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+      padding: 0 10px;
+    }
+
+    .header .social-links a {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.25s ease;
+    }
+
+    .header .social-links a:hover {
+      background: var(--primary-indigo);
+      border-color: var(--primary-indigo);
+      transform: translateY(-2px);
+    }
+
+    .navmenu a:hover, .navmenu .active {
+      color: #818cf8 !important;
+    }
+
+    .navmenu a:hover .navicon, .navmenu .active .navicon {
+      color: #818cf8 !important;
+    }
+
+    /* Section Headings */
+    .section-title h2 {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--dark-slate);
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+    }
+
+    .section-title h2::after {
+      background: linear-gradient(90deg, var(--primary-indigo), #06b6d4);
+      height: 4px;
+      width: 60px;
+      border-radius: 4px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 15.5px;
+      line-height: 1.7;
+    }
+
+    .light-background {
+      background-color: var(--light-bg) !important;
+    }
+
+    /* Hero Section */
+    .hero::before {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 27, 75, 0.78) 100%) !important;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e0e7ff;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      background-color: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    .hero h2 {
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .hero p span.typed {
+      border-bottom: 3px solid #818cf8;
+      color: #c7d2fe;
+      font-weight: 600;
+    }
+
+    .hero-cta-group {
+      margin-top: 32px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero-primary {
+      background: var(--primary-indigo);
+      color: #ffffff;
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .btn-hero-primary:hover {
+      background: var(--primary-indigo-hover);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(79, 70, 229, 0.45);
+    }
+
+    .btn-hero-glass {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .btn-hero-glass:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* About Section */
+    .about-photo-card {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+      border: 1px solid var(--card-border);
+    }
+
+    .about .content h2 {
+      font-weight: 700;
+      color: var(--dark-slate);
+      font-size: 24px;
+    }
+
+    .about .content ul li i {
+      color: var(--primary-indigo) !important;
+    }
+
+    /* Stats Cards */
+    .stats .stats-item {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      height: 100%;
+    }
+
+    .stats .stats-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    .stats .stats-item i {
+      color: var(--primary-indigo) !important;
+      background: var(--primary-soft);
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 12px;
+      float: none !important;
+    }
+
+    .stats .stats-item span {
+      margin-left: 0 !important;
+      font-size: 36px !important;
+      font-weight: 800 !important;
+      color: var(--dark-slate) !important;
+      display: block;
+    }
+
+    .stats .stats-item p {
+      margin-left: 0 !important;
+      padding-top: 6px !important;
+      color: var(--text-muted);
+    }
+
+    /* Modern Skill Bento Cards */
+    .skill-bento-card {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 26px;
+      height: 100%;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+      transition: all 0.3s ease;
+    }
+
+    .skill-bento-card:hover {
+      transform: translateY(-5px);
+      border-color: #c7d2fe;
+      box-shadow: 0 14px 30px rgba(79, 70, 229, 0.08);
+    }
+
+    .skill-bento-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .skill-bento-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary-indigo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .skill-bento-header h4 {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--dark-slate);
+    }
+
+    .skill-pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      transition: all 0.2s ease;
+    }
+
+    .skill-bento-card:hover .skill-pill {
+      background: #eef2ff;
+      color: var(--primary-indigo);
+      border-color: #c7d2fe;
+    }
+
+    /* Modern Resume Cards */
+    .resume .resume-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--dark-slate);
+      margin-top: 28px;
+      margin-bottom: 18px;
+    }
+
+    .resume .resume-item {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--primary-indigo) !important;
+      border-radius: 14px;
+      padding: 22px 24px !important;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .resume .resume-item::before {
+      display: none !important;
+    }
+
+    .resume .resume-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    .resume .resume-item h4 {
+      color: var(--dark-slate) !important;
+      font-weight: 700;
+      font-size: 17px;
+    }
+
+    .resume .resume-item h5 {
+      background: var(--primary-soft) !important;
+      color: var(--primary-indigo) !important;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 5px 12px;
+    }
+
+    .resume .resume-item ul li {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      line-height: 1.65;
+      padding-bottom: 8px;
+    }
+
+    /* Organization Section */
+    .organization.section {
+      padding: 60px 0;
+    }
+
+    .organization-item {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      padding: 22px;
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+
+    .organization-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.09);
+    }
+
+    .organization-img {
+      margin-bottom: 16px;
+      border-radius: 12px;
+      overflow: hidden;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f1f5f9;
+    }
+
+    .organization-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+
+    .organization-item:hover .organization-img img {
+      transform: scale(1.03);
+    }
+
+    .organization-content h4 {
+      color: var(--dark-slate);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .organization-content h5 {
+      color: var(--primary-indigo);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .organization-content .period {
+      color: #64748b;
+      font-size: 12.5px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .organization-content p:last-child {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    /* Certificate Section */
+    .certificate.section {
+      padding: 60px 0;
+      background-color: #ffffff;
+    }
+
+    .certificate-item-v2 {
+      background-color: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+      position: relative;
+      transition: all 0.3s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .certificate-item-v2:hover {
+      transform: translateY(-6px);
+      border-color: #c7d2fe;
+      box-shadow: 0 14px 30px rgba(79, 70, 229, 0.09);
+    }
+
+    .certificate-img-wrapper {
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: #f8fafc;
+      overflow: hidden;
+    }
+
+    .certificate-img-wrapper img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      transition: transform 0.3s ease;
+    }
+
+    .certificate-item-v2:hover .certificate-img-wrapper img {
+      transform: scale(1.04);
+    }
+
+    .certificate-content-v2 {
+      padding: 18px 20px;
+      text-align: center;
+      border-top: 1px solid #f1f5f9;
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .certificate-content-v2 h4 {
+      color: var(--dark-slate);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .certificate-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background-color: var(--primary-indigo);
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: 11.5px;
+      font-weight: 600;
+      z-index: 10;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+    }
+
+    .certificate-item-v2:nth-child(3n+2) .certificate-badge {
+      background-color: #0ea5e9;
+    }
+
+    .certificate-item-v2:nth-child(3n+3) .certificate-badge {
+      background-color: #10b981;
+    }
+
+    /* Portfolio Section */
+    .portfolio-filters li {
+      border-radius: 50px !important;
+      padding: 8px 18px !important;
+      font-weight: 600 !important;
+      font-size: 13.5px !important;
+      transition: all 0.25s ease;
+    }
+
+    .portfolio-filters li.filter-active, .portfolio-filters li:hover {
+      background: var(--primary-indigo) !important;
+      color: #ffffff !important;
+    }
+
+    .portfolio-item {
+      margin-bottom: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-6px);
+    }
+
+    .portfolio-card {
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      border: 1px solid var(--card-border);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .portfolio-image img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .portfolio-card:hover .portfolio-image img {
+      transform: scale(1.04);
+    }
+
+    .portfolio-content {
+      padding: 22px 24px 24px 24px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .portfolio-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark-slate);
+      margin-bottom: 10px;
+    }
+
+    .portfolio-tags {
+      margin-bottom: 14px;
+    }
+
+    .portfolio-tags .tag {
+      display: inline-block;
+      background-color: var(--primary-soft);
+      color: var(--primary-indigo);
+      padding: 4px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+
+    .portfolio-description {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+
+    .portfolio-actions {
+      margin-top: 18px;
+    }
+
+    .btn-portfolio {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      border: 1.5px solid var(--card-border);
+      color: var(--dark-slate);
+      background: #ffffff;
+    }
+
+    .btn-portfolio:hover {
+      background: var(--primary-indigo);
+      border-color: var(--primary-indigo);
+      color: #ffffff;
+    }
+
+    /* Modern Direct Contact Cards */
+    .contact-hub-card {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-align: center;
+      height: 100%;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      transition: all 0.3s ease;
+    }
+
+    .contact-hub-card:hover {
+      transform: translateY(-5px);
+      border-color: #c7d2fe;
+      box-shadow: 0 14px 30px rgba(79, 70, 229, 0.08);
+    }
+
+    .contact-hub-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: var(--primary-soft);
+      color: var(--primary-indigo);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 16px;
+    }
+
+    .contact-hub-card h4 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark-slate);
+      margin-bottom: 8px;
+    }
+
+    .contact-hub-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .btn-contact-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--dark-slate);
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-contact-action:hover {
+      background: var(--primary-indigo);
+      color: #ffffff;
+    }
+
+    .btn-contact-action.whatsapp-btn:hover {
+      background: #16a34a;
+    }
+
+    /* Footer */
+    .footer.dark-background {
+      background-color: #020617 !important;
+      color: #f8fafc;
+      padding: 50px 0 30px 0;
+      font-size: 14px;
+    }
+
+    .footer.dark-background .social-links {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .footer.dark-background .social-links a {
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #f8fafc;
+      margin: 0 10px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.25s ease;
+    }
+
+    .footer.dark-background .social-links a:hover {
+      background-color: var(--primary-indigo);
+      border-color: var(--primary-indigo);
+      transform: translateY(-3px);
+    }
+
+    .footer .sitename {
+      color: #818cf8 !important;
+    }
+
+    @media (max-width: 768px) {
+      .organization-img {
+        height: 220px;
+      }
+      .certificate-img-wrapper {
+        height: 180px;
+      }
+    }
+  </style>
 </head>
 
 <body class="index-page">
@@ -37,43 +796,21 @@
       <img src="assets/img/raven1.png" alt="Ravendiartha Muchlas Aldino" class="img-fluid rounded-circle">
     </div>
 
-    <style>
-      .profile-img {
-        position: relative;
-        display: inline-block;
-        margin-bottom: 20px;
-      }
-
-      .profile-img img {
-        width: 160px !important;
-        height: 160px !important;
-        object-fit: cover;
-        object-position: center 20%;
-        border-radius: 50% !important;
-        border: 4px solid rgba(255, 255, 255, 0.2);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-        transition: transform 0.3s ease;
-      }
-
-      .profile-img img:hover {
-        transform: scale(1.05);
-      }
-    </style>
-
     <a href="index.html" class="logo d-flex align-items-center justify-content-center">
       <h1 class="sitename text-center">RAVENDIARTHA MUCHLAS ALDINO, S.Bns.</h1>
     </a>
 
     <div class="social-links text-center">
-      <a href="https://www.instagram.com/ravndrtha?igsh=MWt6c2ZsdDk3b2MzZw==" class="instagram" target="_blank"><i class="bi bi-instagram"></i></a>
-      <a href="https://wa.me/6282246871839" class="google-plus" target="_blank"><i class="bi bi-whatsapp"></i></a>
-      <a href="https://www.linkedin.com/in/ravendiartha-aldino/" class="linkedin" target="_blank"><i class="bi bi-linkedin"></i></a>
+      <a href="https://www.instagram.com/ravndrtha?igsh=MWt6c2ZsdDk3b2MzZw==" class="instagram" target="_blank" title="Instagram"><i class="bi bi-instagram"></i></a>
+      <a href="https://wa.me/6282246871839" class="google-plus" target="_blank" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+      <a href="https://www.linkedin.com/in/ravendiartha-aldino/" class="linkedin" target="_blank" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
     </div>
 
     <nav id="navmenu" class="navmenu">
       <ul>
         <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i>Home</a></li>
         <li><a href="#about"><i class="bi bi-person navicon"></i> About</a></li>
+        <li><a href="#skills"><i class="bi bi-layers navicon"></i> Skills &amp; Tools</a></li>
         <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i> Resume</a></li>
         <li><a href="assets/file/CV-RAVENDIARTHA-MUCHLAS-ALDINO-S.Bns.pdf" download="CV-RAVENDIARTHA-MUCHLAS-ALDINO-S.Bns.pdf"><i class="bi bi-download navicon"></i> Download CV</a></li>
         <li><a href="#organization"><i class="bi bi-people navicon"></i> Organization</a></li>
@@ -93,8 +830,20 @@
       <img src="assets/img/profile.jpg" alt="Background Hero" data-aos="fade-in" class="">
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="hero-badge">
+          <span class="dot"></span> Available for Full-Time Opportunities
+        </div>
         <h2>RAVENDIARTHA MUCHLAS ALDINO, S.Bns.</h2>
         <p>I'm <span class="typed" data-typed-items="Digital Marketing Ads Specialist, Performance Marketing Specialist, E-Commerce &amp; Marketplace Specialist, Conversion Rate Optimizer (CRO)">Digital Marketing Ads Specialist</span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span></p>
+
+        <div class="hero-cta-group">
+          <a href="#portfolio" class="btn-hero-primary">
+            <i class="bi bi-grid-1x2"></i> Lihat Portofolio
+          </a>
+          <a href="assets/file/CV-RAVENDIARTHA-MUCHLAS-ALDINO-S.Bns.pdf" download="CV-RAVENDIARTHA-MUCHLAS-ALDINO-S.Bns.pdf" class="btn-hero-glass">
+            <i class="bi bi-file-earmark-arrow-down"></i> Download CV (PDF)
+          </a>
+        </div>
       </div>
 
     </section><!-- /Hero Section -->
@@ -102,21 +851,22 @@
     <!-- About Section -->
     <section id="about" class="about section">
 
-      <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>About</h2>
         <p>Lulusan Sarjana Bisnis Digital (S.Bns.) dari Universitas Logistik dan Bisnis Internasional (ULBI) Bandung (IPK 3,37/4,00) dengan keahlian teknis dalam pengelolaan kampanye iklan berbayar (Performance Ads), optimalisasi toko online (Marketplace Optimization), perancangan funneling konversi (CRO), serta analitik pertumbuhan bisnis berbasis data kuantitatif.</p>
-      </div><!-- End Section Title -->
+      </div>
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div class="row gy-4 justify-content-center">
+        <div class="row gy-4 align-items-center justify-content-center">
           <div class="col-lg-4">
-            <img src="assets/img/profile.jpg" class="img-fluid" alt="Ravendiartha Muchlas Aldino">
+            <div class="about-photo-card">
+              <img src="assets/img/profile.jpg" class="img-fluid" alt="Ravendiartha Muchlas Aldino">
+            </div>
           </div>
           <div class="col-lg-8 content">
             <h2>Digital Marketing Ads, Performance Marketing &amp; E-Commerce Specialist.</h2>
-            <p class="fst-italic py-3">
+            <p class="fst-italic py-3 text-muted">
               Berpengalaman menganalisis dan merekonsiliasi ribuan titik data operasional di Perum DAMRI BTS Bandung serta mengeksekusi strategi digital marketing, CRO, dan pengembangan produk digital pada berbagai proyek bisnis. Mahir mengoperasikan Meta Ads Manager, Google Ads, TikTok Ads, Google Analytics (GA4), dan Shopee/TikTok Seller Center.
             </p>
             <div class="row">
@@ -144,7 +894,7 @@
     </section><!-- /About Section -->
 
     <!-- Stats Section -->
-    <section id="stats" class="stats section">
+    <section id="stats" class="stats section light-background">
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
@@ -154,25 +904,25 @@
             <div class="stats-item">
               <i class="bi bi-megaphone"></i>
               <span data-purecounter-start="0" data-purecounter-end="3" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Paid Ads Platforms</strong> <span>Meta Ads, Google Ads &amp; TikTok Ads</span></p>
+              <p><strong>Paid Ads Platforms</strong><br><span>Meta Ads, Google Ads &amp; TikTok Ads</span></p>
             </div>
-          </div><!-- End Stats Item -->
+          </div>
 
           <div class="col-lg-4 col-md-6">
             <div class="stats-item">
               <i class="bi bi-graph-up-arrow"></i>
               <span data-purecounter-start="0" data-purecounter-end="4" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Digital &amp; Business Projects</strong> <span>E-Commerce, CRO &amp; App Development</span></p>
+              <p><strong>Digital &amp; Business Projects</strong><br><span>E-Commerce, CRO &amp; App Development</span></p>
             </div>
-          </div><!-- End Stats Item -->
+          </div>
 
           <div class="col-lg-4 col-md-6">
             <div class="stats-item">
               <i class="bi bi-patch-check"></i>
-              <span data-purecounter-start="0" data-purecounter-end="6" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Professional Certifications</strong> <span>Digital Marketing, Performance Ads &amp; SAP</span></p>
+              <span data-purecounter-start="0" data-purecounter-end="7" data-purecounter-duration="1" class="purecounter"></span>
+              <p><strong>Certifications &amp; Awards</strong><br><span>Digital Marketing, Performance Ads &amp; SAP</span></p>
             </div>
-          </div><!-- End Stats Item -->
+          </div>
 
         </div>
 
@@ -180,234 +930,94 @@
 
     </section><!-- /Stats Section -->
 
-    <style>
-      /* --- Skills Section --- */
-      .skills.section {
-        padding: 60px 0;
-      }
-
-      .skills .section-title h2 {
-        font-size: 32px;
-        font-weight: 700;
-        margin-bottom: 20px;
-        padding-bottom: 20px;
-        position: relative;
-        color: #34495e;
-      }
-
-      .skills .section-title h2::after {
-        content: '';
-        position: absolute;
-        display: block;
-        width: 50px;
-        height: 3px;
-        background: #3498db;
-        bottom: 0;
-        left: 0;
-      }
-
-      .skills .section-title p {
-        margin-bottom: 0;
-        color: #5e6d77;
-      }
-
-      .skills .skill {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 15px;
-        font-weight: 600;
-        font-size: 16px;
-        color: #2c3e50;
-      }
-
-      .skills .skill-name {
-        display: flex;
-        align-items: center;
-        gap: 15px;
-        flex: 1;
-      }
-
-      .skills .skill-icon {
-        width: 45px;
-        height: 45px;
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: #f8f9fa;
-        border: 2px solid #e9ecef;
-        transition: all 0.3s ease;
-        flex-shrink: 0;
-        font-size: 22px;
-        color: #3498db;
-      }
-
-      .skills .skill-icon:hover {
-        transform: scale(1.1);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      }
-
-      .skills .val {
-        color: #3498db;
-        font-weight: 700;
-        font-size: 16px;
-        min-width: 40px;
-        text-align: right;
-        flex-shrink: 0;
-      }
-
-      .skills .progress {
-        height: auto;
-        overflow: visible;
-        background: none;
-        border-radius: 0;
-        margin-bottom: 30px;
-      }
-
-      .skills .progress-bar-wrap {
-        height: 12px;
-        background-color: #e9ecef;
-        border-radius: 6px;
-        overflow: hidden;
-        margin-top: 8px;
-      }
-
-      .skills .progress-bar {
-        height: 100%;
-        background: linear-gradient(90deg, #3498db, #2980b9);
-        transition: width 1.5s ease-in-out;
-        border-radius: 6px;
-      }
-    </style>
-
-    <section id="skills" class="skills section light-background">
+    <!-- Modern Bento Skills Section -->
+    <section id="skills" class="skills section">
       <div class="container section-title" data-aos="fade-up">
         <h2>Core Competencies &amp; Tools</h2>
-        <p>Keahlian teknis di bidang Performance Advertising, E-Commerce Operations, Data Analytics, dan CRO</p>
+        <p>Keahlian teknis dan perangkat lunak di bidang Performance Advertising, E-Commerce Operations, Data Analytics, dan CRO</p>
       </div>
+
       <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="row skills-content skills-animation">
+        <div class="row gy-4">
 
+          <!-- Card 1 -->
           <div class="col-lg-6">
-            <div class="progress">
-              <span class="skill">
-                <span class="skill-name">
-                  <div class="skill-icon"><i class="bi bi-bullseye"></i></div>
-                  <span>Meta Ads Manager (FB &amp; IG Ads)</span>
-                </span>
-                <i class="val">92%</i>
-              </span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" style="width: 92%;"></div>
+            <div class="skill-bento-card">
+              <div class="skill-bento-header">
+                <div class="skill-bento-icon"><i class="bi bi-bullseye"></i></div>
+                <h4>Paid Ads &amp; Performance Marketing</h4>
               </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">
-                <span class="skill-name">
-                  <div class="skill-icon"><i class="bi bi-google"></i></div>
-                  <span>Google Ads (Search, Display, PMax)</span>
-                </span>
-                <i class="val">88%</i>
-              </span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" style="width: 88%;"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">
-                <span class="skill-name">
-                  <div class="skill-icon"><i class="bi bi-tiktok"></i></div>
-                  <span>TikTok Ads &amp; TikTok Seller Center</span>
-                </span>
-                <i class="val">90%</i>
-              </span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" style="width: 90%;"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">
-                <span class="skill-name">
-                  <div class="skill-icon"><i class="bi bi-bag-check"></i></div>
-                  <span>Marketplace Optimization (Shopee &amp; Tokopedia)</span>
-                </span>
-                <i class="val">90%</i>
-              </span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" style="width: 90%;"></div>
+              <div class="skill-pill-wrap">
+                <span class="skill-pill">Meta Ads Manager (FB &amp; IG)</span>
+                <span class="skill-pill">Google Ads (Search, Display, PMax)</span>
+                <span class="skill-pill">TikTok Ads Manager</span>
+                <span class="skill-pill">Audience Research</span>
+                <span class="skill-pill">Creative A/B Testing</span>
+                <span class="skill-pill">CAC, CPC, CPM, CTR &amp; ROAS Optimization</span>
               </div>
             </div>
           </div>
 
+          <!-- Card 2 -->
           <div class="col-lg-6">
-            <div class="progress">
-              <span class="skill">
-                <span class="skill-name">
-                  <div class="skill-icon"><i class="bi bi-bar-chart-line"></i></div>
-                  <span>Google Analytics (GA4) &amp; Pixel Attribution</span>
-                </span>
-                <i class="val">85%</i>
-              </span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" style="width: 85%;"></div>
+            <div class="skill-bento-card">
+              <div class="skill-bento-header">
+                <div class="skill-bento-icon"><i class="bi bi-bag-check"></i></div>
+                <h4>E-Commerce &amp; Marketplace Operations</h4>
+              </div>
+              <div class="skill-pill-wrap">
+                <span class="skill-pill">Shopee Seller Center</span>
+                <span class="skill-pill">TikTok Shop Seller Center</span>
+                <span class="skill-pill">Tokopedia Operations</span>
+                <span class="skill-pill">Marketplace SEO</span>
+                <span class="skill-pill">Promo &amp; Voucher Strategy</span>
+                <span class="skill-pill">Double-Date Campaign Setup</span>
               </div>
             </div>
+          </div>
 
-            <div class="progress">
-              <span class="skill">
-                <span class="skill-name">
-                  <div class="skill-icon"><i class="bi bi-file-earmark-spreadsheet"></i></div>
-                  <span>Spreadsheet / Excel Data Analytics &amp; SAP</span>
-                </span>
-                <i class="val">92%</i>
-              </span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" style="width: 92%;"></div>
+          <!-- Card 3 -->
+          <div class="col-lg-6">
+            <div class="skill-bento-card">
+              <div class="skill-bento-header">
+                <div class="skill-bento-icon"><i class="bi bi-bar-chart-line"></i></div>
+                <h4>Data Analytics, Attribution &amp; CRO</h4>
+              </div>
+              <div class="skill-pill-wrap">
+                <span class="skill-pill">Google Analytics (GA4)</span>
+                <span class="skill-pill">Pixel &amp; API Conversion Tracking</span>
+                <span class="skill-pill">Conversion Rate Optimization (CRO)</span>
+                <span class="skill-pill">Funnel Audit &amp; User Journey</span>
+                <span class="skill-pill">Excel &amp; Google Sheets (Pivot, VLOOKUP)</span>
+                <span class="skill-pill">ERP SAP</span>
               </div>
             </div>
+          </div>
 
-            <div class="progress">
-              <span class="skill">
-                <span class="skill-name">
-                  <div class="skill-icon"><i class="bi bi-funnel"></i></div>
-                  <span>Conversion Rate Optimization (CRO) &amp; Landing Page</span>
-                </span>
-                <i class="val">88%</i>
-              </span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" style="width: 88%;"></div>
+          <!-- Card 4 -->
+          <div class="col-lg-6">
+            <div class="skill-bento-card">
+              <div class="skill-bento-header">
+                <div class="skill-bento-icon"><i class="bi bi-palette"></i></div>
+                <h4>Creative Content &amp; Digital Product Dev</h4>
               </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">
-                <span class="skill-name">
-                  <div class="skill-icon"><i class="bi bi-palette"></i></div>
-                  <span>Figma, Canva &amp; Web/Mobile Dev (PHP, Flutter)</span>
-                </span>
-                <i class="val">85%</i>
-              </span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" style="width: 85%;"></div>
+              <div class="skill-pill-wrap">
+                <span class="skill-pill">Canva</span>
+                <span class="skill-pill">Figma UI/UX Prototyping</span>
+                <span class="skill-pill">Content Calendar &amp; Copywriting</span>
+                <span class="skill-pill">HTML, CSS &amp; JavaScript</span>
+                <span class="skill-pill">PHP &amp; MySQL</span>
+                <span class="skill-pill">Flutter &amp; Dart</span>
               </div>
             </div>
           </div>
 
         </div>
       </div>
-    </section>
+    </section><!-- /Skills Section -->
 
-    <style>
-      #resume {
-        font-family: 'Poppins', sans-serif;
-      }
-    </style>
-
-    <section id="resume" class="resume section">
+    <!-- Resume Section -->
+    <section id="resume" class="resume section light-background">
 
       <div class="container section-title" data-aos="fade-up">
         <h2>Resume</h2>
@@ -419,10 +1029,10 @@
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
             <h3 class="resume-title">Summary</h3>
-            <div class="resume-item pb-0">
+            <div class="resume-item">
               <h4>Ravendiartha Muchlas Aldino, S.Bns.</h4>
               <p><em>Lulusan Sarjana Bisnis Digital (S.Bns.) Universitas Logistik dan Bisnis Internasional (ULBI) Bandung (IPK: 3,37/4,00) dengan keahlian teknis dalam pengelolaan kampanye iklan berbayar (Meta Ads, Google Ads, TikTok Ads), optimalisasi toko online (Shopee/TikTok Shop), perancangan funneling konversi (CRO), serta analitik pertumbuhan bisnis berbasis data kuantitatif.</em></p>
-              <ul>
+              <ul class="mb-0">
                 <li>Kota Bandung, Jawa Barat</li>
                 <li>0822-4687-1839</li>
                 <li>ravendiartha5@gmail.com</li>
@@ -435,7 +1045,7 @@
               <h5>2022 - 2026 (Lulus Resmi)</h5>
               <p><em>Universitas Logistik dan Bisnis Internasional (ULBI), Kota Bandung, Jawa Barat</em></p>
               <p><strong>IPK: 3,37 / 4,00</strong> (Predikat: Sangat Memuaskan)</p>
-              <p><strong>Mata Kuliah Keahlian:</strong> E-Commerce, Riset Pemasaran, Customer Relationship Management (CRM), Fintech &amp; Sistem Pembayaran Digital, Analisis Data Bisnis, Bisnis Intelijen, Statistik Bisnis, Manajemen Proyek, dan UI/UX Design.</p>
+              <p class="mb-0"><strong>Mata Kuliah Keahlian:</strong> E-Commerce, Riset Pemasaran, Customer Relationship Management (CRM), Fintech &amp; Sistem Pembayaran Digital, Analisis Data Bisnis, Bisnis Intelijen, Statistik Bisnis, Manajemen Proyek, dan UI/UX Design.</p>
             </div>
 
             <h3 class="resume-title">Professional Experience</h3>
@@ -443,7 +1053,7 @@
               <h4>Staf Administrasi Operasional (Magang Penuh Waktu)</h4>
               <h5>Juli 2024 – September 2024</h5>
               <p><em>PERUM DAMRI BTS BANDUNG – Kota Bandung, Jawa Barat</em></p>
-              <ul>
+              <ul class="mb-0">
                 <li>Mengelola dan menganalisis ratusan data operasional harian armada bus kota, mencakup realisasi target ritase, penggunaan bahan bakar minyak (BBM), pengeluaran tarif tol, dan alokasi biaya servis pemeliharaan kendaraan.</li>
                 <li>Menjalankan proses verifikasi dan rekonsiliasi data operasional vs logbook riil di lapangan secara terperinci guna memastikan tingkat akurasi pencatatan mencapai 100% tanpa selisih data.</li>
                 <li>Mendeteksi anomali data operasional dan menyusun pelaporan administratif secara sistematis untuk mendukung efisiensi alur kerja divisi operasional dan keuangan.</li>
@@ -455,7 +1065,7 @@
               <h4>Staf Human Resource Development (HRD)</h4>
               <h5>2023 - 2024</h5>
               <p><em>Himpunan Mahasiswa Bisnis Digital (HIMABISDIG) ULBI, Bandung</em></p>
-              <ul>
+              <ul class="mb-0">
                 <li>Memantau dan mengevaluasi kinerja berkala puluhan anggota pengurus organisasi, memberikan arahan strategis, dan memediasi tantangan internal tim.</li>
                 <li>Mendorong kolaborasi lintas divisi untuk memastikan seluruh program kerja seminar dan kampanye digital terlaksana secara terstruktur dan tepat sasaran.</li>
               </ul>
@@ -465,7 +1075,7 @@
               <h4>Staf Divisi Publikasi dan Dokumentasi</h4>
               <h5>2022 - 2023</h5>
               <p><em>Ikatan Keluarga Mahasiswa Minang PT ULBI, Bandung</em></p>
-              <ul>
+              <ul class="mb-0">
                 <li>Merancang dan memproduksi materi visual kreatif serta poster promosi digital untuk media sosial organisasi guna memperkuat identitas merek dan meningkatkan engagement audiens.</li>
                 <li>Mengelola strategi publikasi kampanye rekrutmen anggota baru dan berhasil memperluas jangkauan (reach) informasi secara signifikan.</li>
               </ul>
@@ -479,7 +1089,7 @@
               <h4>Digital Marketing Strategist &amp; Conversion Specialist</h4>
               <h5>2024 (Proyek Integrasi I &amp; II ULBI)</h5>
               <p><em>Implementasi Sistem Informasi Bisnis Salabulek Berbasis Web – Bandung</em></p>
-              <ul>
+              <ul class="mb-0">
                 <li>Merancang dan mengeksekusi strategi digital marketing terpadu untuk peluncuran website sistem informasi bisnis berdasarkan riset pasar mendalam dan analitik perilaku konsumen digital.</li>
                 <li>Memetakan alur perjalanan pengguna (user journey) dan merancang tata letak landing page berorientasi pada peningkatan konversi (Conversion Rate Optimization / CRO) guna menekan bounce rate dan memaksimalkan retensi pengguna.</li>
                 <li>Membangun prototipe di Figma serta mengembangkan sistem berbasis PHP dan MySQL.</li>
@@ -490,7 +1100,7 @@
               <h4>Pengelola Keuangan &amp; Pemasaran Digital</h4>
               <h5>2024 (Proyek Kewirausahaan ULBI)</h5>
               <p><em>Unit Bisnis Kuliner Mahasiswa (Jelly Ball) – Bandung</em></p>
-              <ul>
+              <ul class="mb-0">
                 <li>Mengelola dan mengoptimalkan akun Instagram sebagai kanal utama pemasaran digital dan brand awareness produk kuliner secara konsisten.</li>
                 <li>Merancang strategi konten visual dan promosi interaktif yang berhasil mencapai target penjualan produk dan mencatatkan <strong>laba bersih sebesar Rp1.000.000</strong>.</li>
                 <li>Menganalisis data respons serta interaksi audiens media sosial untuk mengevaluasi efektivitas materi promosi dan mengelola pembukuan arus kas (cash flow) harian secara tertib.</li>
@@ -501,7 +1111,7 @@
               <h4>Digital Marketing &amp; Branding Specialist</h4>
               <h5>2023 (Program Kreativitas Mahasiswa / PKM-K)</h5>
               <p><em>Shoes Shield App – Proyek Kewirausahaan Digital – Bandung</em></p>
-              <ul>
+              <ul class="mb-0">
                 <li>Merancang strategi digital branding dan kampanye pemasaran digital terstruktur untuk memperkenalkan aplikasi inovasi perlindungan alas kaki di kalangan segmen audiens target.</li>
                 <li>Memproduksi materi konten promosi visual yang menarik untuk mengomunikasikan proposisi nilai layanan (value proposition) aplikasi secara efektif.</li>
                 <li>Mengevaluasi metrik keterlibatan (audience engagement) pada kanal digital untuk menyempurnakan strategi komunikasi pemasaran produk.</li>
@@ -512,7 +1122,7 @@
               <h4>Mobile App Developer</h4>
               <h5>2025</h5>
               <p><em>Aplikasi Finansial "Easy Money App" – Universitas Logistik dan Bisnis Internasional</em></p>
-              <ul>
+              <ul class="mb-0">
                 <li>Mengembangkan aplikasi pencatatan keuangan "Easy Money App" berbasis Android menggunakan Flutter dan Dart dengan antarmuka UI/UX yang responsif dan intuitif.</li>
                 <li>Merancang RESTful API dan database SQL untuk mendukung manajemen data secara terstruktur dan real-time.</li>
               </ul>
@@ -522,7 +1132,7 @@
             <div class="resume-item">
               <h4>Sertifikasi Profesi &amp; Bootcamp Digital Marketing</h4>
               <h5>2025 - 2026</h5>
-              <ul>
+              <ul class="mb-0">
                 <li><strong>Bootcamp Full Stack Digital Marketing:</strong> MySkill (2026)</li>
                 <li><strong>Bootcamp Digital Marketing &amp; Performance Ads:</strong> Karirnex (2026)</li>
                 <li><strong>Mini Class Performance Marketing - TikTok Ads Fundamental:</strong> Bolehbelajar (2026)</li>
@@ -537,9 +1147,10 @@
 
       </div>
 
-    </section>
+    </section><!-- /Resume Section -->
 
-    <section id="organization" class="organization section light-background">
+    <!-- Organization Section -->
+    <section id="organization" class="organization section">
       <div class="container section-title" data-aos="fade-up">
         <h2>Organization</h2>
         <p>Pengalaman organisasi dan kepemimpinan kemahasiswaan selama menempuh studi S1 Bisnis Digital di ULBI</p>
@@ -574,12 +1185,13 @@
           </div>
         </div>
       </div>
-    </section>
+    </section><!-- /Organization Section -->
 
-    <section id="certificate" class="certificate section">
+    <!-- Certificate Section -->
+    <section id="certificate" class="certificate section light-background">
       <div class="container section-title" data-aos="fade-up">
         <h2>Certificate &amp; Achievements</h2>
-        <p>Sertifikat kompetensi digital marketing, pelatihan profesional, dan prestasi kompetisi</p>
+        <p>Sertifikat kompetensi digital marketing, pelatihan profesional, dan prestasi kompetisi (klik gambar untuk memperbesar)</p>
       </div>
       <div class="container" data-aos="fade-up" data-aos-delay="100">
         <div class="row gy-4">
@@ -626,7 +1238,7 @@
             </div>
           </div>
 
-           <div class="col-lg-4 col-md-6">
+          <div class="col-lg-4 col-md-6">
             <div class="certificate-item-v2">
               <div class="certificate-badge">Bootcamp</div>
               <a href="assets/img/sertifikat/Sertifikat-myskill-1.jpg" data-gallery="gallery-myskill" class="glightbox">
@@ -683,269 +1295,13 @@
               </div>
             </div>
           </div>
-          
+
         </div>
       </div>
-    </section>
+    </section><!-- /Certificate Section -->
 
-    <style>
-      /* Organization Section Styles */
-      .organization.section {
-        padding: 60px 0;
-      }
-
-      .organization-item {
-        background: #fff;
-        border-radius: 10px;
-        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-        padding: 20px;
-        margin-bottom: 30px;
-        transition: all 0.3s ease;
-        height: 100%;
-      }
-
-      .organization-item:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 5px 30px rgba(0, 0, 0, 0.15);
-      }
-
-      .organization-img {
-        margin-bottom: 15px;
-        border-radius: 8px;
-        overflow: hidden;
-        height: 280px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: #f8f9fa;
-      }
-
-      .organization-img img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        object-position: center;
-        transition: transform 0.3s ease;
-      }
-
-      .organization-item:hover .organization-img img {
-        transform: scale(1.02);
-      }
-
-      .organization-content h4 {
-        color: #2c3e50;
-        font-size: 18px;
-        font-weight: 600;
-        margin-bottom: 8px;
-      }
-
-      .organization-content h5 {
-        color: #3498db;
-        font-size: 14px;
-        font-weight: 500;
-        margin-bottom: 5px;
-      }
-
-      .organization-content .period {
-        color: #7f8c8d;
-        font-size: 12px;
-        font-style: italic;
-        margin-bottom: 10px;
-      }
-
-      .organization-content p:last-child {
-        color: #5e6d77;
-        font-size: 14px;
-        line-height: 1.5;
-        margin-bottom: 0;
-      }
-
-      /* Certificate Section Styles */
-      .certificate.section {
-        padding: 60px 0;
-        background-color: #f8f9fa;
-      }
-
-      .certificate-item-v2 {
-        background-color: #ffffff;
-        border-radius: 15px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-        overflow: hidden;
-        position: relative;
-        transition: all 0.3s ease-in-out;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-      }
-
-      .certificate-item-v2:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-      }
-
-      .certificate-img-wrapper {
-        height: 220px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 15px;
-        overflow: hidden;
-      }
-
-      .certificate-img-wrapper img {
-        max-width: 100%;
-        max-height: 100%;
-        object-fit: contain;
-        border-radius: 8px;
-        transition: transform 0.3s ease-in-out;
-      }
-
-      .certificate-item-v2:hover .certificate-img-wrapper img {
-        transform: scale(1.05);
-      }
-
-      .certificate-content-v2 {
-        padding: 20px;
-        text-align: center;
-        border-top: 1px solid #f0f0f0;
-        flex-grow: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .certificate-content-v2 h4 {
-        color: #34495e;
-        font-size: 16px;
-        font-weight: 600;
-        margin: 0;
-      }
-
-      .certificate-badge {
-        position: absolute;
-        top: 15px;
-        right: 15px;
-        background-color: #3498db;
-        color: #ffffff;
-        padding: 5px 12px;
-        border-radius: 20px;
-        font-size: 12px;
-        font-weight: 500;
-        z-index: 10;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-      }
-
-      .certificate-item-v2:nth-child(3n+2) .certificate-badge {
-        background-color: #e74c3c;
-      }
-
-      .certificate-item-v2:nth-child(3n+3) .certificate-badge {
-        background-color: #2ecc71;
-      }
-
-      @media (max-width: 768px) {
-        .organization-img {
-          height: 220px;
-        }
-
-        .certificate-img-wrapper {
-          height: 180px;
-        }
-      }
-    </style>
-
-    <style>
-      /* Gaya GitHub untuk Formulir Kontak */
-      .php-email-form-github {
-        background-color: #0d1117;
-        padding: 30px;
-        border-radius: 8px;
-        border: 1px solid #30363d;
-        height: 100%;
-      }
-
-      .php-email-form-github .form-group {
-        margin-bottom: 20px;
-      }
-
-      .php-email-form-github label {
-        color: #c9d1d9;
-        margin-bottom: 8px;
-        font-size: 14px;
-        font-weight: 600;
-      }
-
-      .php-email-form-github .form-control {
-        background-color: #010409;
-        border: 1px solid #30363d;
-        color: #f0f6fc;
-        border-radius: 6px;
-        padding: 10px 12px;
-        transition: border-color 0.2s, box-shadow 0.2s;
-      }
-
-      .php-email-form-github .form-control:focus {
-        border-color: #58a6ff;
-        background-color: #0d1117;
-        box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.2);
-        outline: none;
-      }
-
-      .php-email-form-github .form-control::placeholder {
-        color: #484f58;
-        opacity: 1;
-      }
-
-      .php-email-form-github textarea.form-control {
-        min-height: 140px;
-      }
-
-      .php-email-form-github button[type="submit"] {
-        background: #238636;
-        border: 1px solid rgba(240, 246, 252, 0.1);
-        color: #ffffff;
-        padding: 10px 24px;
-        border-radius: 6px;
-        transition: background-color 0.2s;
-        font-weight: 600;
-        cursor: pointer;
-      }
-
-      .php-email-form-github button[type="submit"]:hover {
-        background: #2ea043;
-      }
-
-      .php-email-form-github .loading {
-        display: none;
-        color: #c9d1d9;
-        text-align: center;
-        padding: 15px;
-      }
-
-      .php-email-form-github .sent-message {
-        display: none;
-        background-color: rgba(35, 134, 54, 0.2);
-        color: #3fb950;
-        border: 1px solid #238636;
-        text-align: center;
-        padding: 15px;
-        font-weight: 600;
-        border-radius: 6px;
-      }
-
-      .php-email-form-github .error-message {
-        display: none;
-        background-color: rgba(248, 81, 73, 0.2);
-        color: #f85149;
-        border: 1px solid #da3633;
-        text-align: center;
-        padding: 15px;
-        font-weight: 600;
-        border-radius: 6px;
-      }
-    </style>
-
-    <section id="portfolio" class="portfolio section light-background">
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio section">
 
       <div class="container section-title" data-aos="fade-up">
         <h2>Portfolio</h2>
@@ -979,7 +1335,7 @@
                   </div>
                   <p class="portfolio-description">Platform e-commerce yang dirancang dengan struktur funnel penjualan dan tata letak katalog yang berorientasi pada konversi pengguna.</p>
                   <div class="portfolio-actions">
-                    <a href="assets/img/portfolio/bianshop-1.jpg" data-gallery="gallery-ecommerce" class="btn-portfolio btn-outline glightbox">Lihat Detail</a>
+                    <a href="assets/img/portfolio/bianshop-1.jpg" data-gallery="gallery-ecommerce" class="btn-portfolio glightbox"><i class="bi bi-eye"></i> Lihat Detail</a>
                     <a href="assets/img/portfolio/bianshop-2.jpg" data-gallery="gallery-ecommerce" class="glightbox" style="display:none;"></a>
                     <a href="assets/img/portfolio/bianshop-3.jpg" data-gallery="gallery-ecommerce" class="glightbox" style="display:none;"></a>
                     <a href="assets/img/portfolio/bianshop-4.jpg" data-gallery="gallery-ecommerce" class="glightbox" style="display:none;"></a>
@@ -1004,7 +1360,7 @@
                   </div>
                   <p class="portfolio-description">Aplikasi mobile manajemen keuangan pribadi berbasis Android dengan antarmuka intuitif dan integrasi database real-time.</p>
                   <div class="portfolio-actions">
-                    <a href="assets/img/portfolio/app-1.jpg" data-gallery="portfolio-gallery-app" class="btn-portfolio btn-outline glightbox">Lihat Tampilan</a>
+                    <a href="assets/img/portfolio/app-1.jpg" data-gallery="portfolio-gallery-app" class="btn-portfolio glightbox"><i class="bi bi-eye"></i> Lihat Tampilan</a>
                     <a href="assets/img/portfolio/app-2.jpg" data-gallery="portfolio-gallery-app" class="glightbox" style="display:none;"></a>
                     <a href="assets/img/portfolio/app-3.jpg" data-gallery="portfolio-gallery-app" class="glightbox" style="display:none;"></a>
                   </div>
@@ -1025,7 +1381,7 @@
                   </div>
                   <p class="portfolio-description">Website layanan pemesanan sewa kendaraan dengan alur user journey yang ringkas untuk mempermudah konversi pemesanan pelanggan.</p>
                   <div class="portfolio-actions">
-                    <a href="assets/img/portfolio/mobil-1.jpg" data-gallery="gallery-carterulbi" class="btn-portfolio btn-outline glightbox">Lihat Detail</a>
+                    <a href="assets/img/portfolio/mobil-1.jpg" data-gallery="gallery-carterulbi" class="btn-portfolio glightbox"><i class="bi bi-eye"></i> Lihat Detail</a>
                     <a href="assets/img/portfolio/mobil-2.jpg" data-gallery="gallery-carterulbi" class="glightbox" style="display:none;"></a>
                     <a href="assets/img/portfolio/mobil-3.jpg" data-gallery="gallery-carterulbi" class="glightbox" style="display:none;"></a>
                   </div>
@@ -1047,7 +1403,7 @@
                   </div>
                   <p class="portfolio-description">Perancangan prototipe antarmuka dan pengalaman pengguna (UI/UX) aplikasi informasi beasiswa berbasis riset kebutuhan pengguna.</p>
                   <div class="portfolio-actions">
-                    <a href="assets/img/portfolio/ux-1.jpg" data-gallery="gallery-Scolar Ease" class="btn-portfolio btn-outline glightbox">Lihat Detail</a>
+                    <a href="assets/img/portfolio/ux-1.jpg" data-gallery="gallery-Scolar Ease" class="btn-portfolio glightbox"><i class="bi bi-eye"></i> Lihat Detail</a>
                     <a href="assets/img/portfolio/ux-2.jpg" data-gallery="gallery-Scolar Ease" class="glightbox" style="display:none;"></a>
                     <a href="assets/img/portfolio/ux-3.jpg" data-gallery="gallery-Scolar Ease" class="glightbox" style="display:none;"></a>
                     <a href="assets/img/portfolio/ux-4.jpg" data-gallery="gallery-Scolar Ease" class="glightbox" style="display:none;"></a>
@@ -1059,228 +1415,76 @@
           </div>
         </div>
       </div>
-    </section>
+    </section><!-- /Portfolio Section -->
 
-    <style>
-      .portfolio-item {
-        margin-bottom: 20px;
-        transition: transform 0.3s ease-in-out;
-      }
-
-      .portfolio-item:hover {
-        transform: translateY(-5px);
-      }
-
-      .portfolio-card {
-        background: #ffffff;
-        border-radius: 12px;
-        overflow: hidden;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-        border: 1px solid #eef0f2;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-      }
-
-      .portfolio-image img {
-        width: 100%;
-        aspect-ratio: 16 / 10;
-        object-fit: cover;
-      }
-
-      .portfolio-content {
-        padding: 20px 25px 25px 25px;
-        flex-grow: 1;
-        display: flex;
-        flex-direction: column;
-      }
-
-      .portfolio-title {
-        font-size: 1.25rem;
-        font-weight: 700;
-        color: #333;
-        margin-bottom: 10px;
-      }
-
-      .portfolio-tags {
-        margin-bottom: 15px;
-      }
-
-      .portfolio-tags .tag {
-        display: inline-block;
-        background-color: #eef0f2;
-        color: #555;
-        padding: 4px 10px;
-        border-radius: 5px;
-        font-size: 0.75rem;
-        font-weight: 600;
-        margin-right: 5px;
-        margin-bottom: 5px;
-      }
-
-      .portfolio-description {
-        font-size: 0.9rem;
-        color: #667;
-        line-height: 1.6;
-        flex-grow: 1;
-      }
-
-      .portfolio-actions {
-        margin-top: 20px;
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-      }
-
-      .btn-portfolio {
-        padding: 10px 20px;
-        border-radius: 8px;
-        font-size: 0.875rem;
-        font-weight: 600;
-        text-decoration: none;
-        text-align: center;
-        transition: all 0.3s ease;
-        border: 2px solid transparent;
-        cursor: pointer;
-      }
-
-      .btn-portfolio.btn-outline {
-        border-color: #ddd;
-        background-color: transparent;
-        color: #555;
-      }
-
-      .btn-portfolio.btn-outline:hover {
-        background-color: #f8f9fa;
-        border-color: #ccc;
-        color: #333;
-      }
-    </style>
-
-    <section id="contact" class="contact section">
+    <!-- Direct Contact Hub Section -->
+    <section id="contact" class="contact section light-background">
 
       <div class="container section-title" data-aos="fade-up">
-        <h2>Contact</h2>
-        <p>Tertarik berdiskusi mengenai peluang kerja di bidang Digital Marketing, Performance Ads, atau E-Commerce? Silakan tinggalkan pesan di bawah ini.</p>
+        <h2>Let's Connect</h2>
+        <p>Tertarik berdiskusi mengenai peluang kerja di bidang Digital Marketing, Performance Ads, atau E-Commerce? Hubungi saya langsung melalui kanal berikut.</p>
       </div>
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
-
         <div class="row gy-4 justify-content-center">
 
-          <div class="col-lg-8">
-            <form class="php-email-form-github" data-aos="fade-up" data-aos-delay="200">
-              <div class="form-group">
-                <label for="name-field">Nama Anda</label>
-                <input type="text" name="name" id="name-field" class="form-control" required="">
+          <!-- WhatsApp Card -->
+          <div class="col-lg-4 col-md-6">
+            <div class="contact-hub-card">
+              <div class="contact-hub-icon" style="background: rgba(22, 163, 74, 0.1); color: #16a34a;">
+                <i class="bi bi-whatsapp"></i>
               </div>
+              <h4>WhatsApp</h4>
+              <p>0822-4687-1839<br><small>Respon cepat untuk jadwal interview &amp; diskusi</small></p>
+              <a href="https://wa.me/6282246871839?text=Halo%20Ravendiartha,%20saya%20tertarik%20dengan%20profil%20portofolio%20Anda." target="_blank" class="btn-contact-action whatsapp-btn">
+                <i class="bi bi-chat-dots"></i> Chat via WhatsApp
+              </a>
+            </div>
+          </div>
 
-              <div class="form-group">
-                <label for="email-field">Email Anda</label>
-                <input type="email" class="form-control" name="email" id="email-field" required="">
+          <!-- Email Card -->
+          <div class="col-lg-4 col-md-6">
+            <div class="contact-hub-card">
+              <div class="contact-hub-icon">
+                <i class="bi bi-envelope-at"></i>
               </div>
+              <h4>Email</h4>
+              <p id="email-text">ravendiartha5@gmail.com<br><small>Kirim detail lowongan atau penawaran kerja sama</small></p>
+              <button type="button" onclick="copyEmail()" id="copy-btn" class="btn-contact-action">
+                <i class="bi bi-clipboard"></i> Salin Alamat Email
+              </button>
+            </div>
+          </div>
 
-              <div class="form-group">
-                <label for="subject-field">Subjek</label>
-                <input type="text" class="form-control" name="subject" id="subject-field" required="">
+          <!-- LinkedIn Card -->
+          <div class="col-lg-4 col-md-6">
+            <div class="contact-hub-card">
+              <div class="contact-hub-icon" style="background: rgba(14, 165, 233, 0.1); color: #0284c7;">
+                <i class="bi bi-linkedin"></i>
               </div>
-
-              <div class="form-group">
-                <label for="message-field">Pesan</label>
-                <textarea class="form-control" name="message" rows="6" id="message-field" required=""></textarea>
-              </div>
-
-              <div class="my-3 text-center">
-                <div class="loading">Loading...</div>
-                <div class="error-message"></div>
-                <div class="sent-message">Pesan Anda telah terkirim. Terima kasih!</div>
-              </div>
-
-              <div class="text-center">
-                <button type="submit">Kirim Pesan</button>
-              </div>
-            </form>
+              <h4>LinkedIn</h4>
+              <p>linkedin.com/in/ravendiartha-aldino<br><small>Terhubung secara profesional di LinkedIn</small></p>
+              <a href="https://www.linkedin.com/in/ravendiartha-aldino/" target="_blank" class="btn-contact-action">
+                <i class="bi bi-box-arrow-up-right"></i> Kunjungi LinkedIn
+              </a>
+            </div>
           </div>
 
         </div>
-
       </div>
 
-    </section>
+    </section><!-- /Contact Section -->
 
   </main>
-
-  <style>
-    .footer.dark-background {
-      background-color: #040b14;
-      color: #f5f5f5;
-      padding: 60px 0 30px 0;
-      font-size: 14px;
-      position: relative;
-    }
-
-    .footer.dark-background .social-links {
-      margin-bottom: 30px;
-      text-align: center;
-    }
-
-    .footer.dark-background .social-links a {
-      font-size: 20px;
-      display: inline-block;
-      color: #f5f5f5;
-      line-height: 1;
-      padding: 12px 0;
-      margin: 0 15px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      text-align: center;
-      border: 2px solid rgba(255, 255, 255, 0.2);
-      transition: all 0.3s ease-in-out;
-    }
-
-    .footer.dark-background .social-links a:hover {
-      background-color: #149ddd;
-      color: #fff;
-      border-color: #149ddd;
-      transform: scale(1.1);
-    }
-
-    .footer.dark-background .copyright {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .footer.dark-background .copyright p {
-      margin: 0;
-      font-weight: 300;
-    }
-
-    .footer.dark-background .copyright .sitename {
-      font-weight: 700;
-      color: #149ddd;
-    }
-
-    .footer.dark-background .credits {
-      text-align: center;
-      font-size: 13px;
-      color: #d0d0d0;
-    }
-
-    .footer.dark-background .credits strong {
-      font-weight: 600;
-      color: #149ddd;
-    }
-  </style>
 
   <footer id="footer" class="footer position-relative dark-background">
 
     <div class="container">
 
       <div class="social-links text-center">
-        <a href="https://www.instagram.com/ravndrtha?igsh=MWt6c2ZsdDk3b2MzZw==" class="instagram" title="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="https://www.instagram.com/ravndrtha?igsh=MWt6c2ZsdDk3b2MzZw==" class="instagram" target="_blank" title="Instagram"><i class="bi bi-instagram"></i></a>
         <a href="https://wa.me/6282246871839" target="_blank" class="whatsapp" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-        <a href="https://www.linkedin.com/in/ravendiartha-aldino/" class="linkedin" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        <a href="https://www.linkedin.com/in/ravendiartha-aldino/" class="linkedin" target="_blank" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
       </div>
 
       <div class="copyright text-center">
@@ -1288,7 +1492,7 @@
       </div>
 
       <div class="credits text-center">
-        Designed by <strong>Ravendiartha Muchlas Aldino</strong>
+        Digital Marketing Ads &amp; E-Commerce Specialist | Kota Bandung, Jawa Barat
       </div>
 
     </div>
@@ -1303,7 +1507,6 @@
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/typed.js/typed.umd.js"></script>
   <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
@@ -1315,6 +1518,20 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+
+  <!-- Copy Email Script -->
+  <script>
+    function copyEmail() {
+      navigator.clipboard.writeText("ravendiartha5@gmail.com");
+      const btn = document.getElementById("copy-btn");
+      btn.innerHTML = '<i class="bi bi-check2-circle"></i> Email Tersalin!';
+      btn.style.background = '#16a34a';
+      setTimeout(() => {
+        btn.innerHTML = '<i class="bi bi-clipboard"></i> Salin Alamat Email';
+        btn.style.background = '';
+      }, 2500);
+    }
+  </script>
 
 </body>
 
