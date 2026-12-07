@@ -27,7 +27,7 @@
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
 
-  <!-- Modern Aesthetic, Animations & Light/Dark Theme Stylesheet -->
+  <!-- Top Navbar, Full-Width Layout, Animations & Day/Night Mode Stylesheet -->
   <style>
     :root,
     [data-theme="light"] {
@@ -48,6 +48,7 @@
       --pill-bg: #f1f5f9;
       --pill-text: #334155;
       --pill-border: #e2e8f0;
+      --navbar-bg: rgba(15, 23, 42, 0.88);
       --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.04);
       --shadow-card-hover: 0 18px 36px rgba(79, 70, 229, 0.1);
     }
@@ -70,6 +71,7 @@
       --pill-bg: rgba(255, 255, 255, 0.06);
       --pill-text: #e2e8f0;
       --pill-border: rgba(255, 255, 255, 0.1);
+      --navbar-bg: rgba(2, 6, 23, 0.9);
       --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.25);
       --shadow-card-hover: 0 18px 38px rgba(99, 102, 241, 0.22);
     }
@@ -84,6 +86,19 @@
       background-color: var(--bg-main);
       overflow-x: hidden;
       transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* OVERRIDE SIDEBAR KIRI DARI MAIN.CSS AGAR FULL-WIDTH */
+    .header {
+      display: none !important;
+    }
+
+    .main,
+    #main,
+    .footer,
+    #footer {
+      margin-left: 0 !important;
+      width: 100% !important;
     }
 
     h1, h2, h3, h4, h5, h6 {
@@ -106,12 +121,222 @@
       position: fixed;
       top: 0;
       left: 0;
-      height: 4px;
+      height: 3px;
       width: 0%;
       background: linear-gradient(90deg, #6366f1, #06b6d4, #10b981);
-      z-index: 99999;
+      z-index: 100001;
       transition: width 0.1s ease-out;
-      box-shadow: 0 0 10px rgba(99, 102, 241, 0.6);
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.7);
+    }
+
+    /* MODERN TOP NAVIGATION BAR */
+    .top-navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 99999;
+      background: var(--navbar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 0;
+      transition: all 0.3s ease;
+    }
+
+    .top-navbar.scrolled {
+      padding: 9px 0;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.35);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .navbar-brand-box {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .navbar-brand-box img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 2px solid #818cf8;
+    }
+
+    .navbar-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .navbar-brand-text .name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .navbar-brand-text .role {
+      font-size: 11px;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+
+    .top-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .top-nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .top-nav-links a:hover,
+    .top-nav-links a.active {
+      color: #ffffff;
+      background: rgba(99, 102, 241, 0.25);
+    }
+
+    .navbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-nav-cv {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-nav-cv:hover {
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.45);
+    }
+
+    .btn-theme-nav {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-theme-nav:hover {
+      background: rgba(99, 102, 241, 0.35);
+      border-color: #818cf8;
+      transform: rotate(15deg);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* Mobile Dropdown Drawer */
+    .mobile-nav-drawer {
+      display: none;
+      background: #0f172a;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 20px 20px 20px;
+    }
+
+    .mobile-nav-drawer.open {
+      display: block;
+    }
+
+    .mobile-nav-drawer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-nav-drawer a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+
+    .mobile-nav-drawer a:hover {
+      background: rgba(99, 102, 241, 0.22);
+      color: #ffffff;
+    }
+
+    @media (max-width: 1199px) {
+      .top-nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .navbar-brand-text .role {
+        display: none;
+      }
+      .navbar-brand-text .name {
+        font-size: 13px;
+      }
+      .btn-nav-cv span {
+        display: none;
+      }
     }
 
     /* Keyframe Animations */
@@ -142,136 +367,6 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* Theme Toggle Buttons (Sidebar & Floating Mobile/Quick Access) */
-    .theme-toggle-sidebar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin: 12px auto 16px auto;
-      padding: 8px 18px;
-      border-radius: 50px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #f8fafc;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .theme-toggle-sidebar:hover {
-      background: rgba(99, 102, 241, 0.35);
-      border-color: #818cf8;
-      transform: translateY(-2px);
-    }
-
-    .theme-fab {
-      position: fixed;
-      bottom: 70px;
-      right: 15px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--bg-card);
-      border: 1px solid var(--card-border);
-      color: var(--primary-indigo);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 19px;
-      cursor: pointer;
-      z-index: 9998;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .theme-fab:hover {
-      transform: scale(1.1) rotate(15deg);
-      border-color: var(--primary-indigo);
-    }
-
-    /* Sidebar / Header Modern */
-    .header.dark-background {
-      background: linear-gradient(180deg, #0f172a 0%, #020617 100%) !important;
-      border-right: 1px solid rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(12px);
-    }
-
-    .profile-img {
-      position: relative;
-      display: inline-block;
-      margin-bottom: 16px;
-    }
-
-    .profile-img::after {
-      content: '';
-      position: absolute;
-      inset: -5px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #6366f1, #06b6d4, #10b981);
-      z-index: -1;
-      opacity: 0.75;
-      filter: blur(6px);
-      transition: opacity 0.4s ease, filter 0.4s ease;
-    }
-
-    .profile-img:hover::after {
-      opacity: 1;
-      filter: blur(10px);
-    }
-
-    .profile-img img {
-      width: 145px !important;
-      height: 145px !important;
-      object-fit: cover;
-      object-position: center 20%;
-      border-radius: 50% !important;
-      border: 3px solid rgba(255, 255, 255, 0.85);
-      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .profile-img img:hover {
-      transform: scale(1.06) rotate(2deg);
-    }
-
-    .header .logo h1 {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.4;
-      padding: 0 10px;
-    }
-
-    .header .social-links a {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .header .social-links a:hover {
-      background: #4f46e5;
-      border-color: #818cf8;
-      transform: translateY(-4px) scale(1.08);
-      box-shadow: 0 6px 15px rgba(79, 70, 229, 0.4);
-    }
-
-    .navmenu a {
-      transition: all 0.25s ease;
-      border-radius: 10px;
-      margin: 2px 10px;
-      padding: 9px 14px !important;
-    }
-
-    .navmenu a:hover, .navmenu .active {
-      color: #ffffff !important;
-      background: rgba(99, 102, 241, 0.18);
-      transform: translateX(4px);
-    }
-
-    .navmenu a:hover .navicon, .navmenu .active .navicon {
-      color: #818cf8 !important;
-    }
-
     /* Section Headings */
     .section-title h2 {
       font-size: 30px;
@@ -294,11 +389,15 @@
       line-height: 1.7;
     }
 
-    /* Hero Section with Ambient Aurora Orbs */
+    /* Hero Section with Top Offset & Ambient Orbs */
     .hero {
       position: relative;
       overflow: hidden;
       background-color: #0f172a !important;
+      padding-top: 110px !important;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
     }
 
     .hero::before {
@@ -318,7 +417,7 @@
       width: 380px;
       height: 380px;
       background: rgba(99, 102, 241, 0.35);
-      top: -60px;
+      top: 40px;
       right: 8%;
       animation: floatSlow 9s ease-in-out infinite;
     }
@@ -503,7 +602,7 @@
       color: var(--primary-indigo) !important;
     }
 
-    /* Stats Cards (FIXED TYPOGRAPHY & AESTHETIC) */
+    /* Stats Cards (Proportional Typography) */
     .stats .stats-item {
       background: var(--bg-card) !important;
       border: 1px solid var(--card-border);
@@ -1130,49 +1229,60 @@
   <!-- Top Scroll Progress Line -->
   <div id="scroll-progress"></div>
 
-  <!-- Floating Quick Theme Toggle (Visible on Mobile & Desktop) -->
-  <button type="button" id="theme-fab" class="theme-fab" onclick="toggleTheme()" title="Ganti Mode Siang / Malam" aria-label="Toggle Theme">
-    <i class="bi bi-moon-stars-fill" id="fab-theme-icon"></i>
-  </button>
+  <!-- MODERN TOP NAVIGATION BAR (REPLACES LEFT SIDEBAR) -->
+  <nav class="top-navbar" id="top-navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <!-- Brand / Profile -->
+        <a href="#hero" class="navbar-brand-box">
+          <img src="assets/img/raven1.png" alt="Ravendiartha Muchlas Aldino">
+          <div class="navbar-brand-text">
+            <span class="name">RAVENDIARTHA M. A., S.Bns.</span>
+            <span class="role">Digital Marketing &amp; Performance Ads</span>
+          </div>
+        </a>
 
-  <header id="header" class="header dark-background d-flex flex-column">
-    <i class="header-toggle d-xl-none bi bi-list"></i>
+        <!-- Desktop Navigation Links -->
+        <ul class="top-nav-links">
+          <li><a href="#hero" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#resume">Resume</a></li>
+          <li><a href="#organization">Organization</a></li>
+          <li><a href="#certificate">Certificate</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
 
-    <div class="profile-img">
-      <img src="assets/img/raven1.png" alt="Ravendiartha Muchlas Aldino" class="img-fluid rounded-circle">
+        <!-- Right Actions: Download CV + Day/Night Toggle + Mobile Menu -->
+        <div class="navbar-actions">
+          <a href="assets/file/CV-RAVENDIARTHA-MUCHLAS-ALDINO-S.Bns.pdf" download="CV-RAVENDIARTHA-MUCHLAS-ALDINO-S.Bns.pdf" class="btn-nav-cv">
+            <i class="bi bi-download"></i> <span>Download CV</span>
+          </a>
+          <button type="button" class="btn-theme-nav" onclick="toggleTheme()" title="Ganti Mode Siang / Malam" aria-label="Toggle Theme">
+            <i class="bi bi-moon-stars-fill" id="nav-theme-icon"></i>
+          </button>
+          <button type="button" class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Menu">
+            <i class="bi bi-list" id="mobile-menu-icon"></i>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <a href="index.html" class="logo d-flex align-items-center justify-content-center">
-      <h1 class="sitename text-center">RAVENDIARTHA MUCHLAS ALDINO, S.Bns.</h1>
-    </a>
-
-    <div class="social-links text-center">
-      <a href="https://www.instagram.com/ravndrtha?igsh=MWt6c2ZsdDk3b2MzZw==" class="instagram" target="_blank" title="Instagram"><i class="bi bi-instagram"></i></a>
-      <a href="https://wa.me/6282246871839" class="google-plus" target="_blank" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-      <a href="https://www.linkedin.com/in/ravendiartha-aldino/" class="linkedin" target="_blank" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
-    </div>
-
-    <!-- Sidebar Day/Night Mode Switch -->
-    <button type="button" class="theme-toggle-sidebar" onclick="toggleTheme()" id="sidebar-theme-btn">
-      <i class="bi bi-moon-stars-fill" id="sidebar-theme-icon"></i>
-      <span id="sidebar-theme-text">Mode Malam</span>
-    </button>
-
-    <nav id="navmenu" class="navmenu">
+    <!-- Mobile Navigation Dropdown -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
       <ul>
-        <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i>Home</a></li>
-        <li><a href="#about"><i class="bi bi-person navicon"></i> About</a></li>
-        <li><a href="#skills"><i class="bi bi-layers navicon"></i> Skills &amp; Tools</a></li>
-        <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i> Resume</a></li>
-        <li><a href="assets/file/CV-RAVENDIARTHA-MUCHLAS-ALDINO-S.Bns.pdf" download="CV-RAVENDIARTHA-MUCHLAS-ALDINO-S.Bns.pdf"><i class="bi bi-download navicon"></i> Download CV</a></li>
-        <li><a href="#organization"><i class="bi bi-people navicon"></i> Organization</a></li>
-        <li><a href="#certificate"><i class="bi bi-award navicon"></i> Certificate</a></li>
-        <li><a href="#portfolio"><i class="bi bi-images navicon"></i> Portfolio</a></li>
-        <li><a href="#contact"><i class="bi bi-envelope navicon"></i> Contact</a></li>
+        <li><a href="#hero" onclick="closeMobileNav()"><i class="bi bi-house"></i> Home</a></li>
+        <li><a href="#about" onclick="closeMobileNav()"><i class="bi bi-person"></i> About</a></li>
+        <li><a href="#skills" onclick="closeMobileNav()"><i class="bi bi-layers"></i> Skills &amp; Tools</a></li>
+        <li><a href="#resume" onclick="closeMobileNav()"><i class="bi bi-file-earmark-text"></i> Resume</a></li>
+        <li><a href="#organization" onclick="closeMobileNav()"><i class="bi bi-people"></i> Organization</a></li>
+        <li><a href="#certificate" onclick="closeMobileNav()"><i class="bi bi-award"></i> Certificate</a></li>
+        <li><a href="#portfolio" onclick="closeMobileNav()"><i class="bi bi-images"></i> Portfolio</a></li>
+        <li><a href="#contact" onclick="closeMobileNav()"><i class="bi bi-envelope"></i> Contact</a></li>
       </ul>
-    </nav>
-
-  </header>
+    </div>
+  </nav>
 
   <main class="main">
 
@@ -1270,7 +1380,7 @@
 
     </section><!-- /About Section -->
 
-    <!-- Stats Section (Clean & Proportional Typography) -->
+    <!-- Stats Section -->
     <section id="stats" class="stats section light-background">
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -1899,25 +2009,31 @@
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
 
-  <!-- Interactive Animations & Day/Night Mode Script -->
+  <!-- Interactive Top Nav, Animations & Day/Night Mode Script -->
   <script>
-    // 1. Light / Dark Mode Management
+    // 1. Mobile Navigation Drawer
+    function toggleMobileNav() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const icon = document.getElementById('mobile-menu-icon');
+      drawer.classList.toggle('open');
+      icon.className = drawer.classList.contains('open') ? 'bi bi-x-lg' : 'bi bi-list';
+    }
+
+    function closeMobileNav() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const icon = document.getElementById('mobile-menu-icon');
+      drawer.classList.remove('open');
+      icon.className = 'bi bi-list';
+    }
+
+    // 2. Light / Dark Mode Management
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
       localStorage.setItem('portfolio-theme', theme);
 
-      const sidebarIcon = document.getElementById('sidebar-theme-icon');
-      const sidebarText = document.getElementById('sidebar-theme-text');
-      const fabIcon = document.getElementById('fab-theme-icon');
-
-      if (theme === 'dark') {
-        sidebarIcon.className = 'bi bi-sun-fill text-warning';
-        sidebarText.textContent = 'Mode Siang';
-        fabIcon.className = 'bi bi-sun-fill text-warning';
-      } else {
-        sidebarIcon.className = 'bi bi-moon-stars-fill';
-        sidebarText.textContent = 'Mode Malam';
-        fabIcon.className = 'bi bi-moon-stars-fill';
+      const navIcon = document.getElementById('nav-theme-icon');
+      if (navIcon) {
+        navIcon.className = theme === 'dark' ? 'bi bi-sun-fill text-warning' : 'bi bi-moon-stars-fill';
       }
     }
 
@@ -1926,21 +2042,45 @@
       applyTheme(current === 'light' ? 'dark' : 'light');
     }
 
-    // Load saved theme on page startup
     (function initTheme() {
       const savedTheme = localStorage.getItem('portfolio-theme') || 'light';
       applyTheme(savedTheme);
     })();
 
-    // 2. Scroll Progress Bar
+    // 3. Scroll Progress Bar & Navbar Shadow + Active Section Highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.top-nav-links a');
+
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
       document.getElementById('scroll-progress').style.width = scrollPercent + '%';
+
+      const navbar = document.getElementById('top-navbar');
+      if (scrollTop > 30) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+
+      let currentSection = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 130;
+        if (scrollTop >= top) {
+          currentSection = sec.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + currentSection) {
+          link.classList.add('active');
+        }
+      });
     });
 
-    // 3. Subtle 3D Tilt Effect on Cards (Desktop)
+    // 4. Subtle 3D Tilt Effect on Cards (Desktop)
     document.querySelectorAll('.tilt-card').forEach(card => {
       card.addEventListener('mousemove', e => {
         if (window.innerWidth < 992) return;
@@ -1959,7 +2099,7 @@
       });
     });
 
-    // 4. Copy Email Button
+    // 5. Copy Email Button
     function copyEmail() {
       navigator.clipboard.writeText("ravendiartha5@gmail.com");
       const btn = document.getElementById("copy-btn");
