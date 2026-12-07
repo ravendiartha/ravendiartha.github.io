@@ -27,7 +27,7 @@
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
 
-  <!-- Top Navbar, Full-Width Layout, Animations & Day/Night Mode Stylesheet -->
+  <!-- Modern Executive Split-Hero, Top Navbar, Animations & Day/Night Mode -->
   <style>
     :root,
     [data-theme="light"] {
@@ -48,7 +48,7 @@
       --pill-bg: #f1f5f9;
       --pill-text: #334155;
       --pill-border: #e2e8f0;
-      --navbar-bg: rgba(15, 23, 42, 0.88);
+      --navbar-bg: rgba(9, 13, 26, 0.85);
       --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.04);
       --shadow-card-hover: 0 18px 36px rgba(79, 70, 229, 0.1);
     }
@@ -71,7 +71,7 @@
       --pill-bg: rgba(255, 255, 255, 0.06);
       --pill-text: #e2e8f0;
       --pill-border: rgba(255, 255, 255, 0.1);
-      --navbar-bg: rgba(2, 6, 23, 0.9);
+      --navbar-bg: rgba(2, 6, 23, 0.92);
       --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.25);
       --shadow-card-hover: 0 18px 38px rgba(99, 102, 241, 0.22);
     }
@@ -88,7 +88,7 @@
       transition: background-color 0.35s ease, color 0.35s ease;
     }
 
-    /* OVERRIDE SIDEBAR KIRI & PRELOADER BAWAAN MAIN.CSS */
+    /* OVERRIDE SIDEBAR & PRELOADER BAWAAN */
     .header,
     #preloader {
       display: none !important;
@@ -138,16 +138,16 @@
       right: 0;
       z-index: 99999;
       background: var(--navbar-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 12px 0;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 13px 0;
       transition: all 0.3s ease;
     }
 
     .top-navbar.scrolled {
       padding: 9px 0;
-      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.35);
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.45);
     }
 
     .navbar-inner {
@@ -170,7 +170,7 @@
       height: 38px;
       border-radius: 50%;
       object-fit: cover;
-      object-position: center 20%;
+      object-position: center 15%;
       border: 2px solid #818cf8;
     }
 
@@ -181,7 +181,7 @@
     }
 
     .navbar-brand-text .name {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       color: #ffffff;
       letter-spacing: -0.01em;
@@ -230,8 +230,8 @@
       color: #ffffff;
       font-size: 12.5px;
       font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 8px;
+      padding: 8px 15px;
+      border-radius: 9px;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -281,7 +281,6 @@
       cursor: pointer;
     }
 
-    /* Mobile Dropdown Drawer */
     .mobile-nav-drawer {
       display: none;
       background: #0f172a;
@@ -343,12 +342,17 @@
     /* Keyframe Animations */
     @keyframes floatSlow {
       0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(20px, -25px) scale(1.06); }
+      50% { transform: translate(18px, -22px) scale(1.05); }
     }
 
     @keyframes floatReverse {
       0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(-25px, 20px) scale(0.95); }
+      50% { transform: translate(-20px, 18px) scale(0.96); }
+    }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
     }
 
     @keyframes gradientShift {
@@ -366,6 +370,394 @@
     @keyframes marqueeScroll {
       0% { transform: translateX(0%); }
       100% { transform: translateX(-50%); }
+    }
+
+    /* ==============================================================
+       MODERN EXECUTIVE SPLIT-SCREEN HERO SECTION (AESTHETIC UPGRADE)
+       ============================================================== */
+    .hero-executive {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 18% 20%, #1e1b4b 0%, #090d1a 48%, #040711 100%) !important;
+      padding: 135px 0 95px 0 !important;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      color: #ffffff !important;
+    }
+
+    /* Subtle Modern Dot Grid Overlay */
+    .hero-grid-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 55%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 55%, transparent 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-orb-1 {
+      width: 420px;
+      height: 420px;
+      background: rgba(99, 102, 241, 0.32);
+      top: -60px;
+      left: -40px;
+      animation: floatSlow 10s ease-in-out infinite;
+    }
+
+    .hero-orb-2 {
+      width: 380px;
+      height: 380px;
+      background: rgba(6, 182, 212, 0.24);
+      bottom: -80px;
+      right: 5%;
+      animation: floatReverse 12s ease-in-out infinite;
+    }
+
+    .hero-executive .container {
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      padding: 7px 16px;
+      border-radius: 50px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      background-color: #10b981;
+      border-radius: 50%;
+      animation: pulseRing 2s infinite;
+    }
+
+    .hero-eyebrow {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .hero-title .gradient-name {
+      background: linear-gradient(95deg, #ffffff 0%, #c7d2fe 45%, #67e8f9 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 7s ease infinite;
+    }
+
+    .hero-title .degree-pill {
+      display: inline-block;
+      font-size: 0.48em;
+      font-weight: 700;
+      vertical-align: middle;
+      background: rgba(99, 102, 241, 0.22);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      color: #c7d2fe;
+      padding: 4px 12px;
+      border-radius: 8px;
+      margin-left: 6px;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-role-line {
+      font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+      font-weight: 500;
+      color: #94a3b8;
+      margin-bottom: 18px;
+      min-height: 34px;
+    }
+
+    .hero-role-line span.typed {
+      color: #f8fafc;
+      font-weight: 700;
+      border-bottom: 2px solid #38bdf8;
+      padding-bottom: 2px;
+    }
+
+    .hero-summary {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #cbd5e1;
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .btn-hero-primary {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #ffffff;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(79, 70, 229, 0.42);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn-hero-primary:hover {
+      color: #ffffff;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 32px rgba(79, 70, 229, 0.6);
+    }
+
+    .btn-hero-glass {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn-hero-glass:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.38);
+      color: #ffffff;
+      transform: translateY(-3px);
+    }
+
+    /* Quick Platform Trust Strip in Hero */
+    .hero-platforms {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .hero-platforms span.label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-right: 4px;
+    }
+
+    .platform-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    .platform-chip i {
+      color: #38bdf8;
+    }
+
+    /* Right Column: Executive Profile Card Showcase */
+    .hero-profile-wrapper {
+      position: relative;
+      max-width: 390px;
+      margin: 0 auto;
+    }
+
+    .hero-profile-glow {
+      position: absolute;
+      inset: -14px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.45), rgba(6, 182, 212, 0.35));
+      border-radius: 30px;
+      filter: blur(22px);
+      z-index: 0;
+      opacity: 0.75;
+    }
+
+    .hero-profile-card {
+      position: relative;
+      z-index: 1;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-profile-img-box {
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      aspect-ratio: 4 / 4.4;
+      position: relative;
+    }
+
+    .hero-profile-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .hero-card-footer {
+      padding: 14px 6px 4px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-card-footer .info-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .hero-card-footer .info-sub {
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin: 0;
+    }
+
+    .hero-gpa-badge {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* Floating Glass Metric Badges Around Photo */
+    .floating-glass-pill {
+      position: absolute;
+      z-index: 2;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      animation: floatBadge 4.5s ease-in-out infinite;
+    }
+
+    .floating-pill-left {
+      bottom: 86px;
+      left: -26px;
+    }
+
+    .floating-pill-right {
+      top: 26px;
+      right: -22px;
+      animation-delay: 1.8s;
+    }
+
+    .floating-glass-pill .pill-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(99, 102, 241, 0.25);
+      color: #818cf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .floating-glass-pill .pill-text strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .floating-glass-pill .pill-text span {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 991px) {
+      .hero-executive {
+        padding: 115px 0 70px 0 !important;
+        text-align: center;
+      }
+      .hero-summary {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-cta-group,
+      .hero-platforms {
+        justify-content: center;
+      }
+      .hero-profile-wrapper {
+        margin-top: 36px;
+        max-width: 330px;
+      }
+      .floating-pill-left {
+        left: -10px;
+      }
+      .floating-pill-right {
+        right: -10px;
+      }
     }
 
     /* Section Headings */
@@ -390,149 +782,9 @@
       line-height: 1.7;
     }
 
-    /* Hero Section with Top Offset & Ambient Orbs */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background-color: #0f172a !important;
-      padding-top: 110px !important;
-      min-height: 92vh;
-      display: flex;
-      align-items: center;
-    }
-
-    .hero::before {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 27, 75, 0.82) 50%, rgba(15, 23, 42, 0.92) 100%) !important;
-      z-index: 2;
-    }
-
-    .hero-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(75px);
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    .hero-orb-1 {
-      width: 380px;
-      height: 380px;
-      background: rgba(99, 102, 241, 0.35);
-      top: 40px;
-      right: 8%;
-      animation: floatSlow 9s ease-in-out infinite;
-    }
-
-    .hero-orb-2 {
-      width: 320px;
-      height: 320px;
-      background: rgba(6, 182, 212, 0.28);
-      bottom: -40px;
-      left: 10%;
-      animation: floatReverse 11s ease-in-out infinite;
-    }
-
-    .hero .container {
-      z-index: 3;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #e0e7ff;
-      padding: 7px 18px;
-      border-radius: 50px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-    }
-
-    .hero-badge .dot {
-      width: 9px;
-      height: 9px;
-      background-color: #10b981;
-      border-radius: 50%;
-      animation: pulseRing 2s infinite;
-    }
-
-    .hero h2 {
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 14px;
-      background: linear-gradient(90deg, #ffffff, #c7d2fe, #67e8f9, #ffffff);
-      background-size: 250% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: gradientShift 7s ease infinite;
-    }
-
-    .hero p span.typed {
-      border-bottom: 3px solid #38bdf8;
-      color: #e0f2fe;
-      font-weight: 600;
-    }
-
-    .hero-cta-group {
-      margin-top: 34px;
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .btn-hero-primary {
-      background: linear-gradient(135deg, #4f46e5, #6366f1);
-      color: #ffffff;
-      padding: 13px 28px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 14.5px;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      text-decoration: none;
-      box-shadow: 0 10px 25px rgba(79, 70, 229, 0.4);
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .btn-hero-primary:hover {
-      color: #ffffff;
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 15px 32px rgba(79, 70, 229, 0.55);
-    }
-
-    .btn-hero-glass {
-      background: rgba(255, 255, 255, 0.09);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #ffffff;
-      padding: 13px 28px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 14.5px;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      text-decoration: none;
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .btn-hero-glass:hover {
-      background: rgba(255, 255, 255, 0.18);
-      border-color: rgba(255, 255, 255, 0.45);
-      color: #ffffff;
-      transform: translateY(-3px) scale(1.02);
-    }
-
     /* Infinite Aesthetic Marquee Bar */
     .marquee-wrapper {
-      background: #0f172a;
+      background: #060913;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       padding: 13px 0;
@@ -1243,7 +1495,7 @@
         <a href="#hero" class="navbar-brand-box">
           <img src="assets/img/raven1.png" alt="Ravendiartha Muchlas Aldino">
           <div class="navbar-brand-text">
-            <span class="name">RAVENDIARTHA M. A., S.Bns.</span>
+            <span class="name">Ravendiartha M. A., S.Bns.</span>
             <span class="role">Digital Marketing &amp; Performance Ads</span>
           </div>
         </a>
@@ -1292,29 +1544,95 @@
 
   <main class="main">
 
-    <!-- Hero Section -->
-    <section id="hero" class="hero section dark-background">
+    <!-- EXECUTIVE SPLIT-SCREEN HERO SECTION -->
+    <section id="hero" class="hero-executive">
 
-      <img src="assets/img/profile.jpg" alt="Background Hero" data-aos="fade-in" class="">
-
-      <!-- Ambient Floating Glowing Orbs -->
+      <!-- Subtle Grid & Ambient Orbs -->
+      <div class="hero-grid-pattern"></div>
       <div class="hero-orb hero-orb-1"></div>
       <div class="hero-orb hero-orb-2"></div>
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="hero-badge">
-          <span class="dot"></span> Available for Full-Time Opportunities
-        </div>
-        <h2>RAVENDIARTHA MUCHLAS ALDINO, S.Bns.</h2>
-        <p>I'm <span class="typed" data-typed-items="Digital Marketing Ads Specialist, Performance Marketing Specialist, E-Commerce &amp; Marketplace Specialist, Conversion Rate Optimizer (CRO)">Digital Marketing Ads Specialist</span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span></p>
+      <div class="container">
+        <div class="row align-items-center gy-5">
 
-        <div class="hero-cta-group">
-          <a href="#portfolio" class="btn-hero-primary">
-            <i class="bi bi-grid-1x2"></i> Lihat Portofolio
-          </a>
-          <a href="assets/file/CV-RAVENDIARTHA-MUCHLAS-ALDINO-S.Bns.pdf" download="CV-RAVENDIARTHA-MUCHLAS-ALDINO-S.Bns.pdf" class="btn-hero-glass">
-            <i class="bi bi-file-earmark-arrow-down"></i> Download CV (PDF)
-          </a>
+          <!-- Left Column: Typography & CTA -->
+          <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
+            <div class="hero-badge">
+              <span class="dot"></span> Available for Full-Time Opportunities
+            </div>
+
+            <div class="hero-eyebrow">Digital Growth &amp; Performance Portfolio</div>
+
+            <h1 class="hero-title">
+              <span class="gradient-name">Ravendiartha Muchlas Aldino</span>
+              <span class="degree-pill">S.Bns.</span>
+            </h1>
+
+            <p class="hero-role-line">
+              I'm a <span class="typed" data-typed-items="Digital Marketing Ads Specialist, Performance Marketing Specialist, E-Commerce &amp; Marketplace Specialist, Conversion Rate Optimizer (CRO)">Digital Marketing Ads Specialist</span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span>
+            </p>
+
+            <p class="hero-summary">
+              Sarjana Bisnis Digital (ULBI) dengan keahlian mengelola kampanye iklan berbayar (Meta Ads, Google Ads, TikTok Ads), optimalisasi toko Shopee/TikTok Shop, serta perancangan funnel konversi berbasis data.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#portfolio" class="btn-hero-primary">
+                <i class="bi bi-grid-1x2"></i> Lihat Portofolio
+              </a>
+              <a href="assets/file/CV-RAVENDIARTHA-MUCHLAS-ALDINO-S.Bns.pdf" download="CV-RAVENDIARTHA-MUCHLAS-ALDINO-S.Bns.pdf" class="btn-hero-glass">
+                <i class="bi bi-file-earmark-arrow-down"></i> Download CV (PDF)
+              </a>
+            </div>
+
+            <div class="hero-platforms">
+              <span class="label">Core Stack:</span>
+              <span class="platform-chip"><i class="bi bi-meta"></i> Meta Ads</span>
+              <span class="platform-chip"><i class="bi bi-google"></i> Google Ads</span>
+              <span class="platform-chip"><i class="bi bi-tiktok"></i> TikTok Ads</span>
+              <span class="platform-chip"><i class="bi bi-bag-check"></i> Shopee &amp; TikTok Shop</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Glassmorphism Executive Profile Card -->
+          <div class="col-lg-5" data-aos="zoom-in" data-aos-delay="200">
+            <div class="hero-profile-wrapper">
+              <div class="hero-profile-glow"></div>
+
+              <!-- Floating Badge Top Right -->
+              <div class="floating-glass-pill floating-pill-right">
+                <div class="pill-icon"><i class="bi bi-graph-up-arrow"></i></div>
+                <div class="pill-text">
+                  <strong>Paid Ads &amp; CRO</strong>
+                  <span>Data-Driven Growth</span>
+                </div>
+              </div>
+
+              <!-- Floating Badge Bottom Left -->
+              <div class="floating-glass-pill floating-pill-left">
+                <div class="pill-icon" style="background: rgba(6, 182, 212, 0.22); color: #22d3ee;"><i class="bi bi-geo-alt-fill"></i></div>
+                <div class="pill-text">
+                  <strong>Bandung, Indonesia</strong>
+                  <span>Open to Onsite / Remote</span>
+                </div>
+              </div>
+
+              <!-- Main Glass Card -->
+              <div class="hero-profile-card tilt-card">
+                <div class="hero-profile-img-box">
+                  <img src="assets/img/raven1.png" alt="Ravendiartha Muchlas Aldino, S.Bns.">
+                </div>
+                <div class="hero-card-footer">
+                  <div>
+                    <p class="info-title">Ravendiartha M. A., S.Bns.</p>
+                    <p class="info-sub">Sarjana Bisnis Digital • ULBI</p>
+                  </div>
+                  <span class="hero-gpa-badge">IPK 3.37 / 4.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
 
