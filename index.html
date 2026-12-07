@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light">
+<html lang="id" data-theme="dark">
 
 <head>
   <meta charset="utf-8">
@@ -27,53 +27,52 @@
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
 
-  <!-- Modern Executive Split-Hero, Top Navbar, Animations & Day/Night Mode -->
   <style>
     :root,
+    [data-theme="dark"] {
+      --primary-blue: #3b82f6;
+      --primary-blue-hover: #2563eb;
+      --accent-sky: #60a5fa;
+      --bg-hero: radial-gradient(circle at 25% 20%, #0f1c38 0%, #060b18 52%, #03060e 100%);
+      --bg-main: #060b18;
+      --bg-section-alt: #0a1124;
+      --bg-card: #0f172a;
+      --bg-card-subtle: #162038;
+      --card-border: rgba(255, 255, 255, 0.09);
+      --card-border-hover: rgba(59, 130, 246, 0.45);
+      --text-heading: #ffffff;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --pill-bg: rgba(255, 255, 255, 0.06);
+      --pill-text: #e2e8f0;
+      --pill-border: rgba(255, 255, 255, 0.1);
+      --nav-pill-bg: rgba(15, 23, 42, 0.82);
+      --nav-pill-border: rgba(255, 255, 255, 0.12);
+      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.35);
+      --shadow-card-hover: 0 18px 38px rgba(59, 130, 246, 0.2);
+    }
+
     [data-theme="light"] {
-      --primary-indigo: #4f46e5;
-      --primary-indigo-hover: #4338ca;
-      --accent-cyan: #06b6d4;
-      --accent-emerald: #10b981;
-      --primary-soft: rgba(79, 70, 229, 0.09);
+      --primary-blue: #2563eb;
+      --primary-blue-hover: #1d4ed8;
+      --accent-sky: #3b82f6;
+      --bg-hero: radial-gradient(circle at 25% 20%, #eff6ff 0%, #f8fafc 55%, #f1f5f9 100%);
       --bg-main: #ffffff;
       --bg-section-alt: #f8fafc;
       --bg-card: #ffffff;
       --bg-card-subtle: #f1f5f9;
       --card-border: #e2e8f0;
-      --card-border-hover: #c7d2fe;
+      --card-border-hover: #93c5fd;
       --text-heading: #0f172a;
       --text-body: #334155;
       --text-muted: #64748b;
       --pill-bg: #f1f5f9;
       --pill-text: #334155;
       --pill-border: #e2e8f0;
-      --navbar-bg: rgba(9, 13, 26, 0.85);
-      --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.04);
-      --shadow-card-hover: 0 18px 36px rgba(79, 70, 229, 0.1);
-    }
-
-    [data-theme="dark"] {
-      --primary-indigo: #818cf8;
-      --primary-indigo-hover: #6366f1;
-      --accent-cyan: #22d3ee;
-      --accent-emerald: #34d399;
-      --primary-soft: rgba(129, 140, 248, 0.14);
-      --bg-main: #0b1120;
-      --bg-section-alt: #0f172a;
-      --bg-card: #1e293b;
-      --bg-card-subtle: #162032;
-      --card-border: rgba(255, 255, 255, 0.09);
-      --card-border-hover: rgba(129, 140, 248, 0.45);
-      --text-heading: #f8fafc;
-      --text-body: #cbd5e1;
-      --text-muted: #94a3b8;
-      --pill-bg: rgba(255, 255, 255, 0.06);
-      --pill-text: #e2e8f0;
-      --pill-border: rgba(255, 255, 255, 0.1);
-      --navbar-bg: rgba(2, 6, 23, 0.92);
-      --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.25);
-      --shadow-card-hover: 0 18px 38px rgba(99, 102, 241, 0.22);
+      --nav-pill-bg: rgba(255, 255, 255, 0.88);
+      --nav-pill-border: rgba(15, 23, 42, 0.1);
+      --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
+      --shadow-card-hover: 0 16px 34px rgba(37, 99, 235, 0.12);
     }
 
     html {
@@ -88,7 +87,7 @@
       transition: background-color 0.35s ease, color 0.35s ease;
     }
 
-    /* OVERRIDE SIDEBAR & PRELOADER BAWAAN */
+    /* Sembunyikan sidebar & preloader bawaan */
     .header,
     #preloader {
       display: none !important;
@@ -102,11 +101,6 @@
       width: 100% !important;
     }
 
-    h1, h2, h3, h4, h5, h6 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      letter-spacing: -0.02em;
-    }
-
     section, .section {
       background-color: var(--bg-main) !important;
       color: var(--text-body) !important;
@@ -117,83 +111,37 @@
       background-color: var(--bg-section-alt) !important;
     }
 
-    /* Top Scroll Progress Indicator */
-    #scroll-progress {
+    /* ==========================================================
+       FLOATING CENTER PILL NAVBAR (SEPERTI REFERENSI)
+       ========================================================== */
+    .floating-nav-wrapper {
       position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, #6366f1, #06b6d4, #10b981);
-      z-index: 100001;
-      transition: width 0.1s ease-out;
-      box-shadow: 0 0 10px rgba(99, 102, 241, 0.7);
-    }
-
-    /* MODERN TOP NAVIGATION BAR */
-    .top-navbar {
-      position: fixed;
-      top: 0;
+      top: 22px;
       left: 0;
       right: 0;
       z-index: 99999;
-      background: var(--navbar-bg);
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+
+    .floating-pill-nav {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--nav-pill-bg);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 13px 0;
+      border: 1px solid var(--nav-pill-border);
+      padding: 7px 10px;
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
       transition: all 0.3s ease;
     }
 
-    .top-navbar.scrolled {
-      padding: 9px 0;
-      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.45);
-    }
-
-    .navbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .navbar-brand-box {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-      color: #ffffff;
-    }
-
-    .navbar-brand-box img {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center 15%;
-      border: 2px solid #818cf8;
-    }
-
-    .navbar-brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-
-    .navbar-brand-text .name {
-      font-size: 14px;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: -0.01em;
-    }
-
-    .navbar-brand-text .role {
-      font-size: 11px;
-      font-weight: 500;
-      color: #94a3b8;
-    }
-
-    .top-nav-links {
+    .floating-pill-nav ul {
       display: flex;
       align-items: center;
       gap: 4px;
@@ -202,567 +150,501 @@
       padding: 0;
     }
 
-    .top-nav-links a {
-      color: #cbd5e1;
+    .floating-pill-nav ul li a {
+      display: inline-block;
+      color: var(--text-muted);
       text-decoration: none;
       font-size: 13px;
       font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
       transition: all 0.25s ease;
       white-space: nowrap;
     }
 
-    .top-nav-links a:hover,
-    .top-nav-links a.active {
-      color: #ffffff;
-      background: rgba(99, 102, 241, 0.25);
+    .floating-pill-nav ul li a:hover {
+      color: var(--text-heading);
     }
 
-    .navbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .floating-pill-nav ul li a.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text-heading);
     }
 
-    .btn-nav-cv {
-      background: linear-gradient(135deg, #4f46e5, #6366f1);
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 8px 15px;
-      border-radius: 9px;
-      text-decoration: none;
+    [data-theme="light"] .floating-pill-nav ul li a.active {
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--primary-blue);
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--nav-pill-border);
+      margin: 0 4px;
+    }
+
+    .nav-theme-switch {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: all 0.25s ease;
-      white-space: nowrap;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--nav-pill-border);
+      border-radius: 999px;
+      padding: 3px;
     }
 
-    .btn-nav-cv:hover {
-      color: #ffffff;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.45);
-    }
-
-    .btn-theme-nav {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #f8fafc;
+    .nav-theme-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      font-size: 13px;
       cursor: pointer;
       transition: all 0.25s ease;
     }
 
-    .btn-theme-nav:hover {
-      background: rgba(99, 102, 241, 0.35);
-      border-color: #818cf8;
-      transform: rotate(15deg);
+    .nav-theme-btn.active-mode {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--text-heading);
     }
 
-    .mobile-menu-btn {
-      display: none;
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+    [data-theme="light"] .nav-theme-btn.active-mode {
+      background: #2563eb;
       color: #ffffff;
+    }
+
+    .mobile-pill-toggle {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-heading);
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 18px;
       cursor: pointer;
     }
 
-    .mobile-nav-drawer {
-      display: none;
-      background: #0f172a;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 14px 20px 20px 20px;
-    }
-
-    .mobile-nav-drawer.open {
-      display: block;
-    }
-
-    .mobile-nav-drawer ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .mobile-nav-drawer a {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #e2e8f0;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 10px 12px;
-      border-radius: 8px;
-    }
-
-    .mobile-nav-drawer a:hover {
-      background: rgba(99, 102, 241, 0.22);
-      color: #ffffff;
-    }
-
-    @media (max-width: 1199px) {
-      .top-nav-links {
+    @media (max-width: 991px) {
+      .floating-pill-nav ul {
         display: none;
       }
-      .mobile-menu-btn {
+      .floating-pill-nav.mobile-open {
+        border-radius: 22px;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        max-width: 340px;
+        padding: 14px;
+      }
+      .floating-pill-nav.mobile-open ul {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 10px;
+      }
+      .floating-pill-nav.mobile-open ul li a {
+        display: block;
+        text-align: center;
+      }
+      .mobile-pill-toggle {
         display: inline-flex;
       }
     }
 
-    @media (max-width: 576px) {
-      .navbar-brand-text .role {
-        display: none;
-      }
-      .navbar-brand-text .name {
-        font-size: 13px;
-      }
-      .btn-nav-cv span {
-        display: none;
-      }
-    }
-
-    /* Keyframe Animations */
-    @keyframes floatSlow {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(18px, -22px) scale(1.05); }
-    }
-
-    @keyframes floatReverse {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(-20px, 18px) scale(0.96); }
-    }
-
-    @keyframes floatBadge {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
-    }
-
-    @keyframes gradientShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    @keyframes pulseRing {
-      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
-
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* ==============================================================
-       MODERN EXECUTIVE SPLIT-SCREEN HERO SECTION (AESTHETIC UPGRADE)
-       ============================================================== */
-    .hero-executive {
+    /* ==========================================================
+       HERO SECTION DENGAN STARFIELD & LANYARD ID CARD GANTUNG
+       ========================================================== */
+    .lanyard-hero {
       position: relative;
+      min-height: 100vh;
+      background: var(--bg-hero) !important;
       overflow: hidden;
-      background: radial-gradient(circle at 18% 20%, #1e1b4b 0%, #090d1a 48%, #040711 100%) !important;
-      padding: 135px 0 95px 0 !important;
-      min-height: 92vh;
       display: flex;
       align-items: center;
-      color: #ffffff !important;
+      padding: 120px 0 80px 0 !important;
     }
 
-    /* Subtle Modern Dot Grid Overlay */
-    .hero-grid-pattern {
+    /* Starfield Particles Canvas */
+    #starfield-canvas {
       position: absolute;
       inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 55%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 55%, transparent 100%);
+      width: 100%;
+      height: 100%;
       pointer-events: none;
       z-index: 1;
     }
 
-    .hero-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(85px);
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .hero-orb-1 {
-      width: 420px;
-      height: 420px;
-      background: rgba(99, 102, 241, 0.32);
-      top: -60px;
-      left: -40px;
-      animation: floatSlow 10s ease-in-out infinite;
-    }
-
-    .hero-orb-2 {
-      width: 380px;
-      height: 380px;
-      background: rgba(6, 182, 212, 0.24);
-      bottom: -80px;
-      right: 5%;
-      animation: floatReverse 12s ease-in-out infinite;
-    }
-
-    .hero-executive .container {
+    .lanyard-hero .container {
       position: relative;
       z-index: 3;
     }
 
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #e2e8f0;
-      padding: 7px 16px;
-      border-radius: 50px;
-      font-size: 12.5px;
-      font-weight: 600;
-      margin-bottom: 22px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-    }
-
-    .hero-badge .dot {
-      width: 8px;
-      height: 8px;
-      background-color: #10b981;
-      border-radius: 50%;
-      animation: pulseRing 2s infinite;
-    }
-
-    .hero-eyebrow {
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #38bdf8;
-      margin-bottom: 10px;
-    }
-
-    .hero-title {
-      font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+    /* Left Typography (Persis Struktur Referensi) */
+    .hero-greeting {
+      font-size: clamp(2rem, 3.6vw, 3.1rem);
       font-weight: 800;
-      line-height: 1.16;
+      color: var(--accent-sky);
+      line-height: 1.12;
+      margin-bottom: 2px;
       letter-spacing: -0.03em;
-      margin-bottom: 16px;
-      color: #ffffff;
     }
 
-    .hero-title .gradient-name {
-      background: linear-gradient(95deg, #ffffff 0%, #c7d2fe 45%, #67e8f9 100%);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: gradientShift 7s ease infinite;
+    .hero-fullname {
+      font-size: clamp(2.1rem, 3.9vw, 3.35rem);
+      font-weight: 800;
+      color: var(--text-heading);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      letter-spacing: -0.03em;
     }
 
-    .hero-title .degree-pill {
-      display: inline-block;
-      font-size: 0.48em;
-      font-weight: 700;
-      vertical-align: middle;
-      background: rgba(99, 102, 241, 0.22);
-      border: 1px solid rgba(129, 140, 248, 0.45);
-      color: #c7d2fe;
-      padding: 4px 12px;
-      border-radius: 8px;
-      margin-left: 6px;
-      letter-spacing: 0.01em;
-    }
-
-    .hero-role-line {
-      font-size: clamp(1.05rem, 1.6vw, 1.3rem);
-      font-weight: 500;
-      color: #94a3b8;
+    .hero-subtitle-role {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text-body);
       margin-bottom: 18px;
-      min-height: 34px;
     }
 
-    .hero-role-line span.typed {
-      color: #f8fafc;
-      font-weight: 700;
-      border-bottom: 2px solid #38bdf8;
-      padding-bottom: 2px;
+    .hero-bio-text {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 30px;
     }
 
-    .hero-summary {
-      font-size: 15px;
-      line-height: 1.7;
-      color: #cbd5e1;
-      max-width: 560px;
-      margin-bottom: 28px;
-    }
-
-    .hero-cta-group {
+    .hero-btn-row {
       display: flex;
+      align-items: center;
       gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 32px;
+      margin-bottom: 36px;
     }
 
-    .btn-hero-primary {
-      background: linear-gradient(135deg, #4f46e5, #6366f1);
+    .btn-lanyard-primary {
+      background: var(--primary-blue);
       color: #ffffff;
-      padding: 13px 26px;
-      border-radius: 12px;
+      font-size: 13.5px;
       font-weight: 600;
-      font-size: 14px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      text-decoration: none;
-      box-shadow: 0 10px 25px rgba(79, 70, 229, 0.42);
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.38);
+      transition: all 0.25s ease;
     }
 
-    .btn-hero-primary:hover {
+    .btn-lanyard-primary:hover {
+      background: var(--primary-blue-hover);
       color: #ffffff;
-      transform: translateY(-3px);
-      box-shadow: 0 15px 32px rgba(79, 70, 229, 0.6);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(59, 130, 246, 0.5);
     }
 
-    .btn-hero-glass {
-      background: rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #f8fafc;
-      padding: 13px 26px;
-      border-radius: 12px;
+    .btn-lanyard-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      color: var(--text-heading);
+      font-size: 13.5px;
       font-weight: 600;
-      font-size: 14px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      text-decoration: none;
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      gap: 8px;
+      backdrop-filter: blur(10px);
+      transition: all 0.25s ease;
     }
 
-    .btn-hero-glass:hover {
-      background: rgba(255, 255, 255, 0.15);
-      border-color: rgba(255, 255, 255, 0.38);
-      color: #ffffff;
-      transform: translateY(-3px);
+    .btn-lanyard-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--accent-sky);
+      color: var(--text-heading);
+      transform: translateY(-2px);
     }
 
-    /* Quick Platform Trust Strip in Hero */
-    .hero-platforms {
+    /* Find Me Strip */
+    .find-me-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      gap: 12px;
     }
 
-    .hero-platforms span.label {
-      font-size: 12px;
-      font-weight: 600;
-      color: #64748b;
+    .find-me-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      color: var(--text-muted);
       margin-right: 4px;
     }
 
-    .platform-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #cbd5e1;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 8px;
-    }
-
-    .platform-chip i {
-      color: #38bdf8;
-    }
-
-    /* Right Column: Executive Profile Card Showcase */
-    .hero-profile-wrapper {
-      position: relative;
-      max-width: 390px;
-      margin: 0 auto;
-    }
-
-    .hero-profile-glow {
-      position: absolute;
-      inset: -14px;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.45), rgba(6, 182, 212, 0.35));
-      border-radius: 30px;
-      filter: blur(22px);
-      z-index: 0;
-      opacity: 0.75;
-    }
-
-    .hero-profile-card {
-      position: relative;
-      z-index: 1;
-      background: rgba(15, 23, 42, 0.75);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 26px;
-      padding: 16px;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
-    }
-
-    .hero-profile-img-box {
-      border-radius: 18px;
-      overflow: hidden;
-      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-      aspect-ratio: 4 / 4.4;
-      position: relative;
-    }
-
-    .hero-profile-img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-    }
-
-    .hero-card-footer {
-      padding: 14px 6px 4px 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .hero-card-footer .info-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #ffffff;
-      margin: 0;
-    }
-
-    .hero-card-footer .info-sub {
-      font-size: 11.5px;
-      color: #94a3b8;
-      margin: 0;
-    }
-
-    .hero-gpa-badge {
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #34d399;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 8px;
-      white-space: nowrap;
-    }
-
-    /* Floating Glass Metric Badges Around Photo */
-    .floating-glass-pill {
-      position: absolute;
-      z-index: 2;
-      background: rgba(15, 23, 42, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 14px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-      animation: floatBadge 4.5s ease-in-out infinite;
-    }
-
-    .floating-pill-left {
-      bottom: 86px;
-      left: -26px;
-    }
-
-    .floating-pill-right {
-      top: 26px;
-      right: -22px;
-      animation-delay: 1.8s;
-    }
-
-    .floating-glass-pill .pill-icon {
+    .find-me-icon {
       width: 34px;
       height: 34px;
-      border-radius: 9px;
-      background: rgba(99, 102, 241, 0.25);
-      color: #818cf8;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .find-me-icon:hover {
+      background: var(--primary-blue);
+      border-color: var(--primary-blue);
+      color: #ffffff;
+      transform: translateY(-3px);
+    }
+
+    /* ==========================================================
+       INTERACTIVE HANGING LANYARD ID CARD (SISI KANAN)
+       ========================================================== */
+    @keyframes swingPendulum {
+      0%, 100% { transform: rotate(-5.5deg); }
+      50% { transform: rotate(-1.5deg); }
+    }
+
+    .lanyard-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 460px;
+    }
+
+    .lanyard-rig {
+      position: relative;
+      transform-origin: 50% -180px;
+      animation: swingPendulum 5.5s ease-in-out infinite;
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.15s ease-out;
+    }
+
+    .lanyard-rig:active {
+      cursor: grabbing;
+      animation-play-state: paused;
+    }
+
+    /* Tali Lanyard Vertikal */
+    .lanyard-strap {
+      width: 30px;
+      height: 210px;
+      margin: -185px auto 0 auto;
+      background: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 100%);
+      border-left: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      position: relative;
+      z-index: 2;
     }
 
-    .floating-glass-pill .pill-text strong {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 700;
+    .lanyard-strap-text {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-size: 7.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #0f172a;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding-top: 45px;
+    }
+
+    /* Pengait Besi & Klip Hitam */
+    .lanyard-clasp-metal {
+      width: 14px;
+      height: 18px;
+      margin: -2px auto 0 auto;
+      background: linear-gradient(90deg, #94a3b8, #f1f5f9, #64748b);
+      border-radius: 4px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .lanyard-clasp-clip {
+      width: 44px;
+      height: 14px;
+      margin: -3px auto -6px auto;
+      background: #0f172a;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      z-index: 4;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Kartu ID Putih Tegak */
+    .id-badge-card {
+      width: 245px;
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 16px 16px 14px 16px;
+      box-shadow: 0 28px 55px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+      position: relative;
+      overflow: hidden;
+      color: #0f172a;
+    }
+
+    /* Lubang Slot ID Card */
+    .id-badge-slot {
+      width: 42px;
+      height: 6px;
+      background: #cbd5e1;
+      border-radius: 99px;
+      margin: 0 auto 12px auto;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Header Pill Hitam di Kartu */
+    .id-badge-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .id-degree-pill {
+      background: #0f172a;
       color: #ffffff;
-      line-height: 1.2;
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 4px;
+      letter-spacing: 0.06em;
     }
 
-    .floating-glass-pill .pill-text span {
-      font-size: 11px;
-      color: #94a3b8;
+    .id-year-code {
+      font-size: 9px;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    /* Judul Profesi Besar di Kartu */
+    .id-role-headline {
+      font-size: 20px;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    /* Area Foto Profil di Kartu */
+    .id-photo-frame {
+      position: relative;
+      width: 100%;
+      height: 195px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 100%);
+      margin-bottom: 10px;
+    }
+
+    .id-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+    }
+
+    /* Stiker Dekorasi Kecil di Kartu (Mirip Referensi) */
+    .id-sticker-badge {
+      position: absolute;
+      right: 8px;
+      bottom: 34px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 8px;
+      font-weight: 800;
+      padding: 4px 7px;
+      border-radius: 6px;
+      transform: rotate(-8deg);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.4);
+    }
+
+    /* Strip Nama Hitam & Footer Portofolio */
+    .id-name-ribbon {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-align: center;
+      padding: 5px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .id-card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 7px;
+    }
+
+    .id-card-bottom span {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #334155;
+    }
+
+    .id-card-bottom i {
+      color: #2563eb;
+      font-size: 13px;
     }
 
     @media (max-width: 991px) {
-      .hero-executive {
-        padding: 115px 0 70px 0 !important;
+      .lanyard-hero {
+        padding-top: 105px !important;
         text-align: center;
       }
-      .hero-summary {
+      .hero-bio-text {
         margin-left: auto;
         margin-right: auto;
       }
-      .hero-cta-group,
-      .hero-platforms {
+      .hero-btn-row,
+      .find-me-row {
         justify-content: center;
       }
-      .hero-profile-wrapper {
-        margin-top: 36px;
-        max-width: 330px;
+      .lanyard-stage {
+        margin-top: 30px;
+        min-height: 410px;
       }
-      .floating-pill-left {
-        left: -10px;
-      }
-      .floating-pill-right {
-        right: -10px;
+      .lanyard-strap {
+        height: 110px;
+        margin-top: -60px;
       }
     }
 
-    /* Section Headings */
+    /* ==========================================================
+       SECTIONS & CARDS STYLING (KONSISTEN DENGAN TEMA)
+       ========================================================== */
     .section-title h2 {
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 800;
       color: var(--text-heading) !important;
       margin-bottom: 14px;
@@ -770,80 +652,30 @@
     }
 
     .section-title h2::after {
-      background: linear-gradient(90deg, var(--primary-indigo), var(--accent-cyan));
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-sky));
       height: 4px;
-      width: 60px;
+      width: 55px;
       border-radius: 4px;
     }
 
     .section-title p {
       color: var(--text-muted) !important;
-      font-size: 15px;
+      font-size: 14.5px;
       line-height: 1.7;
     }
 
-    /* Infinite Aesthetic Marquee Bar */
-    .marquee-wrapper {
-      background: #060913;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 13px 0;
-      overflow: hidden;
-      white-space: nowrap;
-      position: relative;
-    }
-
-    .marquee-track {
-      display: inline-flex;
-      animation: marqueeScroll 28s linear infinite;
-    }
-
-    .marquee-wrapper:hover .marquee-track {
-      animation-play-state: paused;
-    }
-
-    .marquee-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: #cbd5e1;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      padding: 0 24px;
-    }
-
-    .marquee-item i {
-      color: #38bdf8;
-      font-size: 14px;
-    }
-
-    /* About Section */
+    /* About */
     .about-photo-card {
-      border-radius: 22px;
+      border-radius: 20px;
       overflow: hidden;
-      box-shadow: var(--shadow-card);
       border: 1px solid var(--card-border);
-      transition: transform 0.4s ease, box-shadow 0.4s ease;
-    }
-
-    .about-photo-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow-card-hover);
-    }
-
-    .about-photo-card img {
-      transition: transform 0.5s ease;
-    }
-
-    .about-photo-card:hover img {
-      transform: scale(1.03);
+      box-shadow: var(--shadow-card);
     }
 
     .about .content h2 {
-      font-weight: 700;
       color: var(--text-heading) !important;
-      font-size: 23px;
+      font-weight: 700;
+      font-size: 22px;
     }
 
     .about .content p,
@@ -852,45 +684,38 @@
     }
 
     .about .content ul li i {
-      color: var(--primary-indigo) !important;
+      color: var(--primary-blue) !important;
     }
 
-    /* Stats Cards (Proportional Typography) */
+    /* Stats */
     .stats .stats-item {
       background: var(--bg-card) !important;
       border: 1px solid var(--card-border);
       border-radius: 18px;
       padding: 24px 22px !important;
       box-shadow: var(--shadow-card);
-      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.3s ease;
       height: 100%;
     }
 
     .stats .stats-item:hover {
-      transform: translateY(-6px);
+      transform: translateY(-5px);
       border-color: var(--card-border-hover);
       box-shadow: var(--shadow-card-hover);
     }
 
     .stats .stats-item i {
-      color: var(--primary-indigo) !important;
-      background: var(--primary-soft);
-      width: 48px;
-      height: 48px;
+      color: var(--primary-blue) !important;
+      background: rgba(59, 130, 246, 0.12);
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
       display: inline-flex !important;
       align-items: center;
       justify-content: center;
-      font-size: 22px !important;
+      font-size: 21px !important;
       margin-bottom: 14px;
       float: none !important;
-      transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
-    }
-
-    .stats .stats-item:hover i {
-      background: #4f46e5;
-      color: #ffffff !important;
-      transform: rotate(-6deg) scale(1.08);
     }
 
     .stats .stats-item .purecounter {
@@ -904,138 +729,35 @@
     }
 
     .stats .stats-item .stat-title {
-      font-size: 15px !important;
-      font-weight: 700 !important;
-      color: var(--text-heading) !important;
-      margin: 0 0 4px 0 !important;
-      padding: 0 !important;
-      line-height: 1.35 !important;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 4px;
     }
 
     .stats .stats-item .stat-desc {
-      font-size: 13.5px !important;
-      font-weight: 400 !important;
-      color: var(--text-muted) !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      line-height: 1.5 !important;
+      font-size: 13.5px;
+      color: var(--text-muted);
     }
 
-    /* Modern Skill Bento Cards */
-    .skill-bento-card {
-      background: var(--bg-card);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 26px;
-      height: 100%;
-      box-shadow: var(--shadow-card);
-      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .skill-bento-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--primary-indigo), var(--accent-cyan));
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.35s ease;
-    }
-
-    .skill-bento-card:hover::before {
-      transform: scaleX(1);
-    }
-
-    .skill-bento-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--card-border-hover);
-      box-shadow: var(--shadow-card-hover);
-    }
-
-    .skill-bento-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .skill-bento-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 13px;
-      background: var(--primary-soft);
-      color: var(--primary-indigo);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 21px;
-      flex-shrink: 0;
-      transition: all 0.3s ease;
-    }
-
-    .skill-bento-card:hover .skill-bento-icon {
-      background: #4f46e5;
-      color: #ffffff;
-      transform: scale(1.08);
-    }
-
-    .skill-bento-header h4 {
-      font-size: 16.5px;
-      font-weight: 700;
-      margin: 0;
-      color: var(--text-heading);
-    }
-
-    .skill-pill-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .skill-pill {
-      background: var(--pill-bg);
-      color: var(--pill-text);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--pill-border);
-      transition: all 0.25s ease;
-    }
-
-    .skill-bento-card:hover .skill-pill {
-      border-color: var(--card-border-hover);
-    }
-
-    .skill-pill:hover {
-      background: #4f46e5 !important;
-      color: #ffffff !important;
-      transform: translateY(-2px);
-    }
-
-    /* Modern Resume Cards */
+    /* Resume */
     .resume .resume-title {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 800;
       color: var(--text-heading) !important;
-      margin-top: 26px;
+      margin-top: 24px;
       margin-bottom: 16px;
     }
 
     .resume .resume-item {
       background: var(--bg-card) !important;
       border: 1px solid var(--card-border);
-      border-left: 4px solid var(--primary-indigo) !important;
+      border-left: 4px solid var(--primary-blue) !important;
       border-radius: 16px;
       padding: 20px 22px !important;
       margin-bottom: 18px;
       box-shadow: var(--shadow-card);
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.3s ease;
     }
 
     .resume .resume-item::before {
@@ -1043,9 +765,8 @@
     }
 
     .resume .resume-item:hover {
-      transform: translateX(6px) translateY(-2px);
+      transform: translateX(5px);
       border-color: var(--card-border-hover);
-      box-shadow: var(--shadow-card-hover);
     }
 
     .resume .resume-item h4 {
@@ -1055,8 +776,8 @@
     }
 
     .resume .resume-item h5 {
-      background: var(--primary-soft) !important;
-      color: var(--primary-indigo) !important;
+      background: rgba(59, 130, 246, 0.14) !important;
+      color: var(--accent-sky) !important;
       border-radius: 6px;
       font-weight: 600;
       font-size: 12.5px;
@@ -1071,32 +792,27 @@
       padding-bottom: 7px;
     }
 
-    /* Organization Section */
-    .organization.section {
-      padding: 60px 0;
-    }
-
+    /* Organization */
     .organization-item {
       background: var(--bg-card);
       border: 1px solid var(--card-border);
       border-radius: 18px;
       box-shadow: var(--shadow-card);
       padding: 20px;
-      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.3s ease;
       height: 100%;
     }
 
     .organization-item:hover {
-      transform: translateY(-7px);
+      transform: translateY(-6px);
       border-color: var(--card-border-hover);
-      box-shadow: var(--shadow-card-hover);
     }
 
     .organization-img {
       margin-bottom: 16px;
       border-radius: 12px;
       overflow: hidden;
-      height: 250px;
+      height: 240px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1107,11 +823,6 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      transition: transform 0.4s ease;
-    }
-
-    .organization-item:hover .organization-img img {
-      transform: scale(1.05);
     }
 
     .organization-content h4 {
@@ -1122,7 +833,7 @@
     }
 
     .organization-content h5 {
-      color: var(--primary-indigo);
+      color: var(--accent-sky);
       font-size: 13.5px;
       font-weight: 600;
       margin-bottom: 6px;
@@ -1131,7 +842,6 @@
     .organization-content .period {
       color: var(--text-muted);
       font-size: 12.5px;
-      font-weight: 500;
       margin-bottom: 10px;
     }
 
@@ -1142,11 +852,7 @@
       margin-bottom: 0;
     }
 
-    /* Certificate Section */
-    .certificate.section {
-      padding: 60px 0;
-    }
-
+    /* Certificate */
     .certificate-item-v2 {
       background-color: var(--bg-card);
       border: 1px solid var(--card-border);
@@ -1154,26 +860,24 @@
       box-shadow: var(--shadow-card);
       overflow: hidden;
       position: relative;
-      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.3s ease;
       height: 100%;
       display: flex;
       flex-direction: column;
     }
 
     .certificate-item-v2:hover {
-      transform: translateY(-8px);
+      transform: translateY(-7px);
       border-color: var(--card-border-hover);
-      box-shadow: var(--shadow-card-hover);
     }
 
     .certificate-img-wrapper {
-      height: 210px;
+      height: 205px;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
       background: var(--bg-card-subtle);
-      overflow: hidden;
     }
 
     .certificate-img-wrapper img {
@@ -1181,11 +885,6 @@
       max-height: 100%;
       object-fit: contain;
       border-radius: 8px;
-      transition: transform 0.4s ease;
-    }
-
-    .certificate-item-v2:hover .certificate-img-wrapper img {
-      transform: scale(1.06);
     }
 
     .certificate-content-v2 {
@@ -1210,47 +909,91 @@
       position: absolute;
       top: 14px;
       right: 14px;
-      background-color: #4f46e5;
+      background-color: var(--primary-blue);
       color: #ffffff;
       padding: 5px 12px;
       border-radius: 50px;
       font-size: 11px;
       font-weight: 600;
       z-index: 10;
-      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
     }
 
-    .certificate-item-v2:nth-child(3n+2) .certificate-badge {
-      background-color: #0ea5e9;
+    /* Skills Bento */
+    .skill-bento-card {
+      background: var(--bg-card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 26px;
+      height: 100%;
+      box-shadow: var(--shadow-card);
+      transition: all 0.3s ease;
     }
 
-    .certificate-item-v2:nth-child(3n+3) .certificate-badge {
-      background-color: #10b981;
+    .skill-bento-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--card-border-hover);
     }
 
-    /* Portfolio Section */
+    .skill-bento-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .skill-bento-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(59, 130, 246, 0.14);
+      color: var(--accent-sky);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .skill-bento-header h4 {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-heading);
+    }
+
+    .skill-pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--pill-border);
+      transition: all 0.2s ease;
+    }
+
+    .skill-pill:hover {
+      background: var(--primary-blue);
+      color: #ffffff;
+    }
+
+    /* Portfolio */
     .portfolio-filters li {
       border-radius: 50px !important;
       padding: 7px 18px !important;
       font-weight: 600 !important;
       font-size: 13px !important;
       color: var(--text-body) !important;
-      transition: all 0.25s ease;
     }
 
     .portfolio-filters li.filter-active, .portfolio-filters li:hover {
-      background: #4f46e5 !important;
+      background: var(--primary-blue) !important;
       color: #ffffff !important;
-      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
-    }
-
-    .portfolio-item {
-      margin-bottom: 20px;
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .portfolio-item:hover {
-      transform: translateY(-7px);
     }
 
     .portfolio-card {
@@ -1262,27 +1005,18 @@
       height: 100%;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      transition: all 0.3s ease;
     }
 
-    .portfolio-item:hover .portfolio-card {
+    .portfolio-card:hover {
+      transform: translateY(-6px);
       border-color: var(--card-border-hover);
-      box-shadow: var(--shadow-card-hover);
-    }
-
-    .portfolio-image {
-      overflow: hidden;
     }
 
     .portfolio-image img {
       width: 100%;
       aspect-ratio: 16 / 10;
       object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-
-    .portfolio-card:hover .portfolio-image img {
-      transform: scale(1.06);
     }
 
     .portfolio-content {
@@ -1305,8 +1039,8 @@
 
     .portfolio-tags .tag {
       display: inline-block;
-      background-color: var(--primary-soft);
-      color: var(--primary-indigo);
+      background-color: rgba(59, 130, 246, 0.14);
+      color: var(--accent-sky);
       padding: 4px 10px;
       border-radius: 6px;
       font-size: 11.5px;
@@ -1322,10 +1056,6 @@
       flex-grow: 1;
     }
 
-    .portfolio-actions {
-      margin-top: 16px;
-    }
-
     .btn-portfolio {
       display: inline-flex;
       align-items: center;
@@ -1335,20 +1065,19 @@
       font-size: 13px;
       font-weight: 600;
       text-decoration: none;
-      transition: all 0.25s ease;
       border: 1.5px solid var(--card-border);
       color: var(--text-heading);
       background: var(--bg-card);
+      transition: all 0.25s ease;
     }
 
     .btn-portfolio:hover {
-      background: #4f46e5;
-      border-color: #4f46e5;
+      background: var(--primary-blue);
+      border-color: var(--primary-blue);
       color: #ffffff;
-      transform: translateY(-2px);
     }
 
-    /* Modern Direct Contact Cards */
+    /* Contact Cards */
     .contact-hub-card {
       background: var(--bg-card);
       border: 1px solid var(--card-border);
@@ -1357,31 +1086,25 @@
       text-align: center;
       height: 100%;
       box-shadow: var(--shadow-card);
-      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.3s ease;
     }
 
     .contact-hub-card:hover {
-      transform: translateY(-7px);
+      transform: translateY(-6px);
       border-color: var(--card-border-hover);
-      box-shadow: var(--shadow-card-hover);
     }
 
     .contact-hub-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 15px;
-      background: var(--primary-soft);
-      color: var(--primary-indigo);
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(59, 130, 246, 0.14);
+      color: var(--accent-sky);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 24px;
       margin-bottom: 14px;
-      transition: transform 0.3s ease;
-    }
-
-    .contact-hub-card:hover .contact-hub-icon {
-      transform: scale(1.1) rotate(-4deg);
     }
 
     .contact-hub-card h4 {
@@ -1408,227 +1131,184 @@
       font-size: 13.5px;
       font-weight: 600;
       text-decoration: none;
-      background: #0f172a;
+      background: var(--primary-blue);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: none;
       cursor: pointer;
       transition: all 0.25s ease;
     }
 
-    [data-theme="dark"] .btn-contact-action {
-      background: #334155;
+    .btn-contact-action:hover {
+      background: var(--primary-blue-hover);
+      color: #ffffff;
     }
 
-    .btn-contact-action:hover {
-      background: #4f46e5;
-      color: #ffffff;
-      transform: translateY(-2px);
+    .btn-contact-action.whatsapp-btn {
+      background: #16a34a;
     }
 
     .btn-contact-action.whatsapp-btn:hover {
-      background: #16a34a;
+      background: #15803d;
     }
 
     /* Footer */
     .footer.dark-background {
-      background-color: #020617 !important;
+      background-color: #03060e !important;
       color: #f8fafc;
-      padding: 50px 0 30px 0;
+      padding: 45px 0 28px 0;
       font-size: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .footer.dark-background .social-links {
-      margin-bottom: 24px;
-      text-align: center;
-    }
-
-    .footer.dark-background .social-links a {
+    .footer .social-links a {
       font-size: 18px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       color: #f8fafc;
-      margin: 0 10px;
-      width: 42px;
-      height: 42px;
+      margin: 0 8px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.15);
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.25s ease;
     }
 
-    .footer.dark-background .social-links a:hover {
-      background-color: #4f46e5;
-      border-color: #4f46e5;
-      transform: translateY(-4px) scale(1.08);
+    .footer .social-links a:hover {
+      background-color: var(--primary-blue);
+      border-color: var(--primary-blue);
     }
 
     .footer .sitename {
-      color: #818cf8 !important;
-    }
-
-    @media (max-width: 768px) {
-      .organization-img {
-        height: 220px;
-      }
-      .certificate-img-wrapper {
-        height: 180px;
-      }
+      color: var(--accent-sky) !important;
     }
   </style>
 </head>
 
 <body class="index-page">
 
-  <!-- Hidden fallback header so template main.js runs without null errors -->
+  <!-- Hidden fallback header agar main.js berjalan lancar tanpa error -->
   <header id="header" class="header d-none">
     <i class="header-toggle"></i>
   </header>
 
-  <!-- Top Scroll Progress Line -->
-  <div id="scroll-progress"></div>
+  <!-- FLOATING CENTER PILL NAVBAR -->
+  <div class="floating-nav-wrapper">
+    <nav class="floating-pill-nav" id="floating-pill-nav">
+      <button type="button" class="mobile-pill-toggle" onclick="togglePillMenu()" aria-label="Menu">
+        <i class="bi bi-list" id="pill-menu-icon"></i>
+      </button>
 
-  <!-- MODERN TOP NAVIGATION BAR -->
-  <nav class="top-navbar" id="top-navbar">
-    <div class="container">
-      <div class="navbar-inner">
-        <!-- Brand / Profile -->
-        <a href="#hero" class="navbar-brand-box">
-          <img src="assets/img/raven1.png" alt="Ravendiartha Muchlas Aldino">
-          <div class="navbar-brand-text">
-            <span class="name">Ravendiartha M. A., S.Bns.</span>
-            <span class="role">Digital Marketing &amp; Performance Ads</span>
-          </div>
-        </a>
-
-        <!-- Desktop Navigation Links -->
-        <ul class="top-nav-links">
-          <li><a href="#hero" class="active">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#resume">Resume</a></li>
-          <li><a href="#organization">Organization</a></li>
-          <li><a href="#certificate">Certificate</a></li>
-          <li><a href="#portfolio">Portfolio</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-
-        <!-- Right Actions: Download CV + Day/Night Toggle + Mobile Menu -->
-        <div class="navbar-actions">
-          <a href="assets/file/CV-RAVENDIARTHA-MUCHLAS-ALDINO-S.Bns.pdf" download="CV-RAVENDIARTHA-MUCHLAS-ALDINO-S.Bns.pdf" class="btn-nav-cv">
-            <i class="bi bi-download"></i> <span>Download CV</span>
-          </a>
-          <button type="button" class="btn-theme-nav" onclick="toggleTheme()" title="Ganti Mode Siang / Malam" aria-label="Toggle Theme">
-            <i class="bi bi-moon-stars-fill" id="nav-theme-icon"></i>
-          </button>
-          <button type="button" class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Menu">
-            <i class="bi bi-list" id="mobile-menu-icon"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mobile Navigation Dropdown -->
-    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
       <ul>
-        <li><a href="#hero" onclick="closeMobileNav()"><i class="bi bi-house"></i> Home</a></li>
-        <li><a href="#about" onclick="closeMobileNav()"><i class="bi bi-person"></i> About</a></li>
-        <li><a href="#skills" onclick="closeMobileNav()"><i class="bi bi-layers"></i> Skills &amp; Tools</a></li>
-        <li><a href="#resume" onclick="closeMobileNav()"><i class="bi bi-file-earmark-text"></i> Resume</a></li>
-        <li><a href="#organization" onclick="closeMobileNav()"><i class="bi bi-people"></i> Organization</a></li>
-        <li><a href="#certificate" onclick="closeMobileNav()"><i class="bi bi-award"></i> Certificate</a></li>
-        <li><a href="#portfolio" onclick="closeMobileNav()"><i class="bi bi-images"></i> Portfolio</a></li>
-        <li><a href="#contact" onclick="closeMobileNav()"><i class="bi bi-envelope"></i> Contact</a></li>
+        <li><a href="#hero" class="active" onclick="closePillMenu()">Home</a></li>
+        <li><a href="#about" onclick="closePillMenu()">Tentang Saya</a></li>
+        <li><a href="#resume" onclick="closePillMenu()">Pendidikan &amp; Magang</a></li>
+        <li><a href="#organization" onclick="closePillMenu()">Organisasi</a></li>
+        <li><a href="#certificate" onclick="closePillMenu()">Sertifikasi</a></li>
+        <li><a href="#skills" onclick="closePillMenu()">Keahlian</a></li>
+        <li><a href="#portfolio" onclick="closePillMenu()">Portofolio</a></li>
       </ul>
-    </div>
-  </nav>
+
+      <span class="nav-divider d-none d-lg-inline-block"></span>
+
+      <!-- Sakelar Sun / Moon seperti di referensi -->
+      <div class="nav-theme-switch">
+        <button type="button" class="nav-theme-btn" id="btn-light-mode" onclick="applyTheme('light')" title="Mode Terang" aria-label="Light Mode">
+          <i class="bi bi-sun"></i>
+        </button>
+        <button type="button" class="nav-theme-btn active-mode" id="btn-dark-mode" onclick="applyTheme('dark')" title="Mode Gelap" aria-label="Dark Mode">
+          <i class="bi bi-moon-stars-fill"></i>
+        </button>
+      </div>
+    </nav>
+  </div>
 
   <main class="main">
 
-    <!-- EXECUTIVE SPLIT-SCREEN HERO SECTION -->
-    <section id="hero" class="hero-executive">
+    <!-- HERO SECTION DENGAN STARFIELD & HANGING LANYARD ID CARD -->
+    <section id="hero" class="lanyard-hero">
 
-      <!-- Subtle Grid & Ambient Orbs -->
-      <div class="hero-grid-pattern"></div>
-      <div class="hero-orb hero-orb-1"></div>
-      <div class="hero-orb hero-orb-2"></div>
+      <!-- Canvas Bintang Kelap-kelip -->
+      <canvas id="starfield-canvas"></canvas>
 
       <div class="container">
         <div class="row align-items-center gy-5">
 
-          <!-- Left Column: Typography & CTA -->
+          <!-- Kolom Kiri: Sapaan, Nama, Bio & CTA -->
           <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
-            <div class="hero-badge">
-              <span class="dot"></span> Available for Full-Time Opportunities
-            </div>
+            <div class="hero-greeting">Hai, saya</div>
+            <h1 class="hero-fullname">Ravendiartha Muchlas Aldino, S.Bns.</h1>
+            <div class="hero-subtitle-role">Lulusan S1 Bisnis Digital • Digital Marketing &amp; Performance Ads Specialist</div>
 
-            <div class="hero-eyebrow">Digital Growth &amp; Performance Portfolio</div>
-
-            <h1 class="hero-title">
-              <span class="gradient-name">Ravendiartha Muchlas Aldino</span>
-              <span class="degree-pill">S.Bns.</span>
-            </h1>
-
-            <p class="hero-role-line">
-              I'm a <span class="typed" data-typed-items="Digital Marketing Ads Specialist, Performance Marketing Specialist, E-Commerce &amp; Marketplace Specialist, Conversion Rate Optimizer (CRO)">Digital Marketing Ads Specialist</span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span>
+            <p class="hero-bio-text">
+              Pemasaran digital yang terukur, kreatif, dan berorientasi pada konversi. Berawal dari minat pada analitik bisnis dan e-commerce, saya mengelola kampanye iklan berbayar (Meta Ads, Google Ads, TikTok Ads), optimalisasi marketplace, serta perancangan funnel konversi berbasis data.
             </p>
 
-            <p class="hero-summary">
-              Sarjana Bisnis Digital (ULBI) dengan keahlian mengelola kampanye iklan berbayar (Meta Ads, Google Ads, TikTok Ads), optimalisasi toko Shopee/TikTok Shop, serta perancangan funnel konversi berbasis data.
-            </p>
-
-            <div class="hero-cta-group">
-              <a href="#portfolio" class="btn-hero-primary">
-                <i class="bi bi-grid-1x2"></i> Lihat Portofolio
+            <div class="hero-btn-row">
+              <a href="#about" class="btn-lanyard-primary">
+                Lihat Profil <i class="bi bi-arrow-right"></i>
               </a>
-              <a href="assets/file/CV-RAVENDIARTHA-MUCHLAS-ALDINO-S.Bns.pdf" download="CV-RAVENDIARTHA-MUCHLAS-ALDINO-S.Bns.pdf" class="btn-hero-glass">
-                <i class="bi bi-file-earmark-arrow-down"></i> Download CV (PDF)
+              <a href="assets/file/CV-RAVENDIARTHA-MUCHLAS-ALDINO-S.Bns.pdf" download="CV-RAVENDIARTHA-MUCHLAS-ALDINO-S.Bns.pdf" class="btn-lanyard-secondary">
+                Download CV <i class="bi bi-download"></i>
               </a>
             </div>
 
-            <div class="hero-platforms">
-              <span class="label">Core Stack:</span>
-              <span class="platform-chip"><i class="bi bi-meta"></i> Meta Ads</span>
-              <span class="platform-chip"><i class="bi bi-google"></i> Google Ads</span>
-              <span class="platform-chip"><i class="bi bi-tiktok"></i> TikTok Ads</span>
-              <span class="platform-chip"><i class="bi bi-bag-check"></i> Shopee &amp; TikTok Shop</span>
+            <!-- Baris Temukan Saya -->
+            <div class="find-me-row">
+              <span class="find-me-label">TEMUKAN SAYA</span>
+              <a href="mailto:ravendiartha5@gmail.com" class="find-me-icon" title="Email">
+                <i class="bi bi-envelope"></i>
+              </a>
+              <a href="https://wa.me/6282246871839" target="_blank" class="find-me-icon" title="WhatsApp">
+                <i class="bi bi-telephone"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/ravendiartha-aldino/" target="_blank" class="find-me-icon" title="LinkedIn">
+                <i class="bi bi-linkedin"></i>
+              </a>
+              <a href="https://www.instagram.com/ravndrtha?igsh=MWt6c2ZsdDk3b2MzZw==" target="_blank" class="find-me-icon" title="Instagram">
+                <i class="bi bi-instagram"></i>
+              </a>
             </div>
           </div>
 
-          <!-- Right Column: Glassmorphism Executive Profile Card -->
+          <!-- Kolom Kanan: ID Card Gantung Interaktif (Lanyard Badge) -->
           <div class="col-lg-5" data-aos="zoom-in" data-aos-delay="200">
-            <div class="hero-profile-wrapper">
-              <div class="hero-profile-glow"></div>
+            <div class="lanyard-stage">
+              <div class="lanyard-rig" id="lanyard-rig" title="Arahkan kursor atau tarik kartu ID">
 
-              <!-- Floating Badge Top Right -->
-              <div class="floating-glass-pill floating-pill-right">
-                <div class="pill-icon"><i class="bi bi-graph-up-arrow"></i></div>
-                <div class="pill-text">
-                  <strong>Paid Ads &amp; CRO</strong>
-                  <span>Data-Driven Growth</span>
+                <!-- Tali Lanyard Putih -->
+                <div class="lanyard-strap">
+                  <span class="lanyard-strap-text">RAVENDIARTHA M. ALDINO &nbsp;✦&nbsp; DIGITAL MARKETING</span>
                 </div>
-              </div>
 
-              <!-- Floating Badge Bottom Left -->
-              <div class="floating-glass-pill floating-pill-left">
-                <div class="pill-icon" style="background: rgba(6, 182, 212, 0.22); color: #22d3ee;"><i class="bi bi-geo-alt-fill"></i></div>
-                <div class="pill-text">
-                  <strong>Bandung, Indonesia</strong>
-                  <span>Open to Onsite / Remote</span>
-                </div>
-              </div>
+                <!-- Pengait Besi & Klip -->
+                <div class="lanyard-clasp-metal"></div>
+                <div class="lanyard-clasp-clip"></div>
 
-              <!-- Main Glass Card -->
-              <div class="hero-profile-card tilt-card">
-                <div class="hero-profile-img-box">
-                  <img src="assets/img/raven1.png" alt="Ravendiartha Muchlas Aldino, S.Bns.">
-                </div>
-                <div class="hero-card-footer">
-                  <div>
-                    <p class="info-title">Ravendiartha M. A., S.Bns.</p>
-                    <p class="info-sub">Sarjana Bisnis Digital • ULBI</p>
+                <!-- Kartu ID Badge -->
+                <div class="id-badge-card">
+                  <div class="id-badge-slot"></div>
+
+                  <div class="id-badge-top-row">
+                    <span class="id-degree-pill">S1 BISNIS DIGITAL</span>
+                    <span class="id-year-code">ULBI • 2026</span>
                   </div>
-                  <span class="hero-gpa-badge">IPK 3.37 / 4.00</span>
+
+                  <div class="id-role-headline">DIGITAL ADS</div>
+
+                  <div class="id-photo-frame">
+                    <img src="assets/img/raven1.png" alt="Ravendiartha Muchlas Aldino, S.Bns.">
+                    <div class="id-sticker-badge">IPK 3.37</div>
+                  </div>
+
+                  <div class="id-name-ribbon">RAVENDIARTHA MUCHLAS ALDINO</div>
+
+                  <div class="id-card-bottom">
+                    <span>PORTOFOLIO</span>
+                    <i class="bi bi-patch-check-fill"></i>
+                  </div>
                 </div>
+
               </div>
             </div>
           </div>
@@ -1638,40 +1318,18 @@
 
     </section><!-- /Hero Section -->
 
-    <!-- Infinite Marquee Ticker -->
-    <div class="marquee-wrapper">
-      <div class="marquee-track">
-        <span class="marquee-item"><i class="bi bi-bullseye"></i> META ADS MANAGER</span>
-        <span class="marquee-item"><i class="bi bi-google"></i> GOOGLE ADS (SEARCH &amp; PMAX)</span>
-        <span class="marquee-item"><i class="bi bi-tiktok"></i> TIKTOK ADS &amp; TIKTOK SHOP</span>
-        <span class="marquee-item"><i class="bi bi-bag-check"></i> SHOPEE &amp; TOKOPEDIA OPTIMIZATION</span>
-        <span class="marquee-item"><i class="bi bi-funnel"></i> CONVERSION RATE OPTIMIZATION (CRO)</span>
-        <span class="marquee-item"><i class="bi bi-bar-chart-line"></i> GOOGLE ANALYTICS (GA4) &amp; ATTRIBUTION</span>
-        <span class="marquee-item"><i class="bi bi-file-earmark-spreadsheet"></i> DATA ANALYTICS &amp; ERP SAP</span>
-        <!-- Duplicated for seamless infinite loop -->
-        <span class="marquee-item"><i class="bi bi-bullseye"></i> META ADS MANAGER</span>
-        <span class="marquee-item"><i class="bi bi-google"></i> GOOGLE ADS (SEARCH &amp; PMAX)</span>
-        <span class="marquee-item"><i class="bi bi-tiktok"></i> TIKTOK ADS &amp; TIKTOK SHOP</span>
-        <span class="marquee-item"><i class="bi bi-bag-check"></i> SHOPEE &amp; TOKOPEDIA OPTIMIZATION</span>
-        <span class="marquee-item"><i class="bi bi-funnel"></i> CONVERSION RATE OPTIMIZATION (CRO)</span>
-        <span class="marquee-item"><i class="bi bi-bar-chart-line"></i> GOOGLE ANALYTICS (GA4) &amp; ATTRIBUTION</span>
-        <span class="marquee-item"><i class="bi bi-file-earmark-spreadsheet"></i> DATA ANALYTICS &amp; ERP SAP</span>
-      </div>
-    </div>
-
-    <!-- About Section -->
+    <!-- Tentang Saya Section -->
     <section id="about" class="about section">
 
       <div class="container section-title" data-aos="fade-up">
-        <h2>About</h2>
+        <h2>Tentang Saya</h2>
         <p>Lulusan Sarjana Bisnis Digital (S.Bns.) dari Universitas Logistik dan Bisnis Internasional (ULBI) Bandung (IPK 3,37/4,00) dengan keahlian teknis dalam pengelolaan kampanye iklan berbayar (Performance Ads), optimalisasi toko online (Marketplace Optimization), perancangan funneling konversi (CRO), serta analitik pertumbuhan bisnis berbasis data kuantitatif.</p>
       </div>
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
-
         <div class="row gy-4 align-items-center justify-content-center">
           <div class="col-lg-4">
-            <div class="about-photo-card tilt-card">
+            <div class="about-photo-card">
               <img src="assets/img/profile.jpg" class="img-fluid" alt="Ravendiartha Muchlas Aldino">
             </div>
           </div>
@@ -1683,15 +1341,15 @@
             <div class="row">
               <div class="col-lg-6">
                 <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Birthday:</strong> <span>21 September 2003</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span>0822-4687-1839</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>Kota Bandung, Jawa Barat</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Tanggal Lahir:</strong> <span>21 September 2003</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Telepon / WA:</strong> <span>0822-4687-1839</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Domisili:</strong> <span>Kota Bandung, Jawa Barat</span></li>
                 </ul>
               </div>
               <div class="col-lg-6">
                 <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Age:</strong> <span>23</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span>Sarjana Bisnis Digital (S.Bns.)</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Usia:</strong> <span>23 Tahun</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Gelar:</strong> <span>Sarjana Bisnis Digital (S.Bns.)</span></li>
                   <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>ravendiartha5@gmail.com</span></li>
                   <li><i class="bi bi-chevron-right"></i> <strong>Status:</strong> <span>Open to Work / Full-Time</span></li>
                 </ul>
@@ -1699,20 +1357,17 @@
             </div>
           </div>
         </div>
-
       </div>
 
     </section><!-- /About Section -->
 
     <!-- Stats Section -->
     <section id="stats" class="stats section light-background">
-
       <div class="container" data-aos="fade-up" data-aos-delay="100">
-
         <div class="row gy-4 justify-content-center">
 
-          <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="100">
-            <div class="stats-item tilt-card">
+          <div class="col-lg-4 col-md-6">
+            <div class="stats-item">
               <i class="bi bi-megaphone"></i>
               <span data-purecounter-start="0" data-purecounter-end="3" data-purecounter-duration="1" class="purecounter"></span>
               <div class="stat-title">Paid Ads Platforms</div>
@@ -1720,8 +1375,8 @@
             </div>
           </div>
 
-          <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
-            <div class="stats-item tilt-card">
+          <div class="col-lg-4 col-md-6">
+            <div class="stats-item">
               <i class="bi bi-graph-up-arrow"></i>
               <span data-purecounter-start="0" data-purecounter-end="4" data-purecounter-duration="1" class="purecounter"></span>
               <div class="stat-title">Digital &amp; Business Projects</div>
@@ -1729,8 +1384,8 @@
             </div>
           </div>
 
-          <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
-            <div class="stats-item tilt-card">
+          <div class="col-lg-4 col-md-6">
+            <div class="stats-item">
               <i class="bi bi-patch-check"></i>
               <span data-purecounter-start="0" data-purecounter-end="7" data-purecounter-duration="1" class="purecounter"></span>
               <div class="stat-title">Certifications &amp; Awards</div>
@@ -1739,121 +1394,22 @@
           </div>
 
         </div>
-
       </div>
-
     </section><!-- /Stats Section -->
 
-    <!-- Modern Bento Skills Section -->
-    <section id="skills" class="skills section">
+    <!-- Pendidikan, Magang & Proyek Section -->
+    <section id="resume" class="resume section">
+
       <div class="container section-title" data-aos="fade-up">
-        <h2>Core Competencies &amp; Tools</h2>
-        <p>Keahlian teknis dan perangkat lunak di bidang Performance Advertising, E-Commerce Operations, Data Analytics, dan CRO</p>
+        <h2>Pendidikan &amp; Pengalaman</h2>
+        <p>Riwayat pendidikan tinggi, pengalaman magang operasional, serta proyek bisnis digital dan pemasaran</p>
       </div>
 
       <div class="container">
-        <div class="row gy-4">
-
-          <!-- Card 1 -->
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="skill-bento-card tilt-card">
-              <div class="skill-bento-header">
-                <div class="skill-bento-icon"><i class="bi bi-bullseye"></i></div>
-                <h4>Paid Ads &amp; Performance Marketing</h4>
-              </div>
-              <div class="skill-pill-wrap">
-                <span class="skill-pill">Meta Ads Manager (FB &amp; IG)</span>
-                <span class="skill-pill">Google Ads (Search, Display, PMax)</span>
-                <span class="skill-pill">TikTok Ads Manager</span>
-                <span class="skill-pill">Audience Research</span>
-                <span class="skill-pill">Creative A/B Testing</span>
-                <span class="skill-pill">CAC, CPC, CPM, CTR &amp; ROAS Optimization</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 2 -->
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-            <div class="skill-bento-card tilt-card">
-              <div class="skill-bento-header">
-                <div class="skill-bento-icon"><i class="bi bi-bag-check"></i></div>
-                <h4>E-Commerce &amp; Marketplace Operations</h4>
-              </div>
-              <div class="skill-pill-wrap">
-                <span class="skill-pill">Shopee Seller Center</span>
-                <span class="skill-pill">TikTok Shop Seller Center</span>
-                <span class="skill-pill">Tokopedia Operations</span>
-                <span class="skill-pill">Marketplace SEO</span>
-                <span class="skill-pill">Promo &amp; Voucher Strategy</span>
-                <span class="skill-pill">Double-Date Campaign Setup</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 3 -->
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="skill-bento-card tilt-card">
-              <div class="skill-bento-header">
-                <div class="skill-bento-icon"><i class="bi bi-bar-chart-line"></i></div>
-                <h4>Data Analytics, Attribution &amp; CRO</h4>
-              </div>
-              <div class="skill-pill-wrap">
-                <span class="skill-pill">Google Analytics (GA4)</span>
-                <span class="skill-pill">Pixel &amp; API Conversion Tracking</span>
-                <span class="skill-pill">Conversion Rate Optimization (CRO)</span>
-                <span class="skill-pill">Funnel Audit &amp; User Journey</span>
-                <span class="skill-pill">Excel &amp; Google Sheets (Pivot, VLOOKUP)</span>
-                <span class="skill-pill">ERP SAP</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 4 -->
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
-            <div class="skill-bento-card tilt-card">
-              <div class="skill-bento-header">
-                <div class="skill-bento-icon"><i class="bi bi-palette"></i></div>
-                <h4>Creative Content &amp; Digital Product Dev</h4>
-              </div>
-              <div class="skill-pill-wrap">
-                <span class="skill-pill">Canva</span>
-                <span class="skill-pill">Figma UI/UX Prototyping</span>
-                <span class="skill-pill">Content Calendar &amp; Copywriting</span>
-                <span class="skill-pill">HTML, CSS &amp; JavaScript</span>
-                <span class="skill-pill">PHP &amp; MySQL</span>
-                <span class="skill-pill">Flutter &amp; Dart</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section><!-- /Skills Section -->
-
-    <!-- Resume Section -->
-    <section id="resume" class="resume section light-background">
-
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Resume</h2>
-      </div>
-
-      <div class="container">
-
         <div class="row">
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">Summary</h3>
-            <div class="resume-item">
-              <h4>Ravendiartha Muchlas Aldino, S.Bns.</h4>
-              <p><em>Lulusan Sarjana Bisnis Digital (S.Bns.) Universitas Logistik dan Bisnis Internasional (ULBI) Bandung (IPK: 3,37/4,00) dengan keahlian teknis dalam pengelolaan kampanye iklan berbayar (Meta Ads, Google Ads, TikTok Ads), optimalisasi toko online (Shopee/TikTok Shop), perancangan funneling konversi (CRO), serta analitik pertumbuhan bisnis berbasis data kuantitatif.</em></p>
-              <ul class="mb-0">
-                <li>Kota Bandung, Jawa Barat</li>
-                <li>0822-4687-1839</li>
-                <li>ravendiartha5@gmail.com</li>
-              </ul>
-            </div>
-
-            <h3 class="resume-title">Education</h3>
+            <h3 class="resume-title">Pendidikan</h3>
             <div class="resume-item">
               <h4>Sarjana Bisnis Digital (S.Bns.)</h4>
               <h5>2022 - 2026 (Lulus Resmi)</h5>
@@ -1862,7 +1418,7 @@
               <p class="mb-0"><strong>Mata Kuliah Keahlian:</strong> E-Commerce, Riset Pemasaran, Customer Relationship Management (CRM), Fintech &amp; Sistem Pembayaran Digital, Analisis Data Bisnis, Bisnis Intelijen, Statistik Bisnis, Manajemen Proyek, dan UI/UX Design.</p>
             </div>
 
-            <h3 class="resume-title">Professional Experience</h3>
+            <h3 class="resume-title">Pengalaman Magang</h3>
             <div class="resume-item">
               <h4>Staf Administrasi Operasional (Magang Penuh Waktu)</h4>
               <h5>Juli 2024 – September 2024</h5>
@@ -1874,30 +1430,23 @@
               </ul>
             </div>
 
-            <h3 class="resume-title">Organizational Leadership</h3>
+            <h3 class="resume-title">Pelatihan &amp; Sertifikasi (2025–2026)</h3>
             <div class="resume-item">
-              <h4>Staf Human Resource Development (HRD)</h4>
-              <h5>2023 - 2024</h5>
-              <p><em>Himpunan Mahasiswa Bisnis Digital (HIMABISDIG) ULBI, Bandung</em></p>
+              <h4>Sertifikasi Profesi &amp; Bootcamp Digital Marketing</h4>
+              <h5>2025 - 2026</h5>
               <ul class="mb-0">
-                <li>Memantau dan mengevaluasi kinerja berkala puluhan anggota pengurus organisasi, memberikan arahan strategis, dan memediasi tantangan internal tim.</li>
-                <li>Mendorong kolaborasi lintas divisi untuk memastikan seluruh program kerja seminar dan kampanye digital terlaksana secara terstruktur dan tepat sasaran.</li>
-              </ul>
-            </div>
-
-            <div class="resume-item">
-              <h4>Staf Divisi Publikasi dan Dokumentasi</h4>
-              <h5>2022 - 2023</h5>
-              <p><em>Ikatan Keluarga Mahasiswa Minang PT ULBI, Bandung</em></p>
-              <ul class="mb-0">
-                <li>Merancang dan memproduksi materi visual kreatif serta poster promosi digital untuk media sosial organisasi guna memperkuat identitas merek dan meningkatkan engagement audiens.</li>
-                <li>Mengelola strategi publikasi kampanye rekrutmen anggota baru dan berhasil memperluas jangkauan (reach) informasi secara signifikan.</li>
+                <li><strong>Bootcamp Full Stack Digital Marketing:</strong> MySkill (2026)</li>
+                <li><strong>Bootcamp Digital Marketing &amp; Performance Ads:</strong> Karirnex (2026)</li>
+                <li><strong>Mini Class Performance Marketing - TikTok Ads Fundamental:</strong> Bolehbelajar (2026)</li>
+                <li><strong>Mini Class Marketplace Specialist - Marketplace Fundamentals &amp; Optimization:</strong> Bolehbelajar (2026)</li>
+                <li><strong>Sertifikat Kompetensi SAP Students:</strong> Nilai A – Enterprise System (2025)</li>
+                <li><strong>Sertifikat Bahasa Inggris (TOEFL Prediction Test):</strong> Skor Resmi 450 (2026)</li>
               </ul>
             </div>
           </div>
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-            <h3 class="resume-title">Digital Business, E-Commerce &amp; Marketing Projects</h3>
+            <h3 class="resume-title">Proyek Bisnis Digital &amp; Pemasaran</h3>
 
             <div class="resume-item">
               <h4>Digital Marketing Strategist &amp; Conversion Specialist</h4>
@@ -1941,38 +1490,23 @@
                 <li>Merancang RESTful API dan database SQL untuk mendukung manajemen data secara terstruktur dan real-time.</li>
               </ul>
             </div>
-
-            <h3 class="resume-title">Training &amp; Certifications (2025–2026)</h3>
-            <div class="resume-item">
-              <h4>Sertifikasi Profesi &amp; Bootcamp Digital Marketing</h4>
-              <h5>2025 - 2026</h5>
-              <ul class="mb-0">
-                <li><strong>Bootcamp Full Stack Digital Marketing:</strong> MySkill (2026)</li>
-                <li><strong>Bootcamp Digital Marketing &amp; Performance Ads:</strong> Karirnex (2026)</li>
-                <li><strong>Mini Class Performance Marketing - TikTok Ads Fundamental:</strong> Bolehbelajar (2026)</li>
-                <li><strong>Mini Class Marketplace Specialist - Marketplace Fundamentals &amp; Optimization:</strong> Bolehbelajar (2026)</li>
-                <li><strong>Sertifikat Kompetensi SAP Students:</strong> Nilai A – Enterprise System (2025)</li>
-                <li><strong>Sertifikat Bahasa Inggris (TOEFL Prediction Test):</strong> Skor Resmi 450 (2026)</li>
-              </ul>
-            </div>
           </div>
 
         </div>
-
       </div>
 
     </section><!-- /Resume Section -->
 
-    <!-- Organization Section -->
-    <section id="organization" class="organization section">
+    <!-- Organisasi Section -->
+    <section id="organization" class="organization section light-background">
       <div class="container section-title" data-aos="fade-up">
-        <h2>Organization</h2>
+        <h2>Organisasi</h2>
         <p>Pengalaman organisasi dan kepemimpinan kemahasiswaan selama menempuh studi S1 Bisnis Digital di ULBI</p>
       </div>
       <div class="container">
         <div class="row gy-4">
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="organization-item tilt-card">
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="organization-item">
               <div class="organization-img">
                 <img src="assets/img/organization/Himabig.jpg" class="img-fluid" alt="HIMABISDIG ULBI">
               </div>
@@ -1984,8 +1518,8 @@
               </div>
             </div>
           </div>
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
-            <div class="organization-item tilt-card">
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="organization-item">
               <div class="organization-img">
                 <img src="assets/img/ikmmi.jpg" class="img-fluid" alt="Ikatan Keluarga Mahasiswa Minang ULBI">
               </div>
@@ -2001,17 +1535,17 @@
       </div>
     </section><!-- /Organization Section -->
 
-    <!-- Certificate Section -->
-    <section id="certificate" class="certificate section light-background">
+    <!-- Sertifikasi Section -->
+    <section id="certificate" class="certificate section">
       <div class="container section-title" data-aos="fade-up">
-        <h2>Certificate &amp; Achievements</h2>
+        <h2>Sertifikasi &amp; Penghargaan</h2>
         <p>Sertifikat kompetensi digital marketing, pelatihan profesional, dan prestasi kompetisi (klik gambar untuk memperbesar)</p>
       </div>
       <div class="container">
         <div class="row gy-4">
 
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="certificate-item-v2 tilt-card">
+            <div class="certificate-item-v2">
               <div class="certificate-badge">Prestasi</div>
               <a href="assets/img/sertifikat/Sertifikat-SGP.jpg" class="glightbox">
                 <div class="certificate-img-wrapper">
@@ -2025,7 +1559,7 @@
           </div>
 
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
-            <div class="certificate-item-v2 tilt-card">
+            <div class="certificate-item-v2">
               <div class="certificate-badge">Marketing</div>
               <a href="assets/img/sertifikat/Sertifikat-imf.jpg" class="glightbox">
                 <div class="certificate-img-wrapper">
@@ -2039,7 +1573,7 @@
           </div>
 
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
-            <div class="certificate-item-v2 tilt-card">
+            <div class="certificate-item-v2">
               <div class="certificate-badge">Organisasi</div>
               <a href="assets/img/sertifikat/Sertifikat-hima.jpg" class="glightbox">
                 <div class="certificate-img-wrapper">
@@ -2053,7 +1587,7 @@
           </div>
 
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250">
-            <div class="certificate-item-v2 tilt-card">
+            <div class="certificate-item-v2">
               <div class="certificate-badge">Bootcamp</div>
               <a href="assets/img/sertifikat/Sertifikat-myskill-1.jpg" data-gallery="gallery-myskill" class="glightbox">
                 <div class="certificate-img-wrapper">
@@ -2068,7 +1602,7 @@
           </div>
 
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="certificate-item-v2 tilt-card">
+            <div class="certificate-item-v2">
               <div class="certificate-badge">Bootcamp</div>
               <a href="assets/img/sertifikat/Sertifikat-karirnex-1.jpg" data-gallery="gallery-karirnex" class="glightbox">
                 <div class="certificate-img-wrapper">
@@ -2083,7 +1617,7 @@
           </div>
 
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="350">
-            <div class="certificate-item-v2 tilt-card">
+            <div class="certificate-item-v2">
               <div class="certificate-badge">Mini Class</div>
               <a href="assets/img/sertifikat/Sertifikat-Mini-Class-Marketplace.jpg" data-gallery="gallery-marketplace" class="glightbox">
                 <div class="certificate-img-wrapper">
@@ -2097,7 +1631,7 @@
           </div>
 
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
-            <div class="certificate-item-v2 tilt-card">
+            <div class="certificate-item-v2">
               <div class="certificate-badge">Mini Class</div>
               <a href="assets/img/sertifikat/Sertifikat-Mini-Class-Performance-Marketing.jpg" data-gallery="gallery-performance" class="glightbox">
                 <div class="certificate-img-wrapper">
@@ -2114,11 +1648,93 @@
       </div>
     </section><!-- /Certificate Section -->
 
-    <!-- Portfolio Section -->
+    <!-- Keahlian Section -->
+    <section id="skills" class="skills section light-background">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Keahlian &amp; Tools</h2>
+        <p>Kompetensi teknis di bidang Performance Advertising, E-Commerce Operations, Data Analytics, dan CRO</p>
+      </div>
+
+      <div class="container">
+        <div class="row gy-4">
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="skill-bento-card">
+              <div class="skill-bento-header">
+                <div class="skill-bento-icon"><i class="bi bi-bullseye"></i></div>
+                <h4>Paid Ads &amp; Performance Marketing</h4>
+              </div>
+              <div class="skill-pill-wrap">
+                <span class="skill-pill">Meta Ads Manager (FB &amp; IG)</span>
+                <span class="skill-pill">Google Ads (Search, Display, PMax)</span>
+                <span class="skill-pill">TikTok Ads Manager</span>
+                <span class="skill-pill">Audience Research</span>
+                <span class="skill-pill">Creative A/B Testing</span>
+                <span class="skill-pill">CAC, CPC, CPM, CTR &amp; ROAS Optimization</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="skill-bento-card">
+              <div class="skill-bento-header">
+                <div class="skill-bento-icon"><i class="bi bi-bag-check"></i></div>
+                <h4>E-Commerce &amp; Marketplace Operations</h4>
+              </div>
+              <div class="skill-pill-wrap">
+                <span class="skill-pill">Shopee Seller Center</span>
+                <span class="skill-pill">TikTok Shop Seller Center</span>
+                <span class="skill-pill">Tokopedia Operations</span>
+                <span class="skill-pill">Marketplace SEO</span>
+                <span class="skill-pill">Promo &amp; Voucher Strategy</span>
+                <span class="skill-pill">Double-Date Campaign Setup</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="skill-bento-card">
+              <div class="skill-bento-header">
+                <div class="skill-bento-icon"><i class="bi bi-bar-chart-line"></i></div>
+                <h4>Data Analytics, Attribution &amp; CRO</h4>
+              </div>
+              <div class="skill-pill-wrap">
+                <span class="skill-pill">Google Analytics (GA4)</span>
+                <span class="skill-pill">Pixel &amp; API Conversion Tracking</span>
+                <span class="skill-pill">Conversion Rate Optimization (CRO)</span>
+                <span class="skill-pill">Funnel Audit &amp; User Journey</span>
+                <span class="skill-pill">Excel &amp; Google Sheets (Pivot, VLOOKUP)</span>
+                <span class="skill-pill">ERP SAP</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="skill-bento-card">
+              <div class="skill-bento-header">
+                <div class="skill-bento-icon"><i class="bi bi-palette"></i></div>
+                <h4>Creative Content &amp; Digital Product Dev</h4>
+              </div>
+              <div class="skill-pill-wrap">
+                <span class="skill-pill">Canva</span>
+                <span class="skill-pill">Figma UI/UX Prototyping</span>
+                <span class="skill-pill">Content Calendar &amp; Copywriting</span>
+                <span class="skill-pill">HTML, CSS &amp; JavaScript</span>
+                <span class="skill-pill">PHP &amp; MySQL</span>
+                <span class="skill-pill">Flutter &amp; Dart</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section><!-- /Skills Section -->
+
+    <!-- Portofolio Section -->
     <section id="portfolio" class="portfolio section">
 
       <div class="container section-title" data-aos="fade-up">
-        <h2>Portfolio</h2>
+        <h2>Portofolio</h2>
         <p>Kumpulan proyek pilihan di bidang E-Commerce, Digital Marketing Strategy, Conversion Rate Optimization (CRO), dan pengembangan aplikasi digital.</p>
       </div>
 
@@ -2136,7 +1752,7 @@
           <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
 
             <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-web">
-              <div class="portfolio-card tilt-card">
+              <div class="portfolio-card">
                 <div class="portfolio-image">
                   <img src="assets/img/portfolio/bianshop-1.jpg" class="img-fluid" alt="Deals Hub E-Commerce">
                 </div>
@@ -2161,7 +1777,7 @@
             </div>
 
             <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <div class="portfolio-card tilt-card">
+              <div class="portfolio-card">
                 <div class="portfolio-image">
                   <img src="assets/img/portfolio/app-1.jpg" class="img-fluid" alt="Easy Money App">
                 </div>
@@ -2183,7 +1799,7 @@
             </div>
 
             <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-web">
-              <div class="portfolio-card tilt-card">
+              <div class="portfolio-card">
                 <div class="portfolio-image">
                   <img src="assets/img/portfolio/mobil-1.jpg" class="img-fluid" alt="Car-Rent Web Service">
                 </div>
@@ -2204,7 +1820,7 @@
             </div>
 
             <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-uiux">
-              <div class="portfolio-card tilt-card">
+              <div class="portfolio-card">
                 <div class="portfolio-image">
                   <img src="assets/img/portfolio/ux-1.jpg" class="img-fluid" alt="UI/UX Scolar Ease">
                 </div>
@@ -2231,21 +1847,20 @@
       </div>
     </section><!-- /Portfolio Section -->
 
-    <!-- Direct Contact Hub Section -->
+    <!-- Hubungi Saya Section -->
     <section id="contact" class="contact section light-background">
 
       <div class="container section-title" data-aos="fade-up">
-        <h2>Let's Connect</h2>
+        <h2>Hubungi Saya</h2>
         <p>Tertarik berdiskusi mengenai peluang kerja di bidang Digital Marketing, Performance Ads, atau E-Commerce? Hubungi saya langsung melalui kanal berikut.</p>
       </div>
 
       <div class="container">
         <div class="row gy-4 justify-content-center">
 
-          <!-- WhatsApp Card -->
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="contact-hub-card tilt-card">
-              <div class="contact-hub-icon" style="background: rgba(22, 163, 74, 0.12); color: #16a34a;">
+            <div class="contact-hub-card">
+              <div class="contact-hub-icon" style="background: rgba(22, 163, 74, 0.14); color: #22c55e;">
                 <i class="bi bi-whatsapp"></i>
               </div>
               <h4>WhatsApp</h4>
@@ -2256,24 +1871,22 @@
             </div>
           </div>
 
-          <!-- Email Card -->
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
-            <div class="contact-hub-card tilt-card">
+            <div class="contact-hub-card">
               <div class="contact-hub-icon">
                 <i class="bi bi-envelope-at"></i>
               </div>
               <h4>Email</h4>
-              <p id="email-text">ravendiartha5@gmail.com<br><small>Kirim detail lowongan atau penawaran kerja sama</small></p>
+              <p>ravendiartha5@gmail.com<br><small>Kirim detail lowongan atau penawaran kerja sama</small></p>
               <button type="button" onclick="copyEmail()" id="copy-btn" class="btn-contact-action">
                 <i class="bi bi-clipboard"></i> Salin Alamat Email
               </button>
             </div>
           </div>
 
-          <!-- LinkedIn Card -->
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="contact-hub-card tilt-card">
-              <div class="contact-hub-icon" style="background: rgba(14, 165, 233, 0.12); color: #0284c7;">
+            <div class="contact-hub-card">
+              <div class="contact-hub-icon">
                 <i class="bi bi-linkedin"></i>
               </div>
               <h4>LinkedIn</h4>
@@ -2292,25 +1905,19 @@
   </main>
 
   <footer id="footer" class="footer position-relative dark-background">
-
     <div class="container">
-
-      <div class="social-links text-center">
+      <div class="social-links text-center mb-3">
         <a href="https://www.instagram.com/ravndrtha?igsh=MWt6c2ZsdDk3b2MzZw==" class="instagram" target="_blank" title="Instagram"><i class="bi bi-instagram"></i></a>
         <a href="https://wa.me/6282246871839" target="_blank" class="whatsapp" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
         <a href="https://www.linkedin.com/in/ravendiartha-aldino/" class="linkedin" target="_blank" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
       </div>
-
       <div class="copyright text-center">
         <p>© Copyright <strong class="px-1 sitename">Ravendiartha Muchlas Aldino, S.Bns.</strong> All Rights Reserved</p>
       </div>
-
       <div class="credits text-center">
         Digital Marketing Ads &amp; E-Commerce Specialist | Kota Bandung, Jawa Barat
       </div>
-
     </div>
-
   </footer>
 
   <!-- Scroll Top -->
@@ -2330,70 +1937,116 @@
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
 
-  <!-- Interactive Top Nav, Animations & Day/Night Mode Script -->
+  <!-- Interactive Starfield, Lanyard Swing Physics, Floating Pill Nav & Theme Script -->
   <script>
-    // 1. Mobile Navigation Drawer
-    function toggleMobileNav() {
-      const drawer = document.getElementById('mobile-nav-drawer');
-      const icon = document.getElementById('mobile-menu-icon');
-      drawer.classList.toggle('open');
-      icon.className = drawer.classList.contains('open') ? 'bi bi-x-lg' : 'bi bi-list';
+    // 1. Starfield Background Generator
+    (function initStarfield() {
+      const canvas = document.getElementById('starfield-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+
+      function resizeCanvas() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        stars = [];
+        const count = Math.floor((canvas.width * canvas.height) / 14000);
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 1.4 + 0.3,
+            alpha: Math.random() * 0.7 + 0.2,
+            speed: Math.random() * 0.015 + 0.005
+          });
+        }
+      }
+
+      function animateStars() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        stars.forEach(s => {
+          s.alpha += s.speed;
+          if (s.alpha > 0.9 || s.alpha < 0.15) s.speed = -s.speed;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = isLight
+            ? `rgba(37, 99, 235, ${s.alpha * 0.35})`
+            : `rgba(255, 255, 255, ${s.alpha})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(animateStars);
+      }
+
+      resizeCanvas();
+      animateStars();
+      window.addEventListener('resize', resizeCanvas);
+    })();
+
+    // 2. Interactive Lanyard ID Card Tilt & Swing on Mouse Move
+    const rig = document.getElementById('lanyard-rig');
+    if (rig) {
+      rig.addEventListener('mousemove', (e) => {
+        if (window.innerWidth < 992) return;
+        const rect = rig.getBoundingClientRect();
+        const relX = (e.clientX - rect.left) / rect.width - 0.5;
+        const relY = (e.clientY - rect.top) / rect.height - 0.5;
+        rig.style.animation = 'none';
+        rig.style.transform = `rotate(${relX * 18}deg) rotateY(${relX * 22}deg) rotateX(${-relY * 14}deg)`;
+      });
+
+      rig.addEventListener('mouseleave', () => {
+        rig.style.transform = '';
+        rig.style.animation = 'swingPendulum 5.5s ease-in-out infinite';
+      });
     }
 
-    function closeMobileNav() {
-      const drawer = document.getElementById('mobile-nav-drawer');
-      const icon = document.getElementById('mobile-menu-icon');
-      drawer.classList.remove('open');
+    // 3. Mobile Pill Menu Toggle
+    function togglePillMenu() {
+      const nav = document.getElementById('floating-pill-nav');
+      const icon = document.getElementById('pill-menu-icon');
+      nav.classList.toggle('mobile-open');
+      icon.className = nav.classList.contains('mobile-open') ? 'bi bi-x-lg' : 'bi bi-list';
+    }
+
+    function closePillMenu() {
+      const nav = document.getElementById('floating-pill-nav');
+      const icon = document.getElementById('pill-menu-icon');
+      nav.classList.remove('mobile-open');
       icon.className = 'bi bi-list';
     }
 
-    // 2. Light / Dark Mode Management
+    // 4. Light / Dark Mode Switcher
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
       localStorage.setItem('portfolio-theme', theme);
-
-      const navIcon = document.getElementById('nav-theme-icon');
-      if (navIcon) {
-        navIcon.className = theme === 'dark' ? 'bi bi-sun-fill text-warning' : 'bi bi-moon-stars-fill';
+      const lightBtn = document.getElementById('btn-light-mode');
+      const darkBtn = document.getElementById('btn-dark-mode');
+      if (lightBtn && darkBtn) {
+        lightBtn.classList.toggle('active-mode', theme === 'light');
+        darkBtn.classList.toggle('active-mode', theme === 'dark');
       }
-    }
-
-    function toggleTheme() {
-      const current = document.documentElement.getAttribute('data-theme') || 'light';
-      applyTheme(current === 'light' ? 'dark' : 'light');
     }
 
     (function initTheme() {
-      const savedTheme = localStorage.getItem('portfolio-theme') || 'light';
+      const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
       applyTheme(savedTheme);
     })();
 
-    // 3. Scroll Progress Bar & Navbar Shadow + Active Section Highlight
+    // 5. Active Section Highlight on Scroll
     const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.top-nav-links a');
+    const pillLinks = document.querySelectorAll('.floating-pill-nav ul li a');
 
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      document.getElementById('scroll-progress').style.width = scrollPercent + '%';
-
-      const navbar = document.getElementById('top-navbar');
-      if (scrollTop > 30) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
-
-      let currentSection = '';
+      let currentSection = 'hero';
       sections.forEach(sec => {
-        const top = sec.offsetTop - 130;
-        if (scrollTop >= top) {
+        if (scrollTop >= sec.offsetTop - 150) {
           currentSection = sec.getAttribute('id');
         }
       });
 
-      navLinks.forEach(link => {
+      pillLinks.forEach(link => {
         link.classList.remove('active');
         if (link.getAttribute('href') === '#' + currentSection) {
           link.classList.add('active');
@@ -2401,26 +2054,7 @@
       });
     });
 
-    // 4. Subtle 3D Tilt Effect on Cards (Desktop)
-    document.querySelectorAll('.tilt-card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        if (window.innerWidth < 992) return;
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -4;
-        const rotateY = ((x - centerX) / centerX) * 4;
-        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
-      });
-
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-      });
-    });
-
-    // 5. Copy Email Button
+    // 6. Copy Email Button
     function copyEmail() {
       navigator.clipboard.writeText("ravendiartha5@gmail.com");
       const btn = document.getElementById("copy-btn");
