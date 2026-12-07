@@ -325,7 +325,6 @@
       z-index: 3;
     }
 
-    /* Left Typography - Nama 1 Baris Sejajar & Rapi */
     .hero-greeting {
       font-size: clamp(1.35rem, 2vw, 1.75rem);
       font-weight: 800;
@@ -465,7 +464,7 @@
     }
 
     /* ==========================================================
-       INTERACTIVE 3D SPRING LANYARD ID CARD (ADAPTIF LIGHT & DARK)
+       INTERACTIVE 3D SPRING LANYARD ID CARD
        ========================================================== */
     .lanyard-stage {
       position: relative;
@@ -825,23 +824,13 @@
        AESTHETIC & ANIMATED ABOUT SECTION
        ========================================================== */
     @keyframes floatSlow {
-      0%, 100% {
-        transform: translateY(0px);
-      }
-      50% {
-        transform: translateY(-7px);
-      }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
     }
 
     @keyframes pulseDot {
-      0%, 100% {
-        transform: scale(1);
-        opacity: 1;
-      }
-      50% {
-        transform: scale(1.45);
-        opacity: 0.55;
-      }
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
     }
 
     .about-photo-wrapper {
@@ -952,12 +941,8 @@
     }
 
     @media (max-width: 576px) {
-      .about-info-grid {
-        grid-template-columns: 1fr;
-      }
-      .about-glass-panel {
-        padding: 24px 20px;
-      }
+      .about-info-grid { grid-template-columns: 1fr; }
+      .about-glass-panel { padding: 24px 20px; }
     }
 
     .about-info-tile {
@@ -1189,148 +1174,264 @@
     }
 
     /* ==========================================================
-       CERTIFICATE - CLEAN & MINIMALIST
+       INTERACTIVE 3D ANIMATED CERTIFICATE CARD DECK
        ========================================================== */
-    .cert-filter-bar {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 32px;
-    }
-
-    .cert-filter-btn {
-      background: var(--pill-bg);
-      color: var(--text-muted);
-      border: 1px solid var(--card-border);
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .cert-filter-btn:hover {
-      color: var(--text-heading);
-      border-color: var(--card-border-hover);
-    }
-
-    .cert-filter-btn.active {
-      background: var(--primary-blue);
-      color: #ffffff;
-      border-color: var(--primary-blue);
-    }
-
-    .certificate-item-v2 {
-      background-color: var(--bg-card);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      overflow: hidden;
-      transition: all 0.3s ease;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .certificate-item-v2:hover {
-      transform: translateY(-4px);
-      border-color: var(--card-border-hover);
-      box-shadow: var(--shadow-card-hover);
-    }
-
-    .certificate-img-wrapper {
+    .cert-deck-wrapper {
       position: relative;
-      height: 175px;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 0 20px 0;
+      user-select: none;
+    }
+
+    .cert-deck-stage {
+      position: relative;
+      height: 410px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
-      background: var(--bg-card-subtle);
-      overflow: hidden;
+      perspective: 1400px;
+      overflow: visible;
     }
 
-    .certificate-img-wrapper img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      border-radius: 6px;
-      transition: transform 0.35s ease;
-    }
-
-    .certificate-item-v2:hover .certificate-img-wrapper img {
-      transform: scale(1.03);
-    }
-
-    .cert-zoom-hint {
+    .cert-deck-card {
       position: absolute;
-      bottom: 10px;
-      right: 10px;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(6px);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      opacity: 0;
-      transition: opacity 0.25s ease;
+      width: 390px;
+      max-width: 88vw;
+      background: var(--bg-card);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.42);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.55s ease,
+                  border-color 0.35s ease,
+                  box-shadow 0.4s ease;
+      cursor: pointer;
+      will-change: transform, opacity;
+      transform-style: preserve-3d;
     }
 
-    .certificate-item-v2:hover .cert-zoom-hint {
+    [data-theme="light"] .cert-deck-card {
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.14);
+    }
+
+    .cert-deck-card.is-center {
+      z-index: 10;
+      opacity: 1;
+      border-color: var(--card-border-hover);
+      box-shadow: 0 28px 65px rgba(59, 130, 246, 0.25);
+    }
+
+    .cert-deck-card.is-prev {
+      z-index: 6;
+      opacity: 0.72;
+      transform: translate3d(-255px, 14px, -110px) rotateY(16deg) rotateZ(-3deg) scale(0.86);
+    }
+
+    .cert-deck-card.is-next {
+      z-index: 6;
+      opacity: 0.72;
+      transform: translate3d(255px, 14px, -110px) rotateY(-16deg) rotateZ(3deg) scale(0.86);
+    }
+
+    .cert-deck-card.is-far-prev {
+      z-index: 3;
+      opacity: 0.28;
+      transform: translate3d(-430px, 28px, -220px) rotateY(24deg) rotateZ(-6deg) scale(0.74);
+    }
+
+    .cert-deck-card.is-far-next {
+      z-index: 3;
+      opacity: 0.28;
+      transform: translate3d(430px, 28px, -220px) rotateY(-24deg) rotateZ(6deg) scale(0.74);
+    }
+
+    .cert-deck-card.is-hidden-card {
+      z-index: 1;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, 30px, -300px) scale(0.65);
+    }
+
+    @media (max-width: 767px) {
+      .cert-deck-stage {
+        height: 385px;
+      }
+      .cert-deck-card.is-prev {
+        transform: translate3d(-65px, 12px, -90px) rotateY(12deg) rotateZ(-3deg) scale(0.88);
+        opacity: 0.55;
+      }
+      .cert-deck-card.is-next {
+        transform: translate3d(65px, 12px, -90px) rotateY(-12deg) rotateZ(3deg) scale(0.88);
+        opacity: 0.55;
+      }
+      .cert-deck-card.is-far-prev,
+      .cert-deck-card.is-far-next {
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+
+    .cert-card-shimmer {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.28), transparent 65%);
+      opacity: 0;
+      pointer-events: none;
+      mix-blend-mode: overlay;
+      transition: opacity 0.25s ease;
+      z-index: 4;
+    }
+
+    .cert-deck-card.is-center:hover .cert-card-shimmer {
       opacity: 1;
     }
 
-    .certificate-content-v2 {
-      padding: 16px 18px 18px 18px;
-      text-align: left;
-      flex-grow: 1;
+    .cert-deck-media {
+      position: relative;
+      height: 225px;
+      background: var(--bg-card-subtle);
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: hidden;
     }
 
-    .cert-meta-row {
+    .cert-deck-media img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cert-deck-card.is-center:hover .cert-deck-media img {
+      transform: scale(1.04);
+    }
+
+    .cert-zoom-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: all 0.25s ease;
+      text-decoration: none;
+      z-index: 5;
+    }
+
+    .cert-deck-card.is-center:hover .cert-zoom-pill {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cert-deck-body {
+      padding: 18px 22px 22px 22px;
+      text-align: left;
+    }
+
+    .cert-deck-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      margin-bottom: 8px;
     }
 
-    .cert-category-tag {
+    .cert-deck-tag {
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      font-weight: 800;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--accent-sky);
+      background: rgba(59, 130, 246, 0.14);
+      padding: 3px 10px;
+      border-radius: 999px;
     }
 
-    .cert-year-tag {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .certificate-content-v2 h4 {
-      color: var(--text-heading);
-      font-size: 14.5px;
+    .cert-deck-year {
+      font-size: 12px;
       font-weight: 700;
-      line-height: 1.45;
-      margin: 0;
+      color: var(--text-muted);
     }
 
-    .cert-issuer {
-      font-size: 12.5px;
+    .cert-deck-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text-heading);
+      line-height: 1.38;
+      margin: 0 0 6px 0;
+    }
+
+    .cert-deck-issuer {
+      font-size: 13px;
       color: var(--text-muted);
       margin: 0;
     }
 
-    .cert-card-col.is-hidden {
-      display: none;
+    /* Controls Bar di Bawah Kartu */
+    .cert-deck-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .cert-nav-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--card-border);
+      color: var(--text-heading);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: all 0.25s ease;
+    }
+
+    .cert-nav-btn:hover {
+      background: var(--primary-blue);
+      border-color: var(--primary-blue);
+      color: #ffffff;
+      transform: scale(1.08);
+    }
+
+    .cert-dots-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .cert-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--card-border);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .cert-dot.active {
+      width: 26px;
+      background: var(--primary-blue);
     }
 
     /* Skills Bento */
@@ -1686,15 +1787,13 @@
             </div>
           </div>
 
-          <!-- Kolom Kanan: ID Card 3D Interaktif (Adaptif Dark & Light Mode) -->
+          <!-- Kolom Kanan: ID Card 3D Interaktif -->
           <div class="col-lg-5" data-aos="zoom-in" data-aos-delay="200">
             <div class="lanyard-stage" id="lanyard-stage">
-              <!-- Tali Lanyard yang menempel presisi ke klip -->
               <div class="lanyard-strap-dynamic" id="lanyard-strap">
                 <span class="lanyard-strap-text">RAVENDIARTHA M. ALDINO &nbsp;✦&nbsp; DIGITAL MARKETING</span>
               </div>
 
-              <!-- Rig ID Card 3D -->
               <div class="lanyard-rig" id="lanyard-rig">
                 <div class="lanyard-clasp-metal"></div>
                 <div class="lanyard-clasp-clip"></div>
@@ -1725,7 +1824,7 @@
                     </div>
                   </div>
 
-                  <!-- SISI BELAKANG (Terlihat saat kartu diklik / diputar 3D) -->
+                  <!-- SISI BELAKANG -->
                   <div class="id-badge-face id-badge-back">
                     <div class="id-back-header">
                       <h5>VERIFIED SPECIALIST</h5>
@@ -1755,7 +1854,7 @@
 
     </section><!-- /Hero Section -->
 
-    <!-- Tentang Saya Section (Estetik & Beranimasi) -->
+    <!-- Tentang Saya Section -->
     <section id="about" class="about section">
 
       <div class="container section-title" data-aos="fade-up">
@@ -1765,7 +1864,6 @@
 
       <div class="container">
         <div class="row gy-5 align-items-center justify-content-center">
-          <!-- Kolom Foto Estetik dengan Floating Badge -->
           <div class="col-lg-4 col-md-7" data-aos="fade-right" data-aos-delay="100">
             <div class="about-photo-wrapper">
               <div class="about-photo-card">
@@ -1778,7 +1876,6 @@
             </div>
           </div>
 
-          <!-- Kolom Biodata Glass Panel & Grid Beranimasi -->
           <div class="col-lg-8" data-aos="fade-left" data-aos-delay="200">
             <div class="about-glass-panel">
               <span class="about-kicker"><i class="bi bi-stars"></i> Profil Profesional</span>
@@ -2025,172 +2122,164 @@
       </div>
     </section><!-- /Organization Section -->
 
-    <!-- Sertifikasi Section (Clean & Minimalist) -->
+    <!-- Sertifikasi Section (Interactive 3D Card Deck) -->
     <section id="certificate" class="certificate section">
       <div class="container section-title" data-aos="fade-up">
         <h2>Sertifikasi &amp; Penghargaan</h2>
-        <p>Kompetensi digital marketing, pelatihan profesional, dan prestasi kompetisi. Klik kartu untuk memperbesar.</p>
+        <p>Geser atau klik tumpukan kartu di bawah ini untuk melihat sertifikat kompetensi dan penghargaan</p>
       </div>
 
-      <div class="container">
-        <!-- Filter Tab Sederhana -->
-        <div class="cert-filter-bar" data-aos="fade-up" data-aos-delay="50">
-          <button type="button" class="cert-filter-btn active" onclick="filterCerts('all', this)">Semua (7)</button>
-          <button type="button" class="cert-filter-btn" onclick="filterCerts('bootcamp', this)">Bootcamp &amp; Mini Class</button>
-          <button type="button" class="cert-filter-btn" onclick="filterCerts('prestasi', this)">Prestasi &amp; Event</button>
-        </div>
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="cert-deck-wrapper" id="cert-deck-wrapper">
+          <div class="cert-deck-stage" id="cert-deck-stage">
 
-        <div class="row g-4" id="cert-grid">
-
-          <div class="col-lg-4 col-md-6 cert-card-col" data-cert-cat="bootcamp">
-            <div class="certificate-item-v2">
-              <a href="assets/img/sertifikat/Sertifikat-myskill-1.jpg" data-gallery="gallery-myskill" class="glightbox text-decoration-none">
-                <div class="certificate-img-wrapper">
-                  <img src="assets/img/sertifikat/Sertifikat-myskill-1.jpg" alt="Bootcamp Full Stack Digital Marketing MySkill">
-                  <span class="cert-zoom-hint"><i class="bi bi-arrows-angle-expand"></i></span>
+            <!-- Kartu 1 -->
+            <div class="cert-deck-card" data-index="0">
+              <div class="cert-card-shimmer"></div>
+              <div class="cert-deck-media">
+                <img src="assets/img/sertifikat/Sertifikat-myskill-1.jpg" alt="Bootcamp Full Stack Digital Marketing MySkill">
+                <a href="assets/img/sertifikat/Sertifikat-myskill-1.jpg" data-gallery="gallery-myskill" class="glightbox cert-zoom-pill">
+                  <i class="bi bi-arrows-angle-expand"></i> Perbesar (2 Hal)
+                </a>
+                <a href="assets/img/sertifikat/Sertifikat-myskill-2.jpg" data-gallery="gallery-myskill" class="glightbox" style="display:none;"></a>
+              </div>
+              <div class="cert-deck-body">
+                <div class="cert-deck-top">
+                  <span class="cert-deck-tag">Bootcamp</span>
+                  <span class="cert-deck-year">2026</span>
                 </div>
-              </a>
-              <a href="assets/img/sertifikat/Sertifikat-myskill-2.jpg" data-gallery="gallery-myskill" class="glightbox" style="display:none;"></a>
-              <div class="certificate-content-v2">
-                <div>
-                  <div class="cert-meta-row mb-1">
-                    <span class="cert-category-tag">Bootcamp • 2 Halaman</span>
-                    <span class="cert-year-tag">2026</span>
-                  </div>
-                  <h4>Full Stack Digital Marketing</h4>
-                </div>
-                <p class="cert-issuer">MySkill Intensive Bootcamp</p>
+                <h4 class="cert-deck-title">Bootcamp Full Stack Digital Marketing</h4>
+                <p class="cert-deck-issuer">MySkill Intensive Bootcamp</p>
               </div>
             </div>
-          </div>
 
-          <div class="col-lg-4 col-md-6 cert-card-col" data-cert-cat="bootcamp">
-            <div class="certificate-item-v2">
-              <a href="assets/img/sertifikat/Sertifikat-karirnex-1.jpg" data-gallery="gallery-karirnex" class="glightbox text-decoration-none">
-                <div class="certificate-img-wrapper">
-                  <img src="assets/img/sertifikat/Sertifikat-karirnex-1.jpg" alt="Bootcamp Digital Marketing & Performance Ads Karirnex">
-                  <span class="cert-zoom-hint"><i class="bi bi-arrows-angle-expand"></i></span>
+            <!-- Kartu 2 -->
+            <div class="cert-deck-card" data-index="1">
+              <div class="cert-card-shimmer"></div>
+              <div class="cert-deck-media">
+                <img src="assets/img/sertifikat/Sertifikat-karirnex-1.jpg" alt="Bootcamp Digital Marketing & Performance Ads Karirnex">
+                <a href="assets/img/sertifikat/Sertifikat-karirnex-1.jpg" data-gallery="gallery-karirnex" class="glightbox cert-zoom-pill">
+                  <i class="bi bi-arrows-angle-expand"></i> Perbesar (2 Hal)
+                </a>
+                <a href="assets/img/sertifikat/Sertifikat-karirnex-2.jpg" data-gallery="gallery-karirnex" class="glightbox" style="display:none;"></a>
+              </div>
+              <div class="cert-deck-body">
+                <div class="cert-deck-top">
+                  <span class="cert-deck-tag">Bootcamp</span>
+                  <span class="cert-deck-year">2026</span>
                 </div>
-              </a>
-              <a href="assets/img/sertifikat/Sertifikat-karirnex-2.jpg" data-gallery="gallery-karirnex" class="glightbox" style="display:none;"></a>
-              <div class="certificate-content-v2">
-                <div>
-                  <div class="cert-meta-row mb-1">
-                    <span class="cert-category-tag">Bootcamp • 2 Halaman</span>
-                    <span class="cert-year-tag">2026</span>
-                  </div>
-                  <h4>Digital Marketing &amp; Performance Ads</h4>
-                </div>
-                <p class="cert-issuer">Karirnex</p>
+                <h4 class="cert-deck-title">Digital Marketing &amp; Performance Ads</h4>
+                <p class="cert-deck-issuer">Karirnex</p>
               </div>
             </div>
-          </div>
 
-          <div class="col-lg-4 col-md-6 cert-card-col" data-cert-cat="bootcamp">
-            <div class="certificate-item-v2">
-              <a href="assets/img/sertifikat/Sertifikat-Mini-Class-Performance-Marketing.jpg" data-gallery="gallery-performance" class="glightbox text-decoration-none">
-                <div class="certificate-img-wrapper">
-                  <img src="assets/img/sertifikat/Sertifikat-Mini-Class-Performance-Marketing.jpg" alt="Mini Class Performance Marketing Bolehbelajar">
-                  <span class="cert-zoom-hint"><i class="bi bi-arrows-angle-expand"></i></span>
+            <!-- Kartu 3 -->
+            <div class="cert-deck-card" data-index="2">
+              <div class="cert-card-shimmer"></div>
+              <div class="cert-deck-media">
+                <img src="assets/img/sertifikat/Sertifikat-Mini-Class-Performance-Marketing.jpg" alt="Mini Class Performance Marketing Bolehbelajar">
+                <a href="assets/img/sertifikat/Sertifikat-Mini-Class-Performance-Marketing.jpg" data-gallery="gallery-performance" class="glightbox cert-zoom-pill">
+                  <i class="bi bi-arrows-angle-expand"></i> Perbesar
+                </a>
+              </div>
+              <div class="cert-deck-body">
+                <div class="cert-deck-top">
+                  <span class="cert-deck-tag">Mini Class</span>
+                  <span class="cert-deck-year">2026</span>
                 </div>
-              </a>
-              <div class="certificate-content-v2">
-                <div>
-                  <div class="cert-meta-row mb-1">
-                    <span class="cert-category-tag">Mini Class</span>
-                    <span class="cert-year-tag">2026</span>
-                  </div>
-                  <h4>Performance Marketing (TikTok Ads Fundamental)</h4>
-                </div>
-                <p class="cert-issuer">Bolehbelajar</p>
+                <h4 class="cert-deck-title">Performance Marketing: TikTok Ads Fundamental</h4>
+                <p class="cert-deck-issuer">Bolehbelajar</p>
               </div>
             </div>
-          </div>
 
-          <div class="col-lg-4 col-md-6 cert-card-col" data-cert-cat="bootcamp">
-            <div class="certificate-item-v2">
-              <a href="assets/img/sertifikat/Sertifikat-Mini-Class-Marketplace.jpg" data-gallery="gallery-marketplace" class="glightbox text-decoration-none">
-                <div class="certificate-img-wrapper">
-                  <img src="assets/img/sertifikat/Sertifikat-Mini-Class-Marketplace.jpg" alt="Mini Class Marketplace Bolehbelajar">
-                  <span class="cert-zoom-hint"><i class="bi bi-arrows-angle-expand"></i></span>
+            <!-- Kartu 4 -->
+            <div class="cert-deck-card" data-index="3">
+              <div class="cert-card-shimmer"></div>
+              <div class="cert-deck-media">
+                <img src="assets/img/sertifikat/Sertifikat-Mini-Class-Marketplace.jpg" alt="Mini Class Marketplace Bolehbelajar">
+                <a href="assets/img/sertifikat/Sertifikat-Mini-Class-Marketplace.jpg" data-gallery="gallery-marketplace" class="glightbox cert-zoom-pill">
+                  <i class="bi bi-arrows-angle-expand"></i> Perbesar
+                </a>
+              </div>
+              <div class="cert-deck-body">
+                <div class="cert-deck-top">
+                  <span class="cert-deck-tag">Mini Class</span>
+                  <span class="cert-deck-year">2026</span>
                 </div>
-              </a>
-              <div class="certificate-content-v2">
-                <div>
-                  <div class="cert-meta-row mb-1">
-                    <span class="cert-category-tag">Mini Class</span>
-                    <span class="cert-year-tag">2026</span>
-                  </div>
-                  <h4>Marketplace Fundamentals &amp; Optimization</h4>
-                </div>
-                <p class="cert-issuer">Bolehbelajar</p>
+                <h4 class="cert-deck-title">Marketplace Fundamentals &amp; Optimization</h4>
+                <p class="cert-deck-issuer">Bolehbelajar</p>
               </div>
             </div>
-          </div>
 
-          <div class="col-lg-4 col-md-6 cert-card-col" data-cert-cat="prestasi">
-            <div class="certificate-item-v2">
-              <a href="assets/img/sertifikat/Sertifikat-SGP.jpg" class="glightbox text-decoration-none">
-                <div class="certificate-img-wrapper">
-                  <img src="assets/img/sertifikat/Sertifikat-SGP.jpg" alt="Juara 1 RP-ULBI Entrepreneurship Student Exchange">
-                  <span class="cert-zoom-hint"><i class="bi bi-arrows-angle-expand"></i></span>
+            <!-- Kartu 5 -->
+            <div class="cert-deck-card" data-index="4">
+              <div class="cert-card-shimmer"></div>
+              <div class="cert-deck-media">
+                <img src="assets/img/sertifikat/Sertifikat-SGP.jpg" alt="Juara 1 RP-ULBI Entrepreneurship Student Exchange">
+                <a href="assets/img/sertifikat/Sertifikat-SGP.jpg" class="glightbox cert-zoom-pill">
+                  <i class="bi bi-arrows-angle-expand"></i> Perbesar
+                </a>
+              </div>
+              <div class="cert-deck-body">
+                <div class="cert-deck-top">
+                  <span class="cert-deck-tag">Juara 1 Kompetisi</span>
+                  <span class="cert-deck-year">2023</span>
                 </div>
-              </a>
-              <div class="certificate-content-v2">
-                <div>
-                  <div class="cert-meta-row mb-1">
-                    <span class="cert-category-tag">Juara 1 Kompetisi</span>
-                    <span class="cert-year-tag">2023</span>
-                  </div>
-                  <h4>RP-ULBI Entrepreneurship Student Exchange</h4>
-                </div>
-                <p class="cert-issuer">Republic Polytechnic &amp; ULBI</p>
+                <h4 class="cert-deck-title">RP-ULBI Entrepreneurship Student Exchange</h4>
+                <p class="cert-deck-issuer">Republic Polytechnic &amp; ULBI</p>
               </div>
             </div>
-          </div>
 
-          <div class="col-lg-4 col-md-6 cert-card-col" data-cert-cat="prestasi">
-            <div class="certificate-item-v2">
-              <a href="assets/img/sertifikat/Sertifikat-imf.jpg" class="glightbox text-decoration-none">
-                <div class="certificate-img-wrapper">
-                  <img src="assets/img/sertifikat/Sertifikat-imf.jpg" alt="Sertifikat Indonesia Marketing Festival">
-                  <span class="cert-zoom-hint"><i class="bi bi-arrows-angle-expand"></i></span>
+            <!-- Kartu 6 -->
+            <div class="cert-deck-card" data-index="5">
+              <div class="cert-card-shimmer"></div>
+              <div class="cert-deck-media">
+                <img src="assets/img/sertifikat/Sertifikat-imf.jpg" alt="Sertifikat Indonesia Marketing Festival">
+                <a href="assets/img/sertifikat/Sertifikat-imf.jpg" class="glightbox cert-zoom-pill">
+                  <i class="bi bi-arrows-angle-expand"></i> Perbesar
+                </a>
+              </div>
+              <div class="cert-deck-body">
+                <div class="cert-deck-top">
+                  <span class="cert-deck-tag">Marketing</span>
+                  <span class="cert-deck-year">2024</span>
                 </div>
-              </a>
-              <div class="certificate-content-v2">
-                <div>
-                  <div class="cert-meta-row mb-1">
-                    <span class="cert-category-tag">Conference</span>
-                    <span class="cert-year-tag">2024</span>
-                  </div>
-                  <h4>Indonesia Marketing Festival (IMF)</h4>
-                </div>
-                <p class="cert-issuer">MarkPlus, Inc.</p>
+                <h4 class="cert-deck-title">Partisipan Resmi – Indonesia Marketing Festival</h4>
+                <p class="cert-deck-issuer">MarkPlus, Inc.</p>
               </div>
             </div>
-          </div>
 
-          <div class="col-lg-4 col-md-6 cert-card-col" data-cert-cat="prestasi">
-            <div class="certificate-item-v2">
-              <a href="assets/img/sertifikat/Sertifikat-hima.jpg" class="glightbox text-decoration-none">
-                <div class="certificate-img-wrapper">
-                  <img src="assets/img/sertifikat/Sertifikat-hima.jpg" alt="Sertifikat Himpunan Mahasiswa Bisnis Digital">
-                  <span class="cert-zoom-hint"><i class="bi bi-arrows-angle-expand"></i></span>
+            <!-- Kartu 7 -->
+            <div class="cert-deck-card" data-index="6">
+              <div class="cert-card-shimmer"></div>
+              <div class="cert-deck-media">
+                <img src="assets/img/sertifikat/Sertifikat-hima.jpg" alt="Sertifikat Himpunan Mahasiswa Bisnis Digital">
+                <a href="assets/img/sertifikat/Sertifikat-hima.jpg" class="glightbox cert-zoom-pill">
+                  <i class="bi bi-arrows-angle-expand"></i> Perbesar
+                </a>
+              </div>
+              <div class="cert-deck-body">
+                <div class="cert-deck-top">
+                  <span class="cert-deck-tag">Organisasi</span>
+                  <span class="cert-deck-year">2023–2024</span>
                 </div>
-              </a>
-              <div class="certificate-content-v2">
-                <div>
-                  <div class="cert-meta-row mb-1">
-                    <span class="cert-category-tag">Organisasi</span>
-                    <span class="cert-year-tag">2023–2024</span>
-                  </div>
-                  <h4>Pengurus Himpunan Mahasiswa Bisnis Digital</h4>
-                </div>
-                <p class="cert-issuer">HIMABISDIG ULBI</p>
+                <h4 class="cert-deck-title">Pengurus Himpunan Mahasiswa Bisnis Digital</h4>
+                <p class="cert-deck-issuer">HIMABISDIG ULBI</p>
               </div>
             </div>
+
           </div>
 
+          <!-- Navigasi Panah & Indikator Titik -->
+          <div class="cert-deck-controls">
+            <button type="button" class="cert-nav-btn" id="cert-prev-btn" aria-label="Sertifikat Sebelumnya">
+              <i class="bi bi-chevron-left"></i>
+            </button>
+            <div class="cert-dots-bar" id="cert-dots-bar"></div>
+            <button type="button" class="cert-nav-btn" id="cert-next-btn" aria-label="Sertifikat Berikutnya">
+              <i class="bi bi-chevron-right"></i>
+            </button>
+          </div>
         </div>
       </div>
     </section><!-- /Certificate Section -->
@@ -2484,7 +2573,7 @@
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
 
-  <!-- Interactive Starfield, 3D Spring Lanyard Physics, Floating Pill Nav & Theme Script -->
+  <!-- Interactive Starfield, 3D Spring Lanyard Physics, 3D Cert Card Deck & Theme Script -->
   <script>
     // 1. Starfield Background Generator
     (function initStarfield() {
@@ -2743,16 +2832,136 @@
       }, 2500);
     }
 
-    // 7. Filter Kategori Sertifikat
-    function filterCerts(category, btnEl) {
-      document.querySelectorAll('.cert-filter-btn').forEach(b => b.classList.remove('active'));
-      btnEl.classList.add('active');
+    // 7. Interactive 3D Certificate Card Deck & Tilt Animation
+    (function initCertDeck() {
+      const cards = Array.from(document.querySelectorAll('.cert-deck-card'));
+      const dotsContainer = document.getElementById('cert-dots-bar');
+      const prevBtn = document.getElementById('cert-prev-btn');
+      const nextBtn = document.getElementById('cert-next-btn');
+      const wrapper = document.getElementById('cert-deck-wrapper');
+      if (!cards.length || !dotsContainer) return;
 
-      document.querySelectorAll('.cert-card-col').forEach(card => {
-        const match = category === 'all' || card.getAttribute('data-cert-cat') === category;
-        card.classList.toggle('is-hidden', !match);
+      let activeIndex = 0;
+      const total = cards.length;
+      let autoTimer = null;
+
+      // Buat tombol dot indikator
+      cards.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'cert-dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `Kartu ${idx + 1}`);
+        dot.addEventListener('click', () => goToCard(idx));
+        dotsContainer.appendChild(dot);
       });
-    }
+
+      const dots = Array.from(dotsContainer.querySelectorAll('.cert-dot'));
+
+      function updateDeck() {
+        cards.forEach((card, idx) => {
+          card.classList.remove('is-center', 'is-prev', 'is-next', 'is-far-prev', 'is-far-next', 'is-hidden-card');
+          card.style.transform = '';
+
+          let diff = (idx - activeIndex + total) % total;
+          if (diff > total / 2) diff -= total;
+
+          if (diff === 0) {
+            card.classList.add('is-center');
+          } else if (diff === -1) {
+            card.classList.add('is-prev');
+          } else if (diff === 1) {
+            card.classList.add('is-next');
+          } else if (diff === -2) {
+            card.classList.add('is-far-prev');
+          } else if (diff === 2) {
+            card.classList.add('is-far-next');
+          } else {
+            card.classList.add('is-hidden-card');
+          }
+        });
+
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === activeIndex);
+        });
+      }
+
+      function goToCard(index) {
+        activeIndex = (index + total) % total;
+        updateDeck();
+      }
+
+      // Klik kartu di samping untuk maju/mundur, atau buka gambar jika kartu tengah diklik
+      cards.forEach((card, idx) => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.cert-zoom-pill')) return;
+          if (idx !== activeIndex) {
+            goToCard(idx);
+          } else {
+            const zoomLink = card.querySelector('.cert-zoom-pill');
+            if (zoomLink) zoomLink.click();
+          }
+        });
+
+        // Efek 3D Tilt & Kilau Cahaya pada kartu aktif saat mouse bergerak
+        card.addEventListener('mousemove', (e) => {
+          if (!card.classList.contains('is-center')) return;
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -6;
+          const rotateY = ((x - centerX) / centerX) * 6;
+
+          card.style.transform = `translate3d(0, -4px, 20px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+
+          const shimmer = card.querySelector('.cert-card-shimmer');
+          if (shimmer) {
+            const pctX = (x / rect.width) * 100;
+            const pctY = (y / rect.height) * 100;
+            shimmer.style.background = `radial-gradient(circle at ${pctX}% ${pctY}%, rgba(255,255,255,0.34), transparent 65%)`;
+          }
+        });
+
+        card.addEventListener('mouseleave', () => {
+          if (card.classList.contains('is-center')) {
+            card.style.transform = '';
+          }
+        });
+      });
+
+      prevBtn.addEventListener('click', () => goToCard(activeIndex - 1));
+      nextBtn.addEventListener('click', () => goToCard(activeIndex + 1));
+
+      // Swipe gesture di layar sentuh
+      let touchStartX = 0;
+      const stage = document.getElementById('cert-deck-stage');
+      stage.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        const deltaX = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(deltaX) > 40) {
+          goToCard(deltaX < 0 ? activeIndex + 1 : activeIndex - 1);
+        }
+      });
+
+      // Auto-slide halus setiap 4.2 detik, berhenti saat kursor di atas area kartu
+      function startAutoPlay() {
+        stopAutoPlay();
+        autoTimer = setInterval(() => goToCard(activeIndex + 1), 4200);
+      }
+
+      function stopAutoPlay() {
+        if (autoTimer) clearInterval(autoTimer);
+      }
+
+      wrapper.addEventListener('mouseenter', stopAutoPlay);
+      wrapper.addEventListener('mouseleave', startAutoPlay);
+
+      updateDeck();
+      startAutoPlay();
+    })();
   </script>
 
 </body>
