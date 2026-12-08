@@ -175,7 +175,7 @@
     }
 
     /* HERO SECTION */
-    .lanyard-hero { position: relative; min-height: 100vh; padding: 120px 0 80px 0 !important; display: flex; align-items: center; overflow: hidden; background: transparent !important; }
+    .lanyard-hero { position: relative; min-height: 100vh; padding: 120px 0 80px 0 !important; display: flex; align-items: center; overflow-x: clip; background: transparent !important; }
     .lanyard-hero .container { position: relative; z-index: 2; }
     .hero-greeting { font-size: 16px; font-weight: 600; color: var(--accent-sky); margin-bottom: 6px; letter-spacing: 0.02em; }
     .hero-fullname { font-size: clamp(23px, 2.75vw, 37px); font-weight: 800; color: var(--text-heading); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 10px; white-space: nowrap; }
@@ -195,14 +195,91 @@
     .find-me-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--pill-bg); backdrop-filter: blur(8px); border: 1px solid var(--card-border); color: var(--text-body); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; text-decoration: none; transition: all 0.25s ease; }
     .find-me-icon:hover { background: var(--primary-blue); border-color: var(--primary-blue); color: #ffffff; transform: translateY(-3px); }
 
-    /* INTERACTIVE 3D SPRING LANYARD ID CARD */
-    .lanyard-stage { position: relative; display: flex; justify-content: center; align-items: center; min-height: 490px; perspective: 1300px; user-select: none; touch-action: none; }
-    .lanyard-strap-dynamic { position: absolute; top: -170px; left: 50%; width: 26px; height: 242px; margin-left: -13px; background: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 50%, #1e40af 100%); border-left: 1px solid rgba(255, 255, 255, 0.22); border-right: 1px solid rgba(0, 0, 0, 0.35); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45); transform-origin: 50% 0%; z-index: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; pointer-events: none; }
-    .lanyard-strap-text { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 8.5px; font-weight: 800; letter-spacing: 0.18em; color: rgba(255, 255, 255, 0.85); white-space: nowrap; text-transform: uppercase; }
-    .lanyard-rig { position: relative; z-index: 3; margin-top: 72px; display: flex; flex-direction: column; align-items: center; transform-style: preserve-3d; cursor: grab; will-change: transform; }
+    /* ==========================================================
+       INTERACTIVE 3D SPRING LANYARD ID CARD (HD SVG CURVE + CLASP)
+       ========================================================== */
+    .lanyard-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 510px;
+      perspective: 1400px;
+      user-select: none;
+      touch-action: none;
+    }
+
+    /* Canvas SVG Lanyard HD Full-Area agar tali tidak pernah terpotong/putus */
+    .lanyard-svg-canvas {
+      position: absolute;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 560px;
+      height: 760px;
+      pointer-events: none;
+      z-index: 2;
+      overflow: visible;
+    }
+
+    .lanyard-rig {
+      position: relative;
+      z-index: 4;
+      margin-top: 86px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-style: preserve-3d;
+      cursor: grab;
+      will-change: transform;
+    }
     .lanyard-rig.is-dragging { cursor: grabbing; }
-    .lanyard-clasp-metal { width: 34px; height: 18px; background: linear-gradient(180deg, #e2e8f0 0%, #64748b 100%); border-radius: 5px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45); position: relative; z-index: 3; }
-    .lanyard-clasp-clip { width: 14px; height: 16px; background: #94a3b8; border-radius: 3px; margin-top: -3px; margin-bottom: -6px; z-index: 4; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4); }
+
+    /* Pengait Logam HD (Swivel Lobster Clasp + Split Ring) menyatu dengan ujung tali */
+    .lanyard-hardware {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: -11px;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+    }
+    .clasp-buckle {
+      width: 30px;
+      height: 11px;
+      background: linear-gradient(180deg, #f8fafc 0%, #94a3b8 45%, #475569 100%);
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+    .clasp-swivel {
+      width: 12px;
+      height: 11px;
+      background: linear-gradient(90deg, #64748b, #f1f5f9, #475569);
+      border-radius: 3px;
+      margin-top: -1px;
+    }
+    .clasp-hook {
+      width: 16px;
+      height: 18px;
+      border: 3px solid #cbd5e1;
+      border-top-color: #f8fafc;
+      border-bottom-color: #64748b;
+      border-radius: 50%;
+      margin-top: -3px;
+      position: relative;
+      background: transparent;
+    }
+    .clasp-hook::after {
+      content: "";
+      position: absolute;
+      right: -2px;
+      top: 4px;
+      width: 4px;
+      height: 7px;
+      background: #94a3b8;
+      border-radius: 2px;
+    }
 
     .id-badge-3d-body { width: 246px; height: 348px; position: relative; transform-style: preserve-3d; }
     .id-badge-face { position: absolute; inset: 0; border-radius: 18px; padding: 14px 15px; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid var(--badge-border); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06) inset; display: flex; flex-direction: column; overflow: hidden; }
@@ -235,8 +312,7 @@
       .lanyard-hero { padding-top: 105px !important; text-align: center; }
       .hero-fullname, .hero-bio-text { margin-left: auto; margin-right: auto; }
       .hero-btn-row, .find-me-row { justify-content: center; }
-      .lanyard-stage { margin-top: 30px; min-height: 410px; }
-      .lanyard-strap-dynamic { top: -95px; height: 130px; }
+      .lanyard-stage { margin-top: 30px; min-height: 430px; }
     }
 
     /* SECTIONS & CARDS */
@@ -630,16 +706,76 @@
             </div>
           </div>
 
-          <!-- ID Card 3D Interaktif -->
+          <!-- ID Card 3D Interaktif dengan Tali Lanyard SVG HD -->
           <div class="col-lg-5" data-aos="zoom-in" data-aos-delay="200">
             <div class="lanyard-stage" id="lanyard-stage">
-              <div class="lanyard-strap-dynamic" id="lanyard-strap">
-                <span class="lanyard-strap-text">RAVENDIARTHA M. ALDINO &nbsp;✦&nbsp; DIGITAL MARKETING</span>
-              </div>
+              <!-- TALI LANYARD SVG HD (BERTEKSTUR NILON TENUN + CAHAYA 3D) -->
+              <svg class="lanyard-svg-canvas" viewBox="0 0 560 760" aria-hidden="true">
+                <defs>
+                  <!-- Gradien Kain Lanyard Biru Elegan -->
+                  <linearGradient id="lanyardFabricGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#172554" />
+                    <stop offset="22%" stop-color="#1d4ed8" />
+                    <stop offset="50%" stop-color="#3b82f6" />
+                    <stop offset="78%" stop-color="#1d4ed8" />
+                    <stop offset="100%" stop-color="#172554" />
+                  </linearGradient>
+
+                  <!-- Pola Tekstur Tenunan Nilon HD -->
+                  <pattern id="nylonWeavePattern" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <rect width="3" height="6" fill="rgba(255,255,255,0.08)" />
+                    <rect x="3" width="3" height="6" fill="rgba(0,0,0,0.16)" />
+                  </pattern>
+
+                  <!-- Bayangan Tali Halus -->
+                  <filter id="lanyardDropShadow" x="-25%" y="-10%" width="150%" height="130%">
+                    <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#020617" flood-opacity="0.65" />
+                  </filter>
+                </defs>
+
+                <!-- Sisi Tali Kiri (Lipatan Belakang) -->
+                <path id="lanyard-path-left"
+                      d="M 248 -20 Q 262 140 280 264"
+                      fill="none"
+                      stroke="#1e3a8a"
+                      stroke-width="26"
+                      stroke-linecap="round"
+                      filter="url(#lanyardDropShadow)" />
+
+                <!-- Sisi Tali Utama (Depan) -->
+                <path id="lanyard-path-main"
+                      d="M 312 -20 Q 298 140 280 264"
+                      fill="none"
+                      stroke="url(#lanyardFabricGrad)"
+                      stroke-width="28"
+                      stroke-linecap="round"
+                      filter="url(#lanyardDropShadow)" />
+
+                <!-- Lapisan Tekstur Tenunan HD -->
+                <path id="lanyard-path-weave"
+                      d="M 312 -20 Q 298 140 280 264"
+                      fill="none"
+                      stroke="url(#nylonWeavePattern)"
+                      stroke-width="28"
+                      stroke-linecap="round" />
+
+                <!-- Garis Jahitan Tepi (Stitching) -->
+                <path id="lanyard-path-stitch"
+                      d="M 312 -20 Q 298 140 280 264"
+                      fill="none"
+                      stroke="rgba(191, 219, 254, 0.35)"
+                      stroke-width="19"
+                      stroke-dasharray="3 4"
+                      stroke-linecap="round" />
+              </svg>
 
               <div class="lanyard-rig" id="lanyard-rig">
-                <div class="lanyard-clasp-metal"></div>
-                <div class="lanyard-clasp-clip"></div>
+                <!-- Pengait Besi Realistis -->
+                <div class="lanyard-hardware">
+                  <div class="clasp-buckle"></div>
+                  <div class="clasp-swivel"></div>
+                  <div class="clasp-hook"></div>
+                </div>
 
                 <div class="id-badge-3d-body">
                   <!-- SISI DEPAN -->
@@ -1543,15 +1679,20 @@
       window.addEventListener('resize', resizeCanvas);
     })();
 
-    // 2. Interactive 3D Spring Lanyard Physics
+    // 2. Interactive 3D Spring Lanyard Physics (HD Bezier Rope + Clasp Lock)
     (function init3DLanyard() {
       const rig = document.getElementById('lanyard-rig');
-      const strap = document.getElementById('lanyard-strap');
+      const pathLeft = document.getElementById('lanyard-path-left');
+      const pathMain = document.getElementById('lanyard-path-main');
+      const pathWeave = document.getElementById('lanyard-path-weave');
+      const pathStitch = document.getElementById('lanyard-path-stitch');
       const glare = document.getElementById('id-badge-glare');
-      if (!rig || !strap) return;
+      if (!rig || !pathMain) return;
 
-      const anchorOffsetY = 236;
-      let posX = 0, posY = 0, velX = 0, velY = 0, rotX = 0, rotY = 0, rotZ = -3, velRotY = 0, flipAngle = 0;
+      const baseHookX = 280;
+      const baseHookY = 264;
+
+      let posX = 0, posY = 0, velX = 0, velY = 0, rotX = 0, rotY = 0, rotZ = -2, velRotY = 0, flipAngle = 0;
       let isDragging = false, hasMoved = false, pointerStartX = 0, pointerStartY = 0, initialPosX = 0, initialPosY = 0, prevClientX = 0, prevClientY = 0, idleTime = 0;
 
       function onDragStart(clientX, clientY) {
@@ -1565,8 +1706,8 @@
         if (Math.hypot(clientX - pointerStartX, clientY - pointerStartY) > 4) hasMoved = true;
         const dx = clientX - prevClientX;
         const dy = clientY - prevClientY;
-        posX = Math.max(-170, Math.min(170, initialPosX + (clientX - pointerStartX)));
-        posY = Math.max(-70, Math.min(160, initialPosY + (clientY - pointerStartY)));
+        posX = Math.max(-185, Math.min(185, initialPosX + (clientX - pointerStartX)));
+        posY = Math.max(-65, Math.min(175, initialPosY + (clientY - pointerStartY)));
         velRotY += dx * 0.38; velX = dx * 0.35; velY = dy * 0.35;
         prevClientX = clientX; prevClientY = clientY;
       }
@@ -1587,7 +1728,7 @@
       function physicsLoop() {
         idleTime += 0.025;
         if (!isDragging) {
-          const idleX = Math.sin(idleTime) * 3;
+          const idleX = Math.sin(idleTime) * 3.5;
           velX = (velX + (idleX - posX) * 0.075) * 0.84;
           velY = (velY + (0 - posY) * 0.075) * 0.84;
           posX += velX; posY += velY;
@@ -1597,14 +1738,29 @@
           rotY += velRotY; velRotY *= 0.82;
         }
 
-        const totalY = anchorOffsetY + posY;
-        const ropeLength = Math.hypot(posX, totalY);
-        const ropeAngleDeg = Math.atan2(-posX, totalY) * (180 / Math.PI);
-        strap.style.transform = `rotate(${ropeAngleDeg.toFixed(2)}deg) scaleY(${(ropeLength / 242).toFixed(4)})`;
+        const ropeAngleDeg = Math.atan2(-posX, baseHookY + posY) * (180 / Math.PI);
+        rotZ += ((ropeAngleDeg * 0.85 - velX * 0.22) - rotZ) * 0.25;
+        rotX += ((posY * 0.07 + velY * 0.18) - rotX) * 0.25;
 
-        rotZ += ((ropeAngleDeg - velX * 0.25) - rotZ) * 0.25;
-        rotX += ((posY * 0.08 + velY * 0.2) - rotX) * 0.25;
         rig.style.transform = `translate3d(${posX.toFixed(2)}px, ${posY.toFixed(2)}px, 0px) rotateZ(${rotZ.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+
+        const radZ = (rotZ * Math.PI) / 180;
+        const leverArm = 185;
+        const hookX = baseHookX + posX + Math.sin(radZ) * leverArm;
+        const hookY = baseHookY + posY + (1 - Math.cos(radZ)) * leverArm;
+
+        const ctrlLeftX = 248 + (hookX - 248) * 0.35 - velX * 1.4;
+        const ctrlLeftY = hookY * 0.55;
+        const ctrlMainX = 312 + (hookX - 312) * 0.35 - velX * 1.4;
+        const ctrlMainY = hookY * 0.55;
+
+        const dLeft = `M 248 -20 Q ${ctrlLeftX.toFixed(1)} ${ctrlLeftY.toFixed(1)} ${hookX.toFixed(1)} ${hookY.toFixed(1)}`;
+        const dMain = `M 312 -20 Q ${ctrlMainX.toFixed(1)} ${ctrlMainY.toFixed(1)} ${hookX.toFixed(1)} ${hookY.toFixed(1)}`;
+
+        if (pathLeft) pathLeft.setAttribute('d', dLeft);
+        pathMain.setAttribute('d', dMain);
+        if (pathWeave) pathWeave.setAttribute('d', dMain);
+        if (pathStitch) pathStitch.setAttribute('d', dMain);
 
         if (glare) {
           const glareX = 50 + (rotY % 180) * 0.35;
