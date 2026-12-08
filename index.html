@@ -180,7 +180,10 @@
     .hero-greeting { font-size: 16px; font-weight: 600; color: var(--accent-sky); margin-bottom: 6px; letter-spacing: 0.02em; }
     .hero-fullname { font-size: clamp(23px, 2.75vw, 37px); font-weight: 800; color: var(--text-heading); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 10px; white-space: nowrap; }
     @media (max-width: 576px) { .hero-fullname { white-space: normal; font-size: 25px; } }
-    .hero-subtitle-role { font-size: 15px; font-weight: 700; color: var(--accent-sky); margin-bottom: 16px; }
+    .hero-subtitle-role { font-size: 15px; font-weight: 700; color: var(--accent-sky); margin-bottom: 16px; min-height: 24px; }
+    .typed-role-text { background: linear-gradient(90deg, #60a5fa, #38bdf8, #93c5fd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+    [data-theme="light"] .typed-role-text { background: linear-gradient(90deg, #2563eb, #0284c7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .typed-cursor { color: var(--accent-sky); font-weight: 700; }
     .hero-bio-text { font-size: 15px; line-height: 1.75; color: var(--text-muted); max-width: 570px; margin-bottom: 28px; }
     .hero-btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 34px; }
     .btn-lanyard-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--primary-blue); color: #ffffff !important; font-weight: 600; font-size: 14px; padding: 12px 24px; border-radius: 10px; text-decoration: none; box-shadow: 0 10px 24px rgba(59, 130, 246, 0.35); transition: all 0.25s ease; }
@@ -496,7 +499,9 @@
           <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
             <div class="hero-greeting">Hai, saya</div>
             <h1 class="hero-fullname">Ravendiartha Muchlas Aldino, S.Bns.</h1>
-            <div class="hero-subtitle-role">Lulusan S1 Bisnis Digital • Social Media, Campaign &amp; E-Commerce Specialist</div>
+            <div class="hero-subtitle-role">
+              Lulusan S1 Bisnis Digital • <span class="typed-role-text" id="hero-typed-role"></span>
+            </div>
 
             <p class="hero-bio-text">
               Pemasaran digital yang terukur, kreatif, dan berorientasi pada konversi. Berbekal latar belakang analitik bisnis dan e-commerce, saya mengelola kampanye TikTok Ads, optimalisasi Shopee &amp; TikTok Seller Center, strategi konten media sosial, serta perancangan funnel konversi berbasis data.
@@ -1791,6 +1796,27 @@
         valSpan.style.color = '';
       }, 1800);
     }
+
+    // 8. Animasi Bergerak (Typing Effect) pada Subtitle Hero
+    (function initHeroRoleTyping() {
+      const target = document.getElementById('hero-typed-role');
+      if (!target || typeof Typed === 'undefined') return;
+
+      new Typed('#hero-typed-role', {
+        strings: [
+          'Social Media, Campaign &amp; E-Commerce Specialist',
+          'TikTok Ads &amp; Performance Marketing',
+          'Shopee &amp; TikTok Seller Optimization',
+          'Data-Driven Conversion &amp; Funnel Strategist'
+        ],
+        typeSpeed: 48,
+        backSpeed: 28,
+        backDelay: 2200,
+        startDelay: 300,
+        loop: true,
+        smartBackspace: true
+      });
+    })();
   </script>
 
 </body>
