@@ -6,7 +6,7 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Portofolio — Ravendiartha Muchlas Aldino, S.Bns.</title>
   <meta content="Portofolio Digital Marketing, Performance Ads & E-Commerce Specialist - Ravendiartha Muchlas Aldino, S.Bns." name="description">
-  <meta content="Digital Marketing, Meta Ads, Google Ads, TikTok Ads, E-Commerce, CRO, Bandung" name="keywords">
+  <meta content="Digital Marketing, Meta Ads, TikTok Ads, E-Commerce, CRO, Bandung" name="keywords">
 
   <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
@@ -15,7 +15,7 @@
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -28,256 +28,344 @@
   <link href="assets/css/main.css" rel="stylesheet">
 
   <style>
-    /* ==========================================================
-       TEMA WARNA (DARK MODE DEFAULT & LIGHT MODE SWITCHABLE)
-       ========================================================== */
     :root,
     [data-theme="dark"] {
-      --bg-page: #050a18;
-      --bg-section-alt: #081024;
-      --bg-card: #0c162e;
-      --bg-card-subtle: #111f3f;
+      --bg-page: #040812;
+      --bg-section-alt: #070d1d;
+      --bg-card: rgba(13, 23, 44, 0.72);
+      --bg-card-solid: #0d172c;
+      --bg-card-subtle: #111e38;
       --text-heading: #f8fafc;
       --text-body: #cbd5e1;
       --text-muted: #94a3b8;
-      --primary-blue: #3b82f6;
-      --primary-blue-hover: #2563eb;
-      --accent-sky: #60a5fa;
+      --neon-accent: #00ff88;
+      --neon-dim: rgba(0, 255, 136, 0.14);
+      --neon-border: rgba(0, 255, 136, 0.42);
+      --neon-glow: 0 0 28px rgba(0, 255, 136, 0.22);
+      --sky-accent: #38bdf8;
+      --sky-dim: rgba(56, 189, 248, 0.14);
       --card-border: rgba(255, 255, 255, 0.08);
-      --card-border-hover: rgba(59, 130, 246, 0.55);
-      --pill-bg: rgba(255, 255, 255, 0.06);
+      --card-border-hover: rgba(0, 255, 136, 0.5);
+      --pill-bg: rgba(255, 255, 255, 0.05);
       --pill-text: #e2e8f0;
       --pill-border: rgba(255, 255, 255, 0.12);
-      --nav-bg: rgba(12, 22, 46, 0.85);
-      --nav-border: rgba(255, 255, 255, 0.14);
+      --nav-bg: rgba(8, 15, 30, 0.82);
+      --nav-border: rgba(0, 255, 136, 0.22);
       --nav-text: #cbd5e1;
-      --nav-active-bg: #ffffff;
-      --nav-active-text: #0f172a;
-      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
-      --shadow-card-hover: 0 20px 44px rgba(59, 130, 246, 0.18);
-
-      /* Lanyard ID Card Variables (Dark Mode) */
-      --badge-front-bg: linear-gradient(160deg, #0f1d3a 0%, #091226 100%);
-      --badge-back-bg: linear-gradient(160deg, #0b152c 0%, #060d1c 100%);
-      --badge-border: rgba(96, 165, 250, 0.3);
-      --badge-slot-bg: #03060e;
-      --badge-pill-bg: #3b82f6;
-      --badge-pill-text: #ffffff;
-      --badge-year-text: #93c5fd;
+      --nav-active-bg: #00ff88;
+      --nav-active-text: #040812;
+      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --shadow-card-hover: 0 22px 48px rgba(0, 255, 136, 0.14);
+      --badge-front-bg: linear-gradient(155deg, #0d1b36 0%, #060d1c 100%);
+      --badge-back-bg: linear-gradient(155deg, #0a1428 0%, #040812 100%);
+      --badge-border: rgba(0, 255, 136, 0.38);
+      --badge-slot-bg: #02050b;
       --badge-headline: #ffffff;
-      --badge-ribbon-bg: rgba(59, 130, 246, 0.15);
-      --badge-ribbon-border: rgba(96, 165, 250, 0.35);
-      --badge-ribbon-text: #e0f2fe;
-      --badge-bottom-border: rgba(255, 255, 255, 0.12);
-      --badge-bottom-text: #cbd5e1;
+      --badge-ribbon-bg: rgba(0, 255, 136, 0.12);
+      --badge-ribbon-border: rgba(0, 255, 136, 0.4);
+      --badge-ribbon-text: #00ff88;
+      --badge-bottom-border: rgba(255, 255, 255, 0.1);
+      --badge-bottom-text: #94a3b8;
     }
 
     [data-theme="light"] {
       --bg-page: #f8fafc;
       --bg-section-alt: #f1f5f9;
-      --bg-card: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --bg-card-solid: #ffffff;
       --bg-card-subtle: #f1f5f9;
       --text-heading: #0f172a;
       --text-body: #334155;
       --text-muted: #64748b;
-      --primary-blue: #2563eb;
-      --primary-blue-hover: #1d4ed8;
-      --accent-sky: #2563eb;
+      --neon-accent: #059669;
+      --neon-dim: rgba(5, 150, 105, 0.12);
+      --neon-border: rgba(5, 150, 105, 0.4);
+      --neon-glow: 0 10px 25px rgba(5, 150, 105, 0.16);
+      --sky-accent: #0284c7;
+      --sky-dim: rgba(2, 132, 199, 0.12);
       --card-border: #e2e8f0;
-      --card-border-hover: rgba(37, 99, 235, 0.45);
+      --card-border-hover: rgba(5, 150, 105, 0.45);
       --pill-bg: #f1f5f9;
       --pill-text: #1e293b;
       --pill-border: #cbd5e1;
-      --nav-bg: rgba(255, 255, 255, 0.88);
+      --nav-bg: rgba(255, 255, 255, 0.9);
       --nav-border: rgba(15, 23, 42, 0.1);
       --nav-text: #475569;
-      --nav-active-bg: #0f172a;
+      --nav-active-bg: #059669;
       --nav-active-text: #ffffff;
-      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06);
-      --shadow-card-hover: 0 18px 36px rgba(37, 99, 235, 0.12);
-
-      /* Lanyard ID Card Variables (Light Mode) */
-      --badge-front-bg: linear-gradient(160deg, #ffffff 0%, #f1f5f9 100%);
-      --badge-back-bg: linear-gradient(160deg, #f8fafc 0%, #e2e8f0 100%);
-      --badge-border: rgba(37, 99, 235, 0.25);
+      --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.06);
+      --shadow-card-hover: 0 18px 38px rgba(5, 150, 105, 0.12);
+      --badge-front-bg: linear-gradient(155deg, #ffffff 0%, #f1f5f9 100%);
+      --badge-back-bg: linear-gradient(155deg, #f8fafc 0%, #e2e8f0 100%);
+      --badge-border: rgba(5, 150, 105, 0.32);
       --badge-slot-bg: #cbd5e1;
-      --badge-pill-bg: #2563eb;
-      --badge-pill-text: #ffffff;
-      --badge-year-text: #2563eb;
       --badge-headline: #0f172a;
-      --badge-ribbon-bg: #eff6ff;
-      --badge-ribbon-border: #bfdbfe;
-      --badge-ribbon-text: #1e3a8a;
+      --badge-ribbon-bg: #ecfdf5;
+      --badge-ribbon-border: #a7f3d0;
+      --badge-ribbon-text: #065f46;
       --badge-bottom-border: #e2e8f0;
       --badge-bottom-text: #475569;
     }
 
     html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
-      background-color: var(--bg-page) !important;
-      color: var(--text-body) !important;
-      transition: background-color 0.35s ease, color 0.35s ease;
-      overflow-x: hidden;
-    }
-
+    body { font-family: 'Plus Jakarta Sans', sans-serif !important; background-color: var(--bg-page) !important; color: var(--text-body) !important; transition: background-color 0.35s ease, color 0.35s ease; overflow-x: hidden; }
     .main { margin-left: 0 !important; width: 100% !important; }
-    .section { background-color: var(--bg-page) !important; padding: 80px 0; transition: background-color 0.35s ease; }
+    .section { background-color: var(--bg-page) !important; padding: 88px 0; position: relative; transition: background-color 0.35s ease; }
     .section.light-background { background-color: var(--bg-section-alt) !important; }
 
-    /* FLOATING CENTER PILL NAVBAR */
+    /* FLOATING PILL NAVBAR */
     .floating-nav-wrapper { position: fixed; top: 18px; left: 0; right: 0; z-index: 99999; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
-    .floating-pill-nav { pointer-events: auto; display: inline-flex; align-items: center; gap: 4px; background: var(--nav-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--nav-border); border-radius: 999px; padding: 6px 8px; box-shadow: 0 14px 35px rgba(0, 0, 0, 0.32); transition: all 0.3s ease; max-width: 100%; }
+    .floating-pill-nav { pointer-events: auto; display: inline-flex; align-items: center; gap: 4px; background: var(--nav-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--nav-border); border-radius: 999px; padding: 6px 9px; box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42); max-width: 100%; }
     .floating-pill-nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 2px; }
     .floating-pill-nav ul li a { display: inline-block; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--nav-text); text-decoration: none; white-space: nowrap; transition: all 0.25s ease; }
-    .floating-pill-nav ul li a:hover { color: var(--text-heading); background: rgba(59, 130, 246, 0.14); }
-    .floating-pill-nav ul li a.active { background: var(--nav-active-bg); color: var(--nav-active-text); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22); }
-    .nav-divider { width: 1px; height: 18px; background: var(--nav-border); margin: 0 6px; }
-    .nav-theme-switch { display: inline-flex; align-items: center; background: rgba(148, 163, 184, 0.14); border-radius: 999px; padding: 3px; gap: 2px; }
+    .floating-pill-nav ul li a:hover { color: var(--neon-accent); background: var(--neon-dim); }
+    .floating-pill-nav ul li a.active { background: var(--nav-active-bg); color: var(--nav-active-text); font-weight: 700; box-shadow: var(--neon-glow); }
+    .nav-divider { width: 1px; height: 18px; background: var(--card-border); margin: 0 6px; }
+    .nav-theme-switch { display: inline-flex; align-items: center; background: rgba(148, 163, 184, 0.12); border-radius: 999px; padding: 3px; gap: 2px; }
     .nav-theme-btn { width: 28px; height: 28px; border-radius: 50%; border: none; background: transparent; color: var(--nav-text); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer; transition: all 0.25s ease; }
-    .nav-theme-btn.active-mode { background: var(--primary-blue); color: #ffffff; box-shadow: 0 2px 8px rgba(59, 130, 246, 0.45); }
+    .nav-theme-btn.active-mode { background: var(--neon-accent); color: #040812; font-weight: 700; }
     .mobile-pill-toggle { display: none; background: transparent; border: none; color: var(--text-heading); font-size: 20px; padding: 4px 10px; cursor: pointer; }
 
     @media (max-width: 991px) {
       .floating-pill-nav { width: 100%; max-width: 520px; justify-content: space-between; padding: 6px 12px; }
       .mobile-pill-toggle { display: inline-flex; align-items: center; }
-      .floating-pill-nav ul { display: none; position: absolute; top: 62px; left: 16px; right: 16px; flex-direction: column; background: var(--bg-card); border: 1px solid var(--nav-border); border-radius: 20px; padding: 12px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45); }
+      .floating-pill-nav ul { display: none; position: absolute; top: 62px; left: 16px; right: 16px; flex-direction: column; background: var(--bg-card-solid); border: 1px solid var(--nav-border); border-radius: 20px; padding: 12px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55); }
       .floating-pill-nav.mobile-open ul { display: flex; }
-      .floating-pill-nav ul li { width: 100%; }
-      .floating-pill-nav ul li a { display: block; width: 100%; text-align: center; padding: 10px 14px; }
+      .floating-pill-nav ul li, .floating-pill-nav ul li a { width: 100%; display: block; text-align: center; }
     }
 
-    /* HERO SECTION */
-    .lanyard-hero { position: relative; min-height: 100vh; padding: 120px 0 80px 0 !important; display: flex; align-items: center; overflow: hidden; background: radial-gradient(circle at 75% 35%, rgba(37, 99, 235, 0.16), transparent 55%), radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.08), transparent 50%), var(--bg-page) !important; }
+    /* HERO SECTION WITH CYBER GRID & AMBIENT SPOTLIGHT */
+    .lanyard-hero {
+      position: relative;
+      min-height: 100vh;
+      padding: 124px 0 84px 0 !important;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background-color: var(--bg-page) !important;
+      background-image:
+        radial-gradient(circle at 76% 38%, rgba(0, 255, 136, 0.14), transparent 46%),
+        radial-gradient(circle at 18% 78%, rgba(56, 189, 248, 0.12), transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) !important;
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px !important;
+    }
+
+    [data-theme="light"] .lanyard-hero {
+      background-image:
+        radial-gradient(circle at 76% 38%, rgba(5, 150, 105, 0.1), transparent 48%),
+        radial-gradient(circle at 18% 78%, rgba(2, 132, 199, 0.08), transparent 50%),
+        linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px) !important;
+    }
+
     #starfield-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
     .lanyard-hero .container { position: relative; z-index: 2; }
-    .hero-greeting { font-size: 16px; font-weight: 600; color: var(--accent-sky); margin-bottom: 6px; letter-spacing: 0.02em; }
-    .hero-fullname { font-size: clamp(23px, 2.75vw, 37px); font-weight: 800; color: var(--text-heading); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 10px; white-space: nowrap; }
-    @media (max-width: 576px) { .hero-fullname { white-space: normal; font-size: 25px; } }
-    .hero-subtitle-role { font-size: 15px; font-weight: 700; color: var(--accent-sky); margin-bottom: 16px; }
-    .hero-bio-text { font-size: 15px; line-height: 1.75; color: var(--text-muted); max-width: 570px; margin-bottom: 28px; }
-    .hero-btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 34px; }
-    .btn-lanyard-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--primary-blue); color: #ffffff !important; font-weight: 600; font-size: 14px; padding: 12px 24px; border-radius: 10px; text-decoration: none; box-shadow: 0 10px 24px rgba(59, 130, 246, 0.35); transition: all 0.25s ease; }
-    .btn-lanyard-primary:hover { background: var(--primary-blue-hover); transform: translateY(-2px); box-shadow: 0 14px 28px rgba(59, 130, 246, 0.45); }
-    .btn-lanyard-secondary { display: inline-flex; align-items: center; gap: 8px; background: var(--pill-bg); color: var(--text-heading) !important; border: 1px solid var(--card-border); font-weight: 600; font-size: 14px; padding: 12px 24px; border-radius: 10px; text-decoration: none; transition: all 0.25s ease; }
-    .btn-lanyard-secondary:hover { border-color: var(--card-border-hover); background: rgba(59, 130, 246, 0.12); transform: translateY(-2px); }
-    .find-me-row { display: flex; align-items: center; gap: 14px; }
-    .find-me-label { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-right: 4px; }
-    .find-me-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--pill-bg); border: 1px solid var(--card-border); color: var(--text-body); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; text-decoration: none; transition: all 0.25s ease; }
-    .find-me-icon:hover { background: var(--primary-blue); border-color: var(--primary-blue); color: #ffffff; transform: translateY(-3px); }
 
-    /* INTERACTIVE 3D SPRING LANYARD ID CARD */
+    .hero-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--neon-dim);
+      border: 1px solid var(--neon-border);
+      color: var(--neon-accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      letter-spacing: 0.04em;
+    }
+
+    .status-pulse-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--neon-accent); box-shadow: 0 0 10px var(--neon-accent); animation: pulseDot 1.8s infinite; }
+    @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.5; } }
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+
+    .hero-fullname {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(26px, 3.1vw, 42px);
+      font-weight: 700;
+      color: var(--text-heading);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero-fullname span.accent-gradient {
+      background: linear-gradient(90deg, var(--neon-accent), var(--sky-accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle-role { font-size: 15.5px; font-weight: 700; color: var(--sky-accent); margin-bottom: 16px; }
+    .hero-bio-text { font-size: 15px; line-height: 1.78; color: var(--text-muted); max-width: 580px; margin-bottom: 28px; }
+    .hero-btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 34px; }
+
+    .btn-lanyard-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--neon-accent);
+      color: #040812 !important;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 13px 26px;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: var(--neon-glow);
+      transition: all 0.25s ease;
+    }
+
+    [data-theme="light"] .btn-lanyard-primary { color: #ffffff !important; }
+    .btn-lanyard-primary:hover { transform: translateY(-3px); filter: brightness(1.06); box-shadow: 0 0 36px rgba(0, 255, 136, 0.4); }
+
+    .btn-lanyard-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      color: var(--text-heading) !important;
+      border: 1px solid var(--card-border);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .btn-lanyard-secondary:hover { border-color: var(--neon-accent); color: var(--neon-accent) !important; transform: translateY(-3px); }
+
+    .find-me-row { display: flex; align-items: center; gap: 12px; }
+    .find-me-label { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-right: 4px; }
+    .find-me-icon { width: 38px; height: 38px; border-radius: 11px; background: var(--bg-card); border: 1px solid var(--card-border); color: var(--text-body); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; text-decoration: none; transition: all 0.25s ease; }
+    .find-me-icon:hover { background: var(--neon-accent); border-color: var(--neon-accent); color: #040812; transform: translateY(-3px); box-shadow: var(--neon-glow); }
+
+    /* 3D SPRING LANYARD ID CARD */
     .lanyard-stage { position: relative; display: flex; justify-content: center; align-items: center; min-height: 490px; perspective: 1300px; user-select: none; touch-action: none; }
-    .lanyard-strap-dynamic { position: absolute; top: -170px; left: 50%; width: 26px; height: 242px; margin-left: -13px; background: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 50%, #1e40af 100%); border-left: 1px solid rgba(255, 255, 255, 0.22); border-right: 1px solid rgba(0, 0, 0, 0.35); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45); transform-origin: 50% 0%; z-index: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; pointer-events: none; }
-    .lanyard-strap-text { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 8.5px; font-weight: 800; letter-spacing: 0.18em; color: rgba(255, 255, 255, 0.85); white-space: nowrap; text-transform: uppercase; }
+    .lanyard-spotlight { position: absolute; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(0, 255, 136, 0.22) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 72%); filter: blur(22px); pointer-events: none; z-index: 0; }
+    .lanyard-strap-dynamic { position: absolute; top: -170px; left: 50%; width: 26px; height: 242px; margin-left: -13px; background: linear-gradient(90deg, #065f46 0%, #00ff88 50%, #047857 100%); border-left: 1px solid rgba(255, 255, 255, 0.3); border-right: 1px solid rgba(0, 0, 0, 0.4); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); transform-origin: 50% 0%; z-index: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; pointer-events: none; }
+    .lanyard-strap-text { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 8.5px; font-weight: 800; letter-spacing: 0.18em; color: #040812; white-space: nowrap; text-transform: uppercase; }
     .lanyard-rig { position: relative; z-index: 3; margin-top: 72px; display: flex; flex-direction: column; align-items: center; transform-style: preserve-3d; cursor: grab; will-change: transform; }
     .lanyard-rig.is-dragging { cursor: grabbing; }
-    .lanyard-clasp-metal { width: 34px; height: 18px; background: linear-gradient(180deg, #e2e8f0 0%, #64748b 100%); border-radius: 5px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45); position: relative; z-index: 3; }
-    .lanyard-clasp-clip { width: 14px; height: 16px; background: #94a3b8; border-radius: 3px; margin-top: -3px; margin-bottom: -6px; z-index: 4; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4); }
+    .lanyard-clasp-metal { width: 34px; height: 18px; background: linear-gradient(180deg, #f1f5f9 0%, #64748b 100%); border-radius: 5px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45); position: relative; z-index: 3; }
+    .lanyard-clasp-clip { width: 14px; height: 16px; background: #94a3b8; border-radius: 3px; margin-top: -3px; margin-bottom: -6px; z-index: 4; }
 
-    .id-badge-3d-body { width: 246px; height: 348px; position: relative; transform-style: preserve-3d; }
-    .id-badge-face { position: absolute; inset: 0; border-radius: 18px; padding: 14px 15px; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid var(--badge-border); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06) inset; display: flex; flex-direction: column; overflow: hidden; }
+    .id-badge-3d-body { width: 250px; height: 354px; position: relative; transform-style: preserve-3d; }
+    .id-badge-face { position: absolute; inset: 0; border-radius: 20px; padding: 15px 16px; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1.5px solid var(--badge-border); box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55), var(--neon-glow); display: flex; flex-direction: column; overflow: hidden; }
     .id-badge-front { background: var(--badge-front-bg); transform: rotateY(0deg); }
     .id-badge-back { background: var(--badge-back-bg); transform: rotateY(180deg); justify-content: space-between; padding: 22px 18px; }
-    .id-badge-glare { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.42), transparent 65%); pointer-events: none; opacity: 0; transition: opacity 0.2s ease; z-index: 6; mix-blend-mode: overlay; }
+    .id-badge-glare { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.45), transparent 65%); pointer-events: none; opacity: 0; transition: opacity 0.2s ease; z-index: 6; mix-blend-mode: overlay; }
     .id-back-header { border-bottom: 1px solid var(--badge-bottom-border); padding-bottom: 10px; }
-    .id-back-header h5 { font-size: 13px; font-weight: 800; color: var(--badge-headline); margin: 0 0 2px 0; letter-spacing: 0.04em; }
-    .id-back-header span { font-size: 10px; color: var(--badge-year-text); font-weight: 700; }
+    .id-back-header h5 { font-size: 13px; font-weight: 800; color: var(--neon-accent); margin: 0 0 2px 0; letter-spacing: 0.05em; }
+    .id-back-header span { font-size: 10px; color: var(--sky-accent); font-weight: 700; }
     .id-back-specs { list-style: none; padding: 0; margin: 12px 0; font-size: 11px; color: var(--badge-bottom-text); }
     .id-back-specs li { margin-bottom: 8px; line-height: 1.4; }
     .id-back-specs li strong { color: var(--badge-headline); display: inline-block; width: 64px; }
     .id-back-barcode { text-align: center; padding-top: 8px; border-top: 1px dashed var(--badge-bottom-border); }
     .barcode-bars { height: 26px; width: 100%; background: repeating-linear-gradient(90deg, var(--badge-headline) 0px, var(--badge-headline) 2px, transparent 2px, transparent 5px, var(--badge-headline) 5px, var(--badge-headline) 6px, transparent 6px, transparent 9px); opacity: 0.75; margin-bottom: 4px; }
-    .id-back-barcode small { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; color: var(--badge-year-text); }
+    .id-back-barcode small { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; color: var(--neon-accent); }
     .id-badge-slot { width: 46px; height: 7px; background: var(--badge-slot-bg); border-radius: 999px; margin: 0 auto 10px auto; border: 1px solid rgba(148, 163, 184, 0.25); }
     .id-badge-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .id-degree-pill { background: var(--badge-pill-bg); color: var(--badge-pill-text); font-size: 9px; font-weight: 800; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; }
-    .id-year-code { font-size: 9.5px; font-weight: 700; color: var(--badge-year-text); }
-    .id-role-headline { font-size: 24px; font-weight: 800; color: var(--badge-headline); letter-spacing: 0.02em; line-height: 1.05; margin-bottom: 9px; text-transform: uppercase; }
-    .id-photo-frame { position: relative; flex: 1; border-radius: 10px; overflow: hidden; background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 100%); margin-bottom: 10px; pointer-events: none; }
+    .id-degree-pill { background: var(--neon-accent); color: #040812; font-size: 9px; font-weight: 800; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 5px; text-transform: uppercase; }
+    [data-theme="light"] .id-degree-pill { color: #ffffff; }
+    .id-year-code { font-size: 9.5px; font-weight: 700; color: var(--sky-accent); }
+    .id-role-headline { font-family: 'Space Grotesk', sans-serif; font-size: 23px; font-weight: 700; color: var(--badge-headline); letter-spacing: 0.02em; line-height: 1.05; margin-bottom: 9px; text-transform: uppercase; }
+    .id-photo-frame { position: relative; flex: 1; border-radius: 12px; overflow: hidden; background: linear-gradient(180deg, #0f2942 0%, #081829 100%); margin-bottom: 10px; pointer-events: none; border: 1px solid rgba(0, 255, 136, 0.2); }
     .id-photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; pointer-events: none; }
-    .id-sticker-badge { position: absolute; right: 8px; bottom: 10px; background: #2563eb; color: #ffffff; font-size: 8px; font-weight: 800; padding: 4px 7px; border-radius: 6px; transform: rotate(-8deg); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.4); }
-    .id-name-ribbon { background: var(--badge-ribbon-bg); border: 1px solid var(--badge-ribbon-border); color: var(--badge-ribbon-text); font-size: 9.5px; font-weight: 800; letter-spacing: 0.05em; text-align: center; padding: 5px 8px; border-radius: 4px; margin-bottom: 8px; text-transform: uppercase; }
+    .id-sticker-badge { position: absolute; right: 8px; bottom: 10px; background: var(--neon-accent); color: #040812; font-size: 8.5px; font-weight: 800; padding: 4px 8px; border-radius: 6px; transform: rotate(-6deg); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); }
+    [data-theme="light"] .id-sticker-badge { color: #ffffff; }
+    .id-name-ribbon { background: var(--badge-ribbon-bg); border: 1px solid var(--badge-ribbon-border); color: var(--badge-ribbon-text); font-size: 9.5px; font-weight: 800; letter-spacing: 0.05em; text-align: center; padding: 5px 8px; border-radius: 6px; margin-bottom: 8px; text-transform: uppercase; }
     .id-card-bottom { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--badge-bottom-border); padding-top: 7px; }
-    .id-card-bottom span { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: var(--badge-bottom-text); }
-    .id-card-bottom i { color: var(--primary-blue); font-size: 13px; }
+    .id-card-bottom span { font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; color: var(--badge-bottom-text); }
+    .id-card-bottom i { color: var(--neon-accent); font-size: 14px; }
 
     @media (max-width: 991px) {
-      .lanyard-hero { padding-top: 105px !important; text-align: center; }
-      .hero-fullname, .hero-bio-text { margin-left: auto; margin-right: auto; }
+      .lanyard-hero { padding-top: 108px !important; text-align: center; }
+      .hero-bio-text { margin-left: auto; margin-right: auto; }
       .hero-btn-row, .find-me-row { justify-content: center; }
       .lanyard-stage { margin-top: 30px; min-height: 410px; }
       .lanyard-strap-dynamic { top: -95px; height: 130px; }
     }
 
-    /* SECTIONS & CARDS */
-    .section-title h2 { font-size: 28px; font-weight: 800; color: var(--text-heading) !important; margin-bottom: 14px; padding-bottom: 14px; }
-    .section-title h2::after { background: linear-gradient(90deg, var(--primary-blue), var(--accent-sky)); height: 4px; width: 55px; border-radius: 4px; }
-    .section-title p { color: var(--text-muted) !important; font-size: 14.5px; line-height: 1.7; }
+    /* SECTION HEADERS */
+    .section-title { text-align: center; margin-bottom: 48px; }
+    .section-eyebrow { display: inline-block; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; color: var(--neon-accent); background: var(--neon-dim); border: 1px solid var(--neon-border); padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+    .section-title h2 { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; color: var(--text-heading) !important; margin-bottom: 12px; padding-bottom: 0; }
+    .section-title h2::after { display: none !important; }
+    .section-title p { color: var(--text-muted) !important; font-size: 14.5px; line-height: 1.7; max-width: 680px; margin: 0 auto; }
+
+    /* GLASS CARD UTILITY & 3D TILT */
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover { border-color: var(--card-border-hover); box-shadow: var(--shadow-card-hover); }
 
     /* ABOUT SECTION */
-    @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
-    @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.55; } }
-    .about-photo-wrapper { position: relative; padding: 10px; border-radius: 26px; background: linear-gradient(145deg, rgba(59, 130, 246, 0.35), rgba(96, 165, 250, 0.06)); box-shadow: 0 22px 45px rgba(0, 0, 0, 0.35); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease; }
-    .about-photo-wrapper:hover { transform: translateY(-6px); box-shadow: 0 28px 55px rgba(59, 130, 246, 0.25); }
-    .about-photo-card { border-radius: 18px; overflow: hidden; position: relative; background: var(--bg-card); }
-    .about-photo-card img { width: 100%; display: block; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .about-photo-wrapper { position: relative; padding: 10px; border-radius: 26px; background: linear-gradient(145deg, rgba(0, 255, 136, 0.32), rgba(56, 189, 248, 0.12)); box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45); transition: transform 0.4s ease; }
+    .about-photo-wrapper:hover { transform: translateY(-6px); }
+    .about-photo-card { border-radius: 18px; overflow: hidden; background: var(--bg-card-solid); }
+    .about-photo-card img { width: 100%; display: block; transition: transform 0.6s ease; }
     .about-photo-wrapper:hover .about-photo-card img { transform: scale(1.04); }
-    .about-floating-chip { position: absolute; bottom: -14px; right: 16px; background: var(--bg-card); border: 1px solid var(--card-border-hover); color: var(--text-heading); padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35); animation: floatSlow 3.8s ease-in-out infinite; z-index: 5; }
-    .about-floating-chip i { color: var(--accent-sky); font-size: 14px; }
-    .about-glass-panel { background: var(--bg-card); border: 1px solid var(--card-border); border-radius: 24px; padding: 32px 34px; box-shadow: var(--shadow-card); transition: border-color 0.35s ease, box-shadow 0.35s ease; }
-    .about-glass-panel:hover { border-color: var(--card-border-hover); box-shadow: var(--shadow-card-hover); }
-    .about-kicker { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--accent-sky); background: rgba(59, 130, 246, 0.12); padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; }
+    .about-floating-chip { position: absolute; bottom: -14px; right: 16px; background: var(--bg-card-solid); border: 1px solid var(--neon-border); color: var(--text-heading); padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; box-shadow: var(--neon-glow); animation: floatSlow 3.8s ease-in-out infinite; z-index: 5; }
+    .about-floating-chip i { color: var(--neon-accent); font-size: 14px; }
+    .about-glass-panel { padding: 34px; }
     .about-glass-panel h2 { color: var(--text-heading) !important; font-weight: 800; font-size: 22px; line-height: 1.35; margin-bottom: 12px; }
     .about-lead-desc { color: var(--text-body) !important; font-size: 14px; line-height: 1.75; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--card-border); }
     .about-info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 576px) { .about-info-grid { grid-template-columns: 1fr; } .about-glass-panel { padding: 24px 20px; } }
     .about-info-tile { display: flex; align-items: center; gap: 12px; background: var(--pill-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 12px 14px; transition: all 0.25s ease; }
-    .about-info-tile:hover { transform: translateY(-3px); border-color: var(--card-border-hover); background: rgba(59, 130, 246, 0.08); }
-    .about-tile-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(59, 130, 246, 0.14); color: var(--accent-sky); display: inline-flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .about-info-tile:hover { transform: translateY(-3px); border-color: var(--neon-border); background: var(--neon-dim); }
+    .about-tile-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--neon-dim); color: var(--neon-accent); display: inline-flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
     .about-tile-text { display: flex; flex-direction: column; min-width: 0; }
-    .about-tile-label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .about-tile-label { font-size: 10.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
     .about-tile-value { font-size: 13.5px; font-weight: 700; color: var(--text-heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .status-pulse-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; margin-right: 6px; animation: pulseDot 1.8s infinite; }
 
-    /* Stats */
-    .stats .stats-item { background: var(--bg-card) !important; border: 1px solid var(--card-border); border-radius: 18px; padding: 24px 22px !important; box-shadow: var(--shadow-card); transition: all 0.3s ease; height: 100%; }
-    .stats .stats-item:hover { transform: translateY(-5px); border-color: var(--card-border-hover); box-shadow: var(--shadow-card-hover); }
-    .stats .stats-item i { color: var(--primary-blue) !important; background: rgba(59, 130, 246, 0.12); width: 46px; height: 46px; border-radius: 12px; display: inline-flex !important; align-items: center; justify-content: center; font-size: 21px !important; margin-bottom: 14px; float: none !important; }
-    .stats .stats-item .purecounter { margin-left: 0 !important; font-size: 32px !important; line-height: 1.1 !important; font-weight: 800 !important; color: var(--text-heading) !important; display: block !important; margin-bottom: 6px; }
+    /* STATS */
+    .stats .stats-item { background: var(--bg-card) !important; backdrop-filter: blur(12px); border: 1px solid var(--card-border); border-radius: 20px; padding: 26px 24px !important; box-shadow: var(--shadow-card); transition: all 0.3s ease; height: 100%; }
+    .stats .stats-item:hover { transform: translateY(-6px); border-color: var(--neon-border); box-shadow: var(--shadow-card-hover); }
+    .stats .stats-item i { color: var(--neon-accent) !important; background: var(--neon-dim); width: 48px; height: 48px; border-radius: 13px; display: inline-flex !important; align-items: center; justify-content: center; font-size: 22px !important; margin-bottom: 14px; float: none !important; }
+    .stats .stats-item .purecounter { margin-left: 0 !important; font-family: 'Space Grotesk', sans-serif; font-size: 34px !important; line-height: 1.1 !important; font-weight: 700 !important; color: var(--text-heading) !important; display: block !important; margin-bottom: 6px; }
     .stats .stats-item .stat-title { font-size: 15px; font-weight: 700; color: var(--text-heading); margin-bottom: 4px; }
     .stats .stats-item .stat-desc { font-size: 13.5px; color: var(--text-muted); }
 
-    /* Resume */
-    .resume .resume-title { font-size: 20px; font-weight: 800; color: var(--text-heading) !important; margin-top: 24px; margin-bottom: 16px; }
-    .resume .resume-item { background: var(--bg-card) !important; border: 1px solid var(--card-border); border-left: 4px solid var(--primary-blue) !important; border-radius: 16px; padding: 20px 22px !important; margin-bottom: 18px; box-shadow: var(--shadow-card); transition: all 0.3s ease; }
+    /* RESUME TIMELINE */
+    .resume .resume-title { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: var(--text-heading) !important; margin-top: 24px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+    .resume .resume-title i { color: var(--neon-accent); }
+    .resume .resume-item { background: var(--bg-card) !important; backdrop-filter: blur(12px); border: 1px solid var(--card-border); border-left: 3px solid var(--neon-accent) !important; border-radius: 18px; padding: 22px 24px !important; margin-bottom: 18px; box-shadow: var(--shadow-card); transition: all 0.3s ease; }
     .resume .resume-item::before { display: none !important; }
-    .resume .resume-item:hover { transform: translateX(5px); border-color: var(--card-border-hover); }
-    .resume .resume-item h4 { color: var(--text-heading) !important; font-weight: 700; font-size: 16.5px; }
-    .resume .resume-item h5 { background: rgba(59, 130, 246, 0.14) !important; color: var(--accent-sky) !important; border-radius: 6px; font-weight: 600; font-size: 12.5px; padding: 4px 11px; }
-    .resume .resume-item p, .resume .resume-item ul li { color: var(--text-body) !important; font-size: 14px; line-height: 1.65; padding-bottom: 7px; }
+    .resume .resume-item:hover { transform: translateX(6px); border-color: var(--neon-border); }
+    .resume .resume-item h4 { color: var(--text-heading) !important; font-weight: 700; font-size: 16.5px; margin-bottom: 6px; }
+    .resume .resume-item h5 { background: var(--neon-dim) !important; color: var(--neon-accent) !important; border: 1px solid var(--neon-border); border-radius: 999px; font-weight: 700; font-size: 12px; padding: 4px 12px; display: inline-block; margin-bottom: 10px; }
+    .resume .resume-item p, .resume .resume-item ul li { color: var(--text-body) !important; font-size: 14px; line-height: 1.68; padding-bottom: 6px; }
 
-    /* Organization */
-    .organization-item { background: var(--bg-card); border: 1px solid var(--card-border); border-radius: 18px; box-shadow: var(--shadow-card); padding: 20px; transition: all 0.3s ease; height: 100%; }
-    .organization-item:hover { transform: translateY(-6px); border-color: var(--card-border-hover); }
-    .organization-img { margin-bottom: 16px; border-radius: 12px; overflow: hidden; height: 240px; display: flex; align-items: center; justify-content: center; background: var(--bg-card-subtle); }
+    /* ORGANIZATION */
+    .organization-item { background: var(--bg-card); backdrop-filter: blur(12px); border: 1px solid var(--card-border); border-radius: 20px; box-shadow: var(--shadow-card); padding: 22px; transition: all 0.3s ease; height: 100%; }
+    .organization-item:hover { transform: translateY(-6px); border-color: var(--neon-border); }
+    .organization-img { margin-bottom: 16px; border-radius: 14px; overflow: hidden; height: 230px; display: flex; align-items: center; justify-content: center; background: var(--bg-card-subtle); }
     .organization-img img { width: 100%; height: 100%; object-fit: contain; }
     .organization-content h4 { color: var(--text-heading); font-size: 17px; font-weight: 700; margin-bottom: 6px; }
-    .organization-content h5 { color: var(--accent-sky); font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
-    .organization-content .period { color: var(--text-muted); font-size: 12.5px; margin-bottom: 10px; }
-    .organization-content p:last-child { color: var(--text-body); font-size: 13.5px; line-height: 1.6; margin-bottom: 0; }
+    .organization-content h5 { color: var(--neon-accent); font-size: 13.5px; font-weight: 700; margin-bottom: 6px; }
+    .organization-content .period { color: var(--sky-accent); font-size: 12.5px; font-weight: 600; margin-bottom: 10px; }
+    .organization-content p:last-child { color: var(--text-body); font-size: 13.5px; line-height: 1.65; margin-bottom: 0; }
 
-    /* INTERACTIVE 3D CERTIFICATE CARD DECK */
+    /* 3D CERTIFICATE DECK */
     .cert-deck-wrapper { position: relative; max-width: 1040px; margin: 0 auto; padding: 10px 0 20px 0; user-select: none; }
     .cert-deck-stage { position: relative; height: 410px; display: flex; align-items: center; justify-content: center; perspective: 1400px; overflow: visible; }
-    .cert-deck-card { position: absolute; width: 390px; max-width: 88vw; background: var(--bg-card); border: 1px solid var(--card-border); border-radius: 22px; overflow: hidden; box-shadow: 0 24px 54px rgba(0, 0, 0, 0.42); transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, border-color 0.35s ease, box-shadow 0.4s ease; cursor: pointer; will-change: transform, opacity; transform-style: preserve-3d; }
-    [data-theme="light"] .cert-deck-card { box-shadow: 0 20px 45px rgba(15, 23, 42, 0.14); }
-    .cert-deck-card.is-center { z-index: 10; opacity: 1; border-color: var(--card-border-hover); box-shadow: 0 28px 65px rgba(59, 130, 246, 0.25); }
+    .cert-deck-card { position: absolute; width: 390px; max-width: 88vw; background: var(--bg-card-solid); border: 1px solid var(--card-border); border-radius: 22px; overflow: hidden; box-shadow: 0 24px 54px rgba(0, 0, 0, 0.5); transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, border-color 0.35s ease, box-shadow 0.4s ease; cursor: pointer; will-change: transform, opacity; transform-style: preserve-3d; }
+    .cert-deck-card.is-center { z-index: 10; opacity: 1; border-color: var(--neon-border); box-shadow: 0 28px 65px rgba(0, 255, 136, 0.18); }
     .cert-deck-card.is-prev { z-index: 6; opacity: 0.72; transform: translate3d(-255px, 14px, -110px) rotateY(16deg) rotateZ(-3deg) scale(0.86); }
     .cert-deck-card.is-next { z-index: 6; opacity: 0.72; transform: translate3d(255px, 14px, -110px) rotateY(-16deg) rotateZ(3deg) scale(0.86); }
-    .cert-deck-card.is-far-prev { z-index: 3; opacity: 0.28; transform: translate3d(-430px, 28px, -220px) rotateY(24deg) rotateZ(-6deg) scale(0.74); }
-    .cert-deck-card.is-far-next { z-index: 3; opacity: 0.28; transform: translate3d(430px, 28px, -220px) rotateY(-24deg) rotateZ(6deg) scale(0.74); }
+    .cert-deck-card.is-far-prev { z-index: 3; opacity: 0.25; transform: translate3d(-430px, 28px, -220px) rotateY(24deg) rotateZ(-6deg) scale(0.74); }
+    .cert-deck-card.is-far-next { z-index: 3; opacity: 0.25; transform: translate3d(430px, 28px, -220px) rotateY(-24deg) rotateZ(6deg) scale(0.74); }
     .cert-deck-card.is-hidden-card { z-index: 1; opacity: 0; pointer-events: none; transform: translate3d(0, 30px, -300px) scale(0.65); }
     @media (max-width: 767px) {
       .cert-deck-stage { height: 385px; }
@@ -288,101 +376,103 @@
     .cert-card-shimmer { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.28), transparent 65%); opacity: 0; pointer-events: none; mix-blend-mode: overlay; transition: opacity 0.25s ease; z-index: 4; }
     .cert-deck-card.is-center:hover .cert-card-shimmer { opacity: 1; }
     .cert-deck-media { position: relative; height: 225px; background: var(--bg-card-subtle); display: flex; align-items: center; justify-content: center; padding: 16px; overflow: hidden; }
-    .cert-deck-media img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .cert-deck-media img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; transition: transform 0.45s ease; }
     .cert-deck-card.is-center:hover .cert-deck-media img { transform: scale(1.04); }
-    .cert-zoom-pill { position: absolute; bottom: 12px; right: 12px; background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(8px); color: #ffffff; font-size: 11px; font-weight: 600; padding: 5px 11px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; opacity: 0; transform: translateY(4px); transition: all 0.25s ease; text-decoration: none; z-index: 5; }
+    .cert-zoom-pill { position: absolute; bottom: 12px; right: 12px; background: rgba(4, 8, 18, 0.85); backdrop-filter: blur(8px); color: var(--neon-accent); border: 1px solid var(--neon-border); font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; opacity: 0; transform: translateY(4px); transition: all 0.25s ease; text-decoration: none; z-index: 5; }
     .cert-deck-card.is-center:hover .cert-zoom-pill { opacity: 1; transform: translateY(0); }
     .cert-deck-body { padding: 18px 22px 22px 22px; text-align: left; }
     .cert-deck-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-    .cert-deck-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-sky); background: rgba(59, 130, 246, 0.14); padding: 3px 10px; border-radius: 999px; }
-    .cert-deck-year { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+    .cert-deck-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--neon-accent); background: var(--neon-dim); padding: 3px 10px; border-radius: 999px; }
+    .cert-deck-year { font-size: 12px; font-weight: 700; color: var(--sky-accent); }
     .cert-deck-title { font-size: 16.5px; font-weight: 800; color: var(--text-heading); line-height: 1.38; margin: 0 0 6px 0; }
     .cert-deck-issuer { font-size: 13px; color: var(--text-muted); margin: 0; }
     .cert-deck-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 18px; }
-    .cert-nav-btn { width: 42px; height: 42px; border-radius: 50%; background: var(--bg-card); border: 1px solid var(--card-border); color: var(--text-heading); display: inline-flex; align-items: center; justify-content: center; font-size: 17px; cursor: pointer; box-shadow: var(--shadow-card); transition: all 0.25s ease; }
-    .cert-nav-btn:hover { background: var(--primary-blue); border-color: var(--primary-blue); color: #ffffff; transform: scale(1.08); }
+    .cert-nav-btn { width: 42px; height: 42px; border-radius: 50%; background: var(--bg-card-solid); border: 1px solid var(--card-border); color: var(--text-heading); display: inline-flex; align-items: center; justify-content: center; font-size: 17px; cursor: pointer; transition: all 0.25s ease; }
+    .cert-nav-btn:hover { background: var(--neon-accent); border-color: var(--neon-accent); color: #040812; transform: scale(1.08); }
     .cert-dots-bar { display: flex; align-items: center; gap: 7px; }
     .cert-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--card-border); border: none; padding: 0; cursor: pointer; transition: all 0.3s ease; }
-    .cert-dot.active { width: 26px; background: var(--primary-blue); }
+    .cert-dot.active { width: 28px; background: var(--neon-accent); }
 
-    /* Skills Bento */
-    .skill-bento-card { background: var(--bg-card); border: 1px solid var(--card-border); border-radius: 20px; padding: 26px; height: 100%; box-shadow: var(--shadow-card); transition: all 0.3s ease; }
-    .skill-bento-card:hover { transform: translateY(-5px); border-color: var(--card-border-hover); }
+    /* SKILLS BENTO */
+    .skill-bento-card { background: var(--bg-card); backdrop-filter: blur(12px); border: 1px solid var(--card-border); border-radius: 22px; padding: 26px; height: 100%; box-shadow: var(--shadow-card); transition: all 0.3s ease; }
+    .skill-bento-card:hover { transform: translateY(-5px); border-color: var(--neon-border); }
     .skill-bento-header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-    .skill-bento-icon { width: 46px; height: 46px; border-radius: 12px; background: rgba(59, 130, 246, 0.14); color: var(--accent-sky); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .skill-bento-icon { width: 46px; height: 46px; border-radius: 12px; background: var(--neon-dim); color: var(--neon-accent); display: flex; align-items: center; justify-content: center; font-size: 20px; }
     .skill-bento-header h4 { font-size: 16.5px; font-weight: 700; margin: 0; color: var(--text-heading); }
     .skill-pill-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
     .skill-pill { background: var(--pill-bg); color: var(--pill-text); font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--pill-border); transition: all 0.2s ease; }
-    .skill-pill:hover { background: var(--primary-blue); color: #ffffff; }
+    .skill-pill:hover { background: var(--neon-accent); border-color: var(--neon-accent); color: #040812; font-weight: 700; }
 
-    /* PORTFOLIO & CASE STUDY MODAL */
+    /* PORTFOLIO WITH METRIC BADGES & 3D TILT */
     .portfolio-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; padding: 0; list-style: none; }
     .portfolio-filters li { background: var(--pill-bg) !important; border: 1px solid var(--card-border) !important; border-radius: 999px !important; padding: 8px 18px !important; font-weight: 600 !important; font-size: 13px !important; color: var(--text-muted) !important; cursor: pointer; transition: all 0.25s ease !important; }
-    .portfolio-filters li:hover { color: var(--text-heading) !important; border-color: var(--card-border-hover) !important; }
-    .portfolio-filters li.filter-active { background: var(--primary-blue) !important; border-color: var(--primary-blue) !important; color: #ffffff !important; box-shadow: 0 6px 18px rgba(59, 130, 246, 0.3); }
-    .portfolio-card { background: var(--bg-card); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-card); border: 1px solid var(--card-border); height: 100%; display: flex; flex-direction: column; position: relative; transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.38s ease; }
-    .portfolio-card:hover { transform: translateY(-7px); border-color: var(--card-border-hover); box-shadow: var(--shadow-card-hover); }
-    .portfolio-image { position: relative; background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.14), var(--bg-card-subtle) 75%); padding: 20px; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid var(--card-border); cursor: pointer; }
-    .portfolio-image::after { content: "Klik untuk studi kasus"; position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%) translateY(8px); background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); color: #ffffff; font-size: 11px; font-weight: 600; padding: 5px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.15); opacity: 0; transition: all 0.28s ease; pointer-events: none; z-index: 3; }
+    .portfolio-filters li:hover { color: var(--neon-accent) !important; border-color: var(--neon-border) !important; }
+    .portfolio-filters li.filter-active { background: var(--neon-accent) !important; border-color: var(--neon-accent) !important; color: #040812 !important; font-weight: 700 !important; box-shadow: var(--neon-glow); }
+    [data-theme="light"] .portfolio-filters li.filter-active { color: #ffffff !important; }
+
+    .portfolio-card { background: var(--bg-card); backdrop-filter: blur(12px); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-card); border: 1px solid var(--card-border); height: 100%; display: flex; flex-direction: column; position: relative; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease; }
+    .portfolio-card:hover { transform: translateY(-7px); border-color: var(--neon-border); box-shadow: var(--shadow-card-hover); }
+    .portfolio-image { position: relative; background: radial-gradient(circle at 50% 0%, rgba(0, 255, 136, 0.12), var(--bg-card-subtle) 75%); padding: 20px; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid var(--card-border); cursor: pointer; }
+    .portfolio-image::after { content: "Klik untuk studi kasus"; position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%) translateY(8px); background: rgba(4, 8, 18, 0.88); backdrop-filter: blur(8px); color: var(--neon-accent); font-size: 11px; font-weight: 700; padding: 5px 14px; border-radius: 999px; border: 1px solid var(--neon-border); opacity: 0; transition: all 0.28s ease; pointer-events: none; z-index: 3; }
     .portfolio-card:hover .portfolio-image::after { opacity: 1; transform: translateX(-50%) translateY(0); }
-    .portfolio-image img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26); transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
-    .portfolio-image.contain-mockup img { object-fit: contain; background: #ffffff; padding: 8px; }
+    .portfolio-image img { width: 100%; height: 100%; object-fit: contain; background: #ffffff; padding: 8px; border-radius: 12px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28); transition: transform 0.55s ease; }
     .portfolio-card:hover .portfolio-image img { transform: scale(1.04); }
-    .portfolio-slide-badge { position: absolute; top: 28px; right: 28px; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(8px); color: #ffffff; font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.15); display: inline-flex; align-items: center; gap: 5px; z-index: 2; }
+
+    .portfolio-metric-pill { position: absolute; top: 28px; left: 28px; background: rgba(4, 8, 18, 0.86); backdrop-filter: blur(8px); color: var(--neon-accent); font-size: 11px; font-weight: 800; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--neon-border); display: inline-flex; align-items: center; gap: 5px; z-index: 2; }
+    .portfolio-slide-badge { position: absolute; top: 28px; right: 28px; background: rgba(4, 8, 18, 0.82); backdrop-filter: blur(8px); color: #ffffff; font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.15); display: inline-flex; align-items: center; gap: 5px; z-index: 2; }
+
     .portfolio-content { padding: 24px 26px 26px 26px; flex-grow: 1; display: flex; flex-direction: column; }
-    .portfolio-header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-    .portfolio-title { font-size: 18.5px; font-weight: 800; color: var(--text-heading); margin: 0; line-height: 1.35; }
+    .portfolio-title { font-size: 18.5px; font-weight: 800; color: var(--text-heading); margin: 0 0 10px 0; line-height: 1.35; }
     .portfolio-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-    .portfolio-tags .tag { display: inline-block; background-color: rgba(59, 130, 246, 0.12); color: var(--accent-sky); padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 700; }
+    .portfolio-tags .tag { display: inline-block; background-color: var(--sky-dim); color: var(--sky-accent); padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 700; }
     .portfolio-description { font-size: 13.5px; color: var(--text-muted); line-height: 1.68; margin-bottom: 20px; flex-grow: 1; }
     .portfolio-actions { margin-top: auto; padding-top: 15px; border-top: 1px solid var(--card-border); display: flex; align-items: center; justify-content: space-between; }
-    .btn-portfolio { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid var(--card-border); color: var(--text-heading); background: var(--pill-bg); cursor: pointer; transition: all 0.25s ease; }
-    .btn-portfolio:hover { background: var(--primary-blue); border-color: var(--primary-blue); color: #ffffff; transform: translateX(3px); box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35); }
+    .btn-portfolio { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 10px; font-size: 13px; font-weight: 700; border: 1px solid var(--neon-border); color: var(--neon-accent); background: var(--neon-dim); cursor: pointer; transition: all 0.25s ease; }
+    .btn-portfolio:hover { background: var(--neon-accent); color: #040812; transform: translateX(3px); box-shadow: var(--neon-glow); }
     .portfolio-slide-count { font-size: 12px; font-weight: 600; color: var(--text-muted); }
 
     /* MODAL */
-    .project-modal-backdrop { position: fixed; inset: 0; z-index: 999999; background: rgba(3, 6, 14, 0.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
+    .project-modal-backdrop { position: fixed; inset: 0; z-index: 999999; background: rgba(2, 5, 11, 0.84); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
     .project-modal-backdrop.is-open { opacity: 1; visibility: visible; }
-    .project-modal-box { background: var(--bg-card); border: 1px solid var(--card-border-hover); border-radius: 24px; width: 100%; max-width: 840px; max-height: 90vh; overflow-y: auto; box-shadow: 0 32px 75px rgba(0, 0, 0, 0.6); transform: translateY(24px) scale(0.96); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); position: relative; }
+    .project-modal-box { background: var(--bg-card-solid); border: 1px solid var(--neon-border); border-radius: 24px; width: 100%; max-width: 840px; max-height: 90vh; overflow-y: auto; box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7); transform: translateY(24px) scale(0.96); transition: transform 0.35s ease; position: relative; }
     .project-modal-backdrop.is-open .project-modal-box { transform: translateY(0) scale(1); }
-    .project-modal-close { position: sticky; top: 16px; float: right; margin: 16px 16px 0 0; width: 38px; height: 38px; border-radius: 50%; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.18); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; z-index: 10; transition: all 0.25s ease; }
+    .project-modal-close { position: sticky; top: 16px; float: right; margin: 16px 16px 0 0; width: 38px; height: 38px; border-radius: 50%; background: rgba(4, 8, 18, 0.85); border: 1px solid rgba(255, 255, 255, 0.18); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; z-index: 10; transition: all 0.25s ease; }
     .project-modal-close:hover { background: #ef4444; border-color: #ef4444; transform: rotate(90deg); }
     .project-modal-gallery { background: var(--bg-card-subtle); padding: 24px 24px 16px 24px; border-bottom: 1px solid var(--card-border); clear: both; }
-    .project-modal-main-img { width: 100%; height: 320px; background: #ffffff; border-radius: 14px; padding: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2); position: relative; overflow: hidden; }
+    .project-modal-main-img { width: 100%; height: 320px; background: #ffffff; border-radius: 14px; padding: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; position: relative; overflow: hidden; }
     .project-modal-main-img img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
-    .modal-img-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, 0.18); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; }
-    .modal-img-nav:hover { background: var(--primary-blue); }
+    .modal-img-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; background: rgba(4, 8, 18, 0.78); border: 1px solid var(--neon-border); color: var(--neon-accent); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; }
+    .modal-img-nav:hover { background: var(--neon-accent); color: #040812; }
     .modal-img-nav.prev { left: 12px; }
     .modal-img-nav.next { right: 12px; }
     .project-modal-thumbs { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
     .project-thumb-btn { width: 72px; height: 50px; border-radius: 8px; background: #ffffff; border: 2px solid transparent; padding: 3px; cursor: pointer; flex-shrink: 0; opacity: 0.55; transition: all 0.2s ease; }
-    .project-thumb-btn.active, .project-thumb-btn:hover { opacity: 1; border-color: var(--primary-blue); transform: translateY(-2px); }
+    .project-thumb-btn.active, .project-thumb-btn:hover { opacity: 1; border-color: var(--neon-accent); transform: translateY(-2px); }
     .project-thumb-btn img { width: 100%; height: 100%; object-fit: contain; }
     .project-modal-body { padding: 26px 30px 30px 30px; }
-    .project-modal-category { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-sky); margin-bottom: 6px; display: block; }
+    .project-modal-category { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--neon-accent); margin-bottom: 6px; display: block; }
     .project-modal-title { font-size: 22px; font-weight: 800; color: var(--text-heading); margin-bottom: 12px; }
     .project-modal-overview { font-size: 14px; line-height: 1.75; color: var(--text-body); margin-bottom: 22px; }
     .project-modal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     @media (max-width: 640px) { .project-modal-grid { grid-template-columns: 1fr; } .project-modal-main-img { height: 220px; } .project-modal-body { padding: 20px; } }
     .project-detail-box { background: var(--pill-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 15px 17px; }
-    .project-detail-box h6 { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-sky); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .project-detail-box h6 { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--neon-accent); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
     .project-detail-box p, .project-detail-box ul { font-size: 13px; line-height: 1.65; color: var(--text-body); margin: 0; padding-left: 16px; }
     .project-detail-box p { padding-left: 0; }
 
-    /* Contact & Footer */
-    .contact-hub-card { background: var(--bg-card); border: 1px solid var(--card-border); border-radius: 20px; padding: 28px 22px; text-align: center; height: 100%; box-shadow: var(--shadow-card); transition: all 0.3s ease; }
-    .contact-hub-card:hover { transform: translateY(-6px); border-color: var(--card-border-hover); }
-    .contact-hub-icon { width: 54px; height: 54px; border-radius: 14px; background: rgba(59, 130, 246, 0.14); color: var(--accent-sky); display: inline-flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 14px; }
+    /* CONTACT & FOOTER */
+    .contact-hub-card { background: var(--bg-card); backdrop-filter: blur(12px); border: 1px solid var(--card-border); border-radius: 22px; padding: 28px 22px; text-align: center; height: 100%; box-shadow: var(--shadow-card); transition: all 0.3s ease; }
+    .contact-hub-card:hover { transform: translateY(-6px); border-color: var(--neon-border); }
+    .contact-hub-icon { width: 54px; height: 54px; border-radius: 14px; background: var(--neon-dim); color: var(--neon-accent); display: inline-flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 14px; }
     .contact-hub-card h4 { font-size: 17px; font-weight: 700; color: var(--text-heading); margin-bottom: 6px; }
     .contact-hub-card p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 18px; }
-    .btn-contact-action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 11px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 600; text-decoration: none; background: var(--primary-blue); color: #ffffff; border: none; cursor: pointer; transition: all 0.25s ease; }
-    .btn-contact-action:hover { background: var(--primary-blue-hover); color: #ffffff; }
-    .btn-contact-action.whatsapp-btn { background: #16a34a; }
-    .btn-contact-action.whatsapp-btn:hover { background: #15803d; }
-    .footer.dark-background { background-color: #03060e !important; color: #f8fafc; padding: 45px 0 28px 0; font-size: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .btn-contact-action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 11px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 700; text-decoration: none; background: var(--neon-accent); color: #040812; border: none; cursor: pointer; transition: all 0.25s ease; }
+    [data-theme="light"] .btn-contact-action { color: #ffffff; }
+    .btn-contact-action:hover { filter: brightness(1.06); transform: translateY(-2px); box-shadow: var(--neon-glow); }
+    .footer.dark-background { background-color: #02050b !important; color: #f8fafc; padding: 45px 0 28px 0; font-size: 14px; border-top: 1px solid rgba(0, 255, 136, 0.14); }
     .footer .social-links a { font-size: 18px; display: inline-flex; align-items: center; justify-content: center; color: #f8fafc; margin: 0 8px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.15); transition: all 0.25s ease; }
-    .footer .social-links a:hover { background-color: var(--primary-blue); border-color: var(--primary-blue); }
-    .footer .sitename { color: var(--accent-sky) !important; }
+    .footer .social-links a:hover { background-color: var(--neon-accent); border-color: var(--neon-accent); color: #040812; }
+    .footer .sitename { color: var(--neon-accent) !important; }
   </style>
   </head>
 
@@ -432,12 +522,17 @@
         <div class="row align-items-center gy-5">
 
           <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
-            <div class="hero-greeting">Hai, saya</div>
-            <h1 class="hero-fullname">Ravendiartha Muchlas Aldino, S.Bns.</h1>
-            <div class="hero-subtitle-role">Lulusan S1 Bisnis Digital • Digital Marketing &amp; Performance Ads Specialist</div>
+            <div class="hero-status-badge">
+              <span class="status-pulse-dot"></span> OPEN TO WORK • DIGITAL MARKETING &amp; E-COMMERCE
+            </div>
+
+            <h1 class="hero-fullname">
+              Ravendiartha Muchlas Aldino, <span class="accent-gradient">S.Bns.</span>
+            </h1>
+            <div class="hero-subtitle-role">Lulusan S1 Bisnis Digital • Social Media, Campaign &amp; E-Commerce Specialist</div>
 
             <p class="hero-bio-text">
-              Pemasaran digital yang terukur, kreatif, dan berorientasi pada konversi. Berawal dari minat pada analitik bisnis dan e-commerce, saya mengelola kampanye iklan berbayar (Meta Ads, Google Ads, TikTok Ads), optimalisasi marketplace, serta perancangan funnel konversi berbasis data.
+              Pemasaran digital yang terukur, kreatif, dan berorientasi pada konversi. Berbekal latar belakang analitik bisnis dan e-commerce, saya mengelola kampanye TikTok Ads, optimalisasi Shopee &amp; TikTok Seller Center, strategi konten media sosial, serta perancangan funnel konversi berbasis data.
             </p>
 
             <div class="hero-btn-row">
@@ -461,6 +556,7 @@
           <!-- ID Card 3D Interaktif -->
           <div class="col-lg-5" data-aos="zoom-in" data-aos-delay="200">
             <div class="lanyard-stage" id="lanyard-stage">
+              <div class="lanyard-spotlight"></div>
               <div class="lanyard-strap-dynamic" id="lanyard-strap">
                 <span class="lanyard-strap-text">RAVENDIARTHA M. ALDINO &nbsp;✦&nbsp; DIGITAL MARKETING</span>
               </div>
@@ -480,7 +576,7 @@
                       <span class="id-year-code">ULBI • 2026</span>
                     </div>
 
-                    <div class="id-role-headline">DIGITAL ADS</div>
+                    <div class="id-role-headline">DIGITAL MARKETER</div>
 
                     <div class="id-photo-frame">
                       <img src="assets/img/raven1.png" alt="Ravendiartha Muchlas Aldino, S.Bns." draggable="false">
@@ -490,7 +586,7 @@
                     <div class="id-name-ribbon">RAVENDIARTHA MUCHLAS ALDINO</div>
 
                     <div class="id-card-bottom">
-                      <span>PORTOFOLIO</span>
+                      <span>CLICK TO FLIP • DRAG</span>
                       <i class="bi bi-patch-check-fill"></i>
                     </div>
                   </div>
@@ -499,13 +595,13 @@
                   <div class="id-badge-face id-badge-back">
                     <div class="id-back-header">
                       <h5>VERIFIED SPECIALIST</h5>
-                      <span>Digital Marketing &amp; Performance Ads</span>
+                      <span>Social Media, Campaign &amp; E-Commerce</span>
                     </div>
 
                     <ul class="id-back-specs">
                       <li><strong>Nama:</strong> Ravendiartha M. A., S.Bns.</li>
-                      <li><strong>Keahlian:</strong> Meta, Google &amp; TikTok Ads</li>
-                      <li><strong>Analitik:</strong> GA4, CRO &amp; Excel</li>
+                      <li><strong>Ads &amp; E-Com:</strong> TikTok Ads &amp; Shopee</li>
+                      <li><strong>Analitik:</strong> GA4, SPSS &amp; Power BI</li>
                       <li><strong>Domisili:</strong> Kota Bandung</li>
                       <li><strong>Status:</strong> Open to Work</li>
                     </ul>
@@ -527,8 +623,9 @@
     <!-- Tentang Saya Section -->
     <section id="about" class="about section">
       <div class="container section-title" data-aos="fade-up">
-        <h2>Tentang Saya</h2>
-        <p>Lulusan Sarjana Bisnis Digital (S.Bns.) dari Universitas Logistik dan Bisnis Internasional (ULBI) Bandung (IPK 3,37/4,00) dengan keahlian teknis dalam pengelolaan kampanye iklan berbayar (Performance Ads), optimalisasi toko online (Marketplace Optimization), perancangan funneling konversi (CRO), serta analitik pertumbuhan bisnis berbasis data kuantitatif.</p>
+        <span class="section-eyebrow">Tentang Saya</span>
+        <h2>Profil Profesional</h2>
+        <p>Lulusan Sarjana Bisnis Digital (S.Bns.) dari Universitas Logistik dan Bisnis Internasional (ULBI) Bandung (IPK 3,37/4,00) dengan kompetensi dalam strategi kampanye digital, optimalisasi marketplace, perancangan funnel konversi (CRO), dan analisis data bisnis.</p>
       </div>
 
       <div class="container">
@@ -546,11 +643,11 @@
           </div>
 
           <div class="col-lg-8" data-aos="fade-left" data-aos-delay="200">
-            <div class="about-glass-panel">
-              <span class="about-kicker"><i class="bi bi-stars"></i> Profil Profesional</span>
-              <h2>Digital Marketing Ads, Performance Marketing &amp; E-Commerce Specialist.</h2>
+            <div class="glass-card about-glass-panel">
+              <span class="section-eyebrow" style="margin-bottom:12px;"><i class="bi bi-stars"></i> Ringkasan Keahlian</span>
+              <h2>Social Media, Campaign &amp; E-Commerce Specialist.</h2>
               <p class="about-lead-desc">
-                Berpengalaman menganalisis dan merekonsiliasi ribuan titik data operasional di Perum DAMRI BTS Bandung serta mengeksekusi strategi digital marketing, CRO, dan pengembangan produk digital pada berbagai proyek bisnis. Mahir mengoperasikan Meta Ads Manager, Google Ads, TikTok Ads, Google Analytics (GA4), dan Shopee/TikTok Seller Center.
+                Berpengalaman mengelola serta merekonsiliasi ratusan data operasional harian di Perum DAMRI SBU BTS Bandung serta mengeksekusi proyek pemasaran digital, branding, dan pengembangan aplikasi web/mobile. Terampil mengoperasikan TikTok Ads Manager, Shopee &amp; TikTok Seller Center, Google Analytics (GA4), Power BI, dan IBM SPSS.
               </p>
 
               <div class="about-info-grid">
@@ -606,7 +703,7 @@
                   <div class="about-tile-icon"><i class="bi bi-briefcase"></i></div>
                   <div class="about-tile-text">
                     <span class="about-tile-label">Status Ketersediaan</span>
-                    <span class="about-tile-value"><span class="status-pulse-dot"></span>Open to Work / Full-Time</span>
+                    <span class="about-tile-value"><span class="status-pulse-dot"></span>Open to Work / Full-Time &amp; Management Trainee</span>
                   </div>
                 </div>
               </div>
@@ -623,25 +720,25 @@
           <div class="col-lg-4 col-md-6">
             <div class="stats-item">
               <i class="bi bi-megaphone"></i>
-              <span data-purecounter-start="0" data-purecounter-end="3" data-purecounter-duration="1" class="purecounter"></span>
-              <div class="stat-title">Paid Ads Platforms</div>
-              <div class="stat-desc">Meta Ads, Google Ads &amp; TikTok Ads</div>
+              <span data-purecounter-start="0" data-purecounter-end="100" data-purecounter-duration="1" class="purecounter"></span>
+              <div class="stat-title">100% Akurasi Rekonsiliasi</div>
+              <div class="stat-desc">Verifikasi data operasional harian di Perum DAMRI</div>
             </div>
           </div>
           <div class="col-lg-4 col-md-6">
             <div class="stats-item">
               <i class="bi bi-graph-up-arrow"></i>
               <span data-purecounter-start="0" data-purecounter-end="4" data-purecounter-duration="1" class="purecounter"></span>
-              <div class="stat-title">Digital &amp; Business Projects</div>
-              <div class="stat-desc">E-Commerce, CRO &amp; App Development</div>
+              <div class="stat-title">Proyek Digital &amp; CRO</div>
+              <div class="stat-desc">E-Commerce, Fintech App, Web &amp; UI/UX</div>
             </div>
           </div>
           <div class="col-lg-4 col-md-6">
             <div class="stats-item">
               <i class="bi bi-patch-check"></i>
               <span data-purecounter-start="0" data-purecounter-end="7" data-purecounter-duration="1" class="purecounter"></span>
-              <div class="stat-title">Certifications &amp; Awards</div>
-              <div class="stat-desc">Digital Marketing, Performance Ads &amp; SAP</div>
+              <div class="stat-title">Sertifikasi &amp; Penghargaan</div>
+              <div class="stat-desc">Digital Marketing, TikTok Ads, Marketplace &amp; SAP</div>
             </div>
           </div>
         </div>
@@ -651,6 +748,7 @@
     <!-- Pendidikan & Pengalaman Section -->
     <section id="resume" class="resume section">
       <div class="container section-title" data-aos="fade-up">
+        <span class="section-eyebrow">Rekam Jejak</span>
         <h2>Pendidikan &amp; Pengalaman</h2>
         <p>Riwayat pendidikan tinggi, pengalaman magang operasional, serta proyek bisnis digital dan pemasaran</p>
       </div>
@@ -658,36 +756,36 @@
       <div class="container">
         <div class="row">
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">Pendidikan</h3>
+            <h3 class="resume-title"><i class="bi bi-mortarboard-fill"></i> Pendidikan</h3>
             <div class="resume-item">
               <h4>Sarjana Bisnis Digital (S.Bns.)</h4>
               <h5>2022 - 2026 (Lulus Resmi)</h5>
               <p><em>Universitas Logistik dan Bisnis Internasional (ULBI), Kota Bandung, Jawa Barat</em></p>
               <p><strong>IPK: 3,37 / 4,00</strong> (Predikat: Sangat Memuaskan)</p>
-              <p class="mb-0"><strong>Mata Kuliah Keahlian:</strong> E-Commerce, Riset Pemasaran, Customer Relationship Management (CRM), Fintech &amp; Sistem Pembayaran Digital, Analisis Data Bisnis, Bisnis Intelijen, Statistik Bisnis, Manajemen Proyek, dan UI/UX Design.</p>
+              <p class="mb-0"><strong>Skripsi:</strong> Pengaruh Digital Marketing Terhadap Keputusan Penggunaan Jasa Transportasi Bus Metro Jabar Trans DAMRI Kota Bandung (Studi Kasus: Koridor IV Leuwi Panjang–Dago).</p>
             </div>
 
-            <h3 class="resume-title">Pengalaman Magang</h3>
+            <h3 class="resume-title"><i class="bi bi-building-check"></i> Pengalaman Magang</h3>
             <div class="resume-item">
-              <h4>Staf Administrasi Operasional (Magang Penuh Waktu)</h4>
+              <h4>Staf Administrasi Operasional / Operations Officer (Magang)</h4>
               <h5>Juli 2024 – September 2024</h5>
-              <p><em>PERUM DAMRI BTS BANDUNG – Kota Bandung, Jawa Barat</em></p>
+              <p><em>PERUM DAMRI SBU BTS BANDUNG – Kota Bandung, Jawa Barat</em></p>
               <ul class="mb-0">
-                <li>Mengelola dan menganalisis ratusan data operasional harian armada bus kota, mencakup realisasi target ritase, penggunaan bahan bakar minyak (BBM), pengeluaran tarif tol, dan alokasi biaya servis pemeliharaan kendaraan.</li>
-                <li>Menjalankan proses verifikasi dan rekonsiliasi data operasional vs logbook riil di lapangan secara terperinci guna memastikan tingkat akurasi pencatatan mencapai 100% tanpa selisih data.</li>
-                <li>Mendeteksi anomali data operasional dan menyusun pelaporan administratif secara sistematis untuk mendukung efisiensi alur kerja divisi operasional dan keuangan.</li>
+                <li>Mengelola dan menganalisis ratusan data operasional harian armada bus kota di SIMA OPERASI, mencakup realisasi ritase, konsumsi BBM, tarif tol Koridor I &amp; Koridor V, serta biaya pemeliharaan kendaraan.</li>
+                <li>Menjalankan verifikasi dan rekonsiliasi data operasional vs logbook lapangan secara rinci guna memastikan akurasi pencatatan 100% dan mendeteksi selisih data secara cepat.</li>
+                <li>Menyusun laporan administratif, rekapitulasi jadwal pengemudi, inventaris suku cadang, serta pemindaian dokumen audit operasional.</li>
               </ul>
             </div>
 
-            <h3 class="resume-title">Pelatihan &amp; Sertifikasi (2025–2026)</h3>
+            <h3 class="resume-title"><i class="bi bi-award-fill"></i> Pelatihan &amp; Sertifikasi</h3>
             <div class="resume-item">
               <h4>Sertifikasi Profesi &amp; Bootcamp Digital Marketing</h4>
               <h5>2025 - 2026</h5>
               <ul class="mb-0">
                 <li><strong>Bootcamp Full Stack Digital Marketing:</strong> MySkill (2026)</li>
-                <li><strong>Bootcamp Digital Marketing &amp; Performance Ads:</strong> Karirnex (2026)</li>
-                <li><strong>Mini Class Performance Marketing - TikTok Ads Fundamental:</strong> Bolehbelajar (2026)</li>
-                <li><strong>Mini Class Marketplace Specialist - Marketplace Fundamentals &amp; Optimization:</strong> Bolehbelajar (2026)</li>
+                <li><strong>Bootcamp Digital Marketing:</strong> Karirnex (2026)</li>
+                <li><strong>Performance Marketing - TikTok Ads Fundamental:</strong> Bolehbelajar (2026)</li>
+                <li><strong>Marketplace Fundamentals &amp; Optimization:</strong> Bolehbelajar (2026)</li>
                 <li><strong>Sertifikat Kompetensi SAP Students:</strong> Nilai A – Enterprise System (2025)</li>
                 <li><strong>Sertifikat Bahasa Inggris (TOEFL Prediction Test):</strong> Skor Resmi 450 (2026)</li>
               </ul>
@@ -695,16 +793,16 @@
           </div>
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-            <h3 class="resume-title">Proyek Bisnis Digital &amp; Pemasaran</h3>
+            <h3 class="resume-title"><i class="bi bi-rocket-takeoff-fill"></i> Proyek Bisnis Digital</h3>
 
             <div class="resume-item">
-              <h4>Digital Marketing Strategist &amp; Conversion Specialist</h4>
-              <h5>2024 (Proyek Integrasi I &amp; II ULBI)</h5>
-              <p><em>Implementasi Sistem Informasi Bisnis Salabulek Berbasis Web – Bandung</em></p>
+              <h4>Project Head &amp; Conversion Specialist</h4>
+              <h5>November 2024 – Februari 2025 (Proyek Integrasi II ULBI)</h5>
+              <p><em>Sistem Informasi Bisnis Salabulek Berbasis Web – Bandung</em></p>
               <ul class="mb-0">
-                <li>Merancang dan mengeksekusi strategi digital marketing terpadu untuk peluncuran website sistem informasi bisnis berdasarkan riset pasar mendalam dan analitik perilaku konsumen digital.</li>
-                <li>Memetakan alur perjalanan pengguna (user journey) dan merancang tata letak landing page berorientasi pada peningkatan konversi (Conversion Rate Optimization / CRO) guna menekan bounce rate dan memaksimalkan retensi pengguna.</li>
-                <li>Membangun prototipe di Figma serta mengembangkan sistem berbasis PHP dan MySQL.</li>
+                <li>Memimpin tim pengembangan sistem informasi bisnis Salabulek berbasis web dan merancang strategi digital marketing terpadu untuk peluncuran platform.</li>
+                <li>Memetakan alur perjalanan pengguna (user journey) dan merancang landing page berorientasi peningkatan konversi (CRO) guna menekan bounce rate.</li>
+                <li>Membangun prototipe UI/UX di Figma serta mengimplementasikan sistem menggunakan PHP, MySQL, dan RESTful API.</li>
               </ul>
             </div>
 
@@ -714,8 +812,8 @@
               <p><em>Unit Bisnis Kuliner Mahasiswa (Jelly Ball) – Bandung</em></p>
               <ul class="mb-0">
                 <li>Mengelola dan mengoptimalkan akun Instagram sebagai kanal utama pemasaran digital dan brand awareness produk kuliner secara konsisten.</li>
-                <li>Merancang strategi konten visual dan promosi interaktif yang berhasil mencapai target penjualan produk dan mencatatkan <strong>laba bersih sebesar Rp1.000.000</strong>.</li>
-                <li>Menganalisis data respons serta interaksi audiens media sosial untuk mengevaluasi efektivitas materi promosi dan mengelola pembukuan arus kas (cash flow) harian secara tertib.</li>
+                <li>Merancang strategi konten visual dan promosi interaktif yang berhasil mencapai target penjualan dan mencatatkan <strong>laba bersih sebesar Rp1.000.000</strong>.</li>
+                <li>Mengevaluasi metrik interaksi audiens untuk menyempurnakan materi promosi serta mengelola pembukuan arus kas harian secara tertib.</li>
               </ul>
             </div>
 
@@ -724,19 +822,18 @@
               <h5>2023 (Program Kreativitas Mahasiswa / PKM-K)</h5>
               <p><em>Shoes Shield App – Proyek Kewirausahaan Digital – Bandung</em></p>
               <ul class="mb-0">
-                <li>Merancang strategi digital branding dan kampanye pemasaran digital terstruktur untuk memperkenalkan aplikasi inovasi perlindungan alas kaki di kalangan segmen audiens target.</li>
-                <li>Memproduksi materi konten promosi visual yang menarik untuk mengomunikasikan proposisi nilai layanan (value proposition) aplikasi secara efektif.</li>
-                <li>Mengevaluasi metrik keterlibatan (audience engagement) pada kanal digital untuk menyempurnakan strategi komunikasi pemasaran produk.</li>
+                <li>Merancang strategi digital branding dan kampanye pemasaran terstruktur untuk memperkenalkan layanan perlindungan alas kaki kepada audiens target.</li>
+                <li>Memproduksi materi promosi visual dan mengevaluasi keterlibatan (engagement) pada kanal digital.</li>
               </ul>
             </div>
 
             <div class="resume-item">
               <h4>Mobile App Developer</h4>
               <h5>2025</h5>
-              <p><em>Aplikasi Finansial "Easy Money App" – Universitas Logistik dan Bisnis Internasional</em></p>
+              <p><em>Aplikasi Finansial "Easy Money App" – ULBI</em></p>
               <ul class="mb-0">
-                <li>Mengembangkan aplikasi pencatatan keuangan "Easy Money App" berbasis Android menggunakan Flutter dan Dart dengan antarmuka UI/UX yang responsif dan intuitif.</li>
-                <li>Merancang RESTful API dan database SQL untuk mendukung manajemen data secara terstruktur dan real-time.</li>
+                <li>Mengembangkan aplikasi pencatatan keuangan pribadi "Easy Money App" berbasis Android menggunakan Flutter dan Dart dengan antarmuka responsif.</li>
+                <li>Merancang struktur database SQL untuk manajemen arus kas terstruktur dan real-time.</li>
               </ul>
             </div>
           </div>
@@ -747,8 +844,9 @@
     <!-- Organisasi Section -->
     <section id="organization" class="organization section light-background">
       <div class="container section-title" data-aos="fade-up">
-        <h2>Organisasi</h2>
-        <p>Pengalaman organisasi dan kepemimpinan kemahasiswaan selama menempuh studi S1 Bisnis Digital di ULBI</p>
+        <span class="section-eyebrow">Kepemimpinan</span>
+        <h2>Pengalaman Organisasi</h2>
+        <p>Peran kepemimpinan dan kontribusi organisasi kemahasiswaan selama menempuh studi di ULBI</p>
       </div>
       <div class="container">
         <div class="row gy-4">
@@ -758,10 +856,10 @@
                 <img src="assets/img/organization/Himabig.jpg" class="img-fluid" alt="HIMABISDIG ULBI">
               </div>
               <div class="organization-content">
-                <h4>Staf Human Resource Development (HRD)</h4>
+                <h4>Deputy Human Capital and Governance</h4>
                 <h5>Himpunan Mahasiswa Bisnis Digital (HIMABISDIG) ULBI</h5>
-                <p class="period">2023 - 2024</p>
-                <p>Memantau dan mengevaluasi kinerja pengurus organisasi serta mendorong kolaborasi lintas divisi dalam pelaksanaan program kerja dan kampanye digital.</p>
+                <p class="period">Oktober 2022 – Mei 2023</p>
+                <p>Mengawasi rekrutmen anggota, koordinasi internal organisasi, pengembangan kepemimpinan, serta evaluasi kinerja lintas divisi dalam pelaksanaan program kerja.</p>
               </div>
             </div>
           </div>
@@ -773,7 +871,7 @@
               <div class="organization-content">
                 <h4>Staf Divisi Publikasi dan Dokumentasi</h4>
                 <h5>Ikatan Keluarga Mahasiswa Minang PT ULBI</h5>
-                <p class="period">2022 - 2023</p>
+                <p class="period">2022 – 2023</p>
                 <p>Merancang materi visual kreatif, poster promosi digital media sosial, serta mengelola strategi publikasi kampanye rekrutmen anggota baru.</p>
               </div>
             </div>
@@ -785,6 +883,7 @@
     <!-- Sertifikasi Section -->
     <section id="certificate" class="certificate section">
       <div class="container section-title" data-aos="fade-up">
+        <span class="section-eyebrow">Kredensial</span>
         <h2>Sertifikasi &amp; Penghargaan</h2>
         <p>Geser atau klik tumpukan kartu di bawah ini untuk melihat sertifikat kompetensi dan penghargaan</p>
       </div>
@@ -815,7 +914,7 @@
             <div class="cert-deck-card" data-index="1">
               <div class="cert-card-shimmer"></div>
               <div class="cert-deck-media">
-                <img src="assets/img/sertifikat/Sertifikat-karirnex-1.jpg" alt="Bootcamp Digital Marketing & Performance Ads Karirnex">
+                <img src="assets/img/sertifikat/Sertifikat-karirnex-1.jpg" alt="Bootcamp Digital Marketing Karirnex">
                 <a href="assets/img/sertifikat/Sertifikat-karirnex-1.jpg" data-gallery="gallery-karirnex" class="glightbox cert-zoom-pill">
                   <i class="bi bi-arrows-angle-expand"></i> Perbesar (2 Hal)
                 </a>
@@ -826,7 +925,7 @@
                   <span class="cert-deck-tag">Bootcamp</span>
                   <span class="cert-deck-year">2026</span>
                 </div>
-                <h4 class="cert-deck-title">Digital Marketing &amp; Performance Ads</h4>
+                <h4 class="cert-deck-title">Bootcamp Digital Marketing</h4>
                 <p class="cert-deck-issuer">Karirnex</p>
               </div>
             </div>
@@ -834,14 +933,14 @@
             <div class="cert-deck-card" data-index="2">
               <div class="cert-card-shimmer"></div>
               <div class="cert-deck-media">
-                <img src="assets/img/sertifikat/Sertifikat-Mini-Class-Performance-Marketing.jpg" alt="Mini Class Performance Marketing Bolehbelajar">
+                <img src="assets/img/sertifikat/Sertifikat-Mini-Class-Performance-Marketing.jpg" alt="Performance Marketing TikTok Ads Bolehbelajar">
                 <a href="assets/img/sertifikat/Sertifikat-Mini-Class-Performance-Marketing.jpg" data-gallery="gallery-performance" class="glightbox cert-zoom-pill">
                   <i class="bi bi-arrows-angle-expand"></i> Perbesar
                 </a>
               </div>
               <div class="cert-deck-body">
                 <div class="cert-deck-top">
-                  <span class="cert-deck-tag">Mini Class</span>
+                  <span class="cert-deck-tag">Performance Ads</span>
                   <span class="cert-deck-year">2026</span>
                 </div>
                 <h4 class="cert-deck-title">Performance Marketing: TikTok Ads Fundamental</h4>
@@ -852,14 +951,14 @@
             <div class="cert-deck-card" data-index="3">
               <div class="cert-card-shimmer"></div>
               <div class="cert-deck-media">
-                <img src="assets/img/sertifikat/Sertifikat-Mini-Class-Marketplace.jpg" alt="Mini Class Marketplace Bolehbelajar">
+                <img src="assets/img/sertifikat/Sertifikat-Mini-Class-Marketplace.jpg" alt="Marketplace Fundamentals & Optimization Bolehbelajar">
                 <a href="assets/img/sertifikat/Sertifikat-Mini-Class-Marketplace.jpg" data-gallery="gallery-marketplace" class="glightbox cert-zoom-pill">
                   <i class="bi bi-arrows-angle-expand"></i> Perbesar
                 </a>
               </div>
               <div class="cert-deck-body">
                 <div class="cert-deck-top">
-                  <span class="cert-deck-tag">Mini Class</span>
+                  <span class="cert-deck-tag">E-Commerce</span>
                   <span class="cert-deck-year">2026</span>
                 </div>
                 <h4 class="cert-deck-title">Marketplace Fundamentals &amp; Optimization</h4>
@@ -914,9 +1013,9 @@
               <div class="cert-deck-body">
                 <div class="cert-deck-top">
                   <span class="cert-deck-tag">Organisasi</span>
-                  <span class="cert-deck-year">2023–2024</span>
+                  <span class="cert-deck-year">2022–2023</span>
                 </div>
-                <h4 class="cert-deck-title">Pengurus Himpunan Mahasiswa Bisnis Digital</h4>
+                <h4 class="cert-deck-title">Deputy Human Capital &amp; Governance</h4>
                 <p class="cert-deck-issuer">HIMABISDIG ULBI</p>
               </div>
             </div>
@@ -935,8 +1034,9 @@
     <!-- Keahlian Section -->
     <section id="skills" class="skills section light-background">
       <div class="container section-title" data-aos="fade-up">
+        <span class="section-eyebrow">Tech Stack &amp; Tools</span>
         <h2>Keahlian &amp; Tools</h2>
-        <p>Kompetensi teknis di bidang Performance Advertising, E-Commerce Operations, Data Analytics, dan CRO</p>
+        <p>Kompetensi teknis di bidang Social Media &amp; Campaign, E-Commerce Operations, Data Analytics, dan Digital Product Development</p>
       </div>
 
       <div class="container">
@@ -945,15 +1045,15 @@
             <div class="skill-bento-card">
               <div class="skill-bento-header">
                 <div class="skill-bento-icon"><i class="bi bi-bullseye"></i></div>
-                <h4>Paid Ads &amp; Performance Marketing</h4>
+                <h4>Social Media &amp; Campaign Marketing</h4>
               </div>
               <div class="skill-pill-wrap">
-                <span class="skill-pill">Meta Ads Manager (FB &amp; IG)</span>
-                <span class="skill-pill">Google Ads (Search, Display, PMax)</span>
                 <span class="skill-pill">TikTok Ads Manager</span>
+                <span class="skill-pill">Social Media Strategy</span>
                 <span class="skill-pill">Audience Research</span>
                 <span class="skill-pill">Creative A/B Testing</span>
-                <span class="skill-pill">CAC, CPC, CPM, CTR &amp; ROAS Optimization</span>
+                <span class="skill-pill">Content Calendar &amp; Copywriting</span>
+                <span class="skill-pill">CTR, CPC, CPM &amp; ROAS Analysis</span>
               </div>
             </div>
           </div>
@@ -966,11 +1066,11 @@
               </div>
               <div class="skill-pill-wrap">
                 <span class="skill-pill">Shopee Seller Center</span>
-                <span class="skill-pill">TikTok Shop Seller Center</span>
-                <span class="skill-pill">Tokopedia Operations</span>
-                <span class="skill-pill">Marketplace SEO</span>
+                <span class="skill-pill">TikTok Seller Center</span>
+                <span class="skill-pill">Marketplace SEO &amp; Listing</span>
                 <span class="skill-pill">Promo &amp; Voucher Strategy</span>
                 <span class="skill-pill">Double-Date Campaign Setup</span>
+                <span class="skill-pill">Conversion Rate Optimization (CRO)</span>
               </div>
             </div>
           </div>
@@ -979,15 +1079,15 @@
             <div class="skill-bento-card">
               <div class="skill-bento-header">
                 <div class="skill-bento-icon"><i class="bi bi-bar-chart-line"></i></div>
-                <h4>Data Analytics, Attribution &amp; CRO</h4>
+                <h4>Data Analytics &amp; Business Intelligence</h4>
               </div>
               <div class="skill-pill-wrap">
                 <span class="skill-pill">Google Analytics (GA4)</span>
-                <span class="skill-pill">Pixel &amp; API Conversion Tracking</span>
-                <span class="skill-pill">Conversion Rate Optimization (CRO)</span>
-                <span class="skill-pill">Funnel Audit &amp; User Journey</span>
-                <span class="skill-pill">Excel &amp; Google Sheets (Pivot, VLOOKUP)</span>
-                <span class="skill-pill">ERP SAP</span>
+                <span class="skill-pill">Power BI</span>
+                <span class="skill-pill">IBM SPSS Statistics</span>
+                <span class="skill-pill">R Programming</span>
+                <span class="skill-pill">Microsoft Excel &amp; Google Sheets</span>
+                <span class="skill-pill">ERP SAP (Nilai A)</span>
               </div>
             </div>
           </div>
@@ -996,12 +1096,11 @@
             <div class="skill-bento-card">
               <div class="skill-bento-header">
                 <div class="skill-bento-icon"><i class="bi bi-palette"></i></div>
-                <h4>Creative Content &amp; Digital Product Dev</h4>
+                <h4>Creative Design &amp; App Development</h4>
               </div>
               <div class="skill-pill-wrap">
-                <span class="skill-pill">Canva</span>
                 <span class="skill-pill">Figma UI/UX Prototyping</span>
-                <span class="skill-pill">Content Calendar &amp; Copywriting</span>
+                <span class="skill-pill">Canva, Photopea &amp; CorelDRAW X7</span>
                 <span class="skill-pill">HTML, CSS &amp; JavaScript</span>
                 <span class="skill-pill">PHP &amp; MySQL</span>
                 <span class="skill-pill">Flutter &amp; Dart</span>
@@ -1015,7 +1114,8 @@
     <!-- Portofolio Section -->
     <section id="portfolio" class="portfolio section">
       <div class="container section-title" data-aos="fade-up">
-        <h2>Portofolio</h2>
+        <span class="section-eyebrow">Showcase</span>
+        <h2>Portofolio Proyek</h2>
         <p>Klik pada kartu atau tombol detail untuk melihat studi kasus, strategi konversi, serta galeri tampilan proyek secara lengkap.</p>
       </div>
 
@@ -1032,23 +1132,22 @@
 
             <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
               <div class="portfolio-card">
-                <div class="portfolio-image contain-mockup" onclick="openProjectModal('dealshub')">
+                <div class="portfolio-image" onclick="openProjectModal('dealshub')">
+                  <span class="portfolio-metric-pill"><i class="bi bi-lightning-charge-fill"></i> ≤ 2 Klik Checkout</span>
                   <span class="portfolio-slide-badge"><i class="bi bi-images"></i> 6 Tampilan</span>
                   <img src="assets/img/portfolio/bianshop-1.jpg" class="img-fluid" alt="Deals Hub E-Commerce">
                 </div>
                 <div class="portfolio-content">
-                  <div class="portfolio-header-row">
-                    <h4 class="portfolio-title">Deals Hub (E-Commerce Platform)</h4>
-                  </div>
+                  <h4 class="portfolio-title">Deals Hub (E-Commerce Platform)</h4>
                   <div class="portfolio-tags">
                     <span class="tag">E-Commerce</span>
-                    <span class="tag">CRO</span>
+                    <span class="tag">CRO Funnel</span>
                     <span class="tag">Web Development</span>
                   </div>
                   <p class="portfolio-description">Platform e-commerce yang dirancang dengan struktur funnel penjualan dan tata letak katalog yang berorientasi pada konversi pengguna.</p>
                   <div class="portfolio-actions">
                     <button type="button" onclick="openProjectModal('dealshub')" class="btn-portfolio">
-                      <i class="bi bi-eye"></i> Lihat Detail Proyek
+                      <i class="bi bi-eye"></i> Lihat Studi Kasus
                     </button>
                     <span class="portfolio-slide-count">Web &amp; CRO</span>
                   </div>
@@ -1058,14 +1157,13 @@
 
             <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-app">
               <div class="portfolio-card">
-                <div class="portfolio-image contain-mockup" onclick="openProjectModal('easymoney')">
+                <div class="portfolio-image" onclick="openProjectModal('easymoney')">
+                  <span class="portfolio-metric-pill"><i class="bi bi-speedometer2"></i> Input &lt; 10 Detik</span>
                   <span class="portfolio-slide-badge"><i class="bi bi-images"></i> 3 Tampilan</span>
                   <img src="assets/img/portfolio/app-1.jpg" class="img-fluid" alt="Easy Money App">
                 </div>
                 <div class="portfolio-content">
-                  <div class="portfolio-header-row">
-                    <h4 class="portfolio-title">Easy Money App</h4>
-                  </div>
+                  <h4 class="portfolio-title">Easy Money App</h4>
                   <div class="portfolio-tags">
                     <span class="tag">Fintech App</span>
                     <span class="tag">Flutter &amp; Dart</span>
@@ -1074,7 +1172,7 @@
                   <p class="portfolio-description">Aplikasi mobile manajemen keuangan pribadi berbasis Android dengan antarmuka intuitif dan integrasi database real-time.</p>
                   <div class="portfolio-actions">
                     <button type="button" onclick="openProjectModal('easymoney')" class="btn-portfolio">
-                      <i class="bi bi-eye"></i> Lihat Detail Proyek
+                      <i class="bi bi-eye"></i> Lihat Studi Kasus
                     </button>
                     <span class="portfolio-slide-count">Android App</span>
                   </div>
@@ -1084,14 +1182,13 @@
 
             <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
               <div class="portfolio-card">
-                <div class="portfolio-image contain-mockup" onclick="openProjectModal('carrent')">
+                <div class="portfolio-image" onclick="openProjectModal('carrent')">
+                  <span class="portfolio-metric-pill"><i class="bi bi-check2-circle"></i> Direct Web Booking</span>
                   <span class="portfolio-slide-badge"><i class="bi bi-images"></i> 3 Tampilan</span>
                   <img src="assets/img/portfolio/mobil-1.jpg" class="img-fluid" alt="Car-Rent Web Service">
                 </div>
                 <div class="portfolio-content">
-                  <div class="portfolio-header-row">
-                    <h4 class="portfolio-title">Car-Rent Digital Service</h4>
-                  </div>
+                  <h4 class="portfolio-title">Car-Rent Digital Service</h4>
                   <div class="portfolio-tags">
                     <span class="tag">Landing Page</span>
                     <span class="tag">Web Booking</span>
@@ -1100,7 +1197,7 @@
                   <p class="portfolio-description">Website layanan pemesanan sewa kendaraan dengan alur user journey yang ringkas untuk mempermudah konversi pemesanan pelanggan.</p>
                   <div class="portfolio-actions">
                     <button type="button" onclick="openProjectModal('carrent')" class="btn-portfolio">
-                      <i class="bi bi-eye"></i> Lihat Detail Proyek
+                      <i class="bi bi-eye"></i> Lihat Studi Kasus
                     </button>
                     <span class="portfolio-slide-count">Web Service</span>
                   </div>
@@ -1110,14 +1207,13 @@
 
             <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-uiux">
               <div class="portfolio-card">
-                <div class="portfolio-image contain-mockup" onclick="openProjectModal('scholarease')">
+                <div class="portfolio-image" onclick="openProjectModal('scholarease')">
+                  <span class="portfolio-metric-pill"><i class="bi bi-vector-pen"></i> High-Fidelity Prototype</span>
                   <span class="portfolio-slide-badge"><i class="bi bi-images"></i> 4 Tampilan</span>
                   <img src="assets/img/portfolio/ux-1.jpg" class="img-fluid" alt="UI/UX Scholar Ease">
                 </div>
                 <div class="portfolio-content">
-                  <div class="portfolio-header-row">
-                    <h4 class="portfolio-title">Scholar Ease (UI/UX Prototyping)</h4>
-                  </div>
+                  <h4 class="portfolio-title">Scholar Ease (UI/UX Prototyping)</h4>
                   <div class="portfolio-tags">
                     <span class="tag">UI/UX Design</span>
                     <span class="tag">User Research</span>
@@ -1126,7 +1222,7 @@
                   <p class="portfolio-description">Perancangan prototipe antarmuka dan pengalaman pengguna (UI/UX) aplikasi informasi beasiswa berbasis riset kebutuhan pengguna.</p>
                   <div class="portfolio-actions">
                     <button type="button" onclick="openProjectModal('scholarease')" class="btn-portfolio">
-                      <i class="bi bi-eye"></i> Lihat Detail Proyek
+                      <i class="bi bi-eye"></i> Lihat Studi Kasus
                     </button>
                     <span class="portfolio-slide-count">Figma Prototype</span>
                   </div>
@@ -1182,20 +1278,21 @@
     <!-- Hubungi Saya Section -->
     <section id="contact" class="contact section light-background">
       <div class="container section-title" data-aos="fade-up">
+        <span class="section-eyebrow">Kontak</span>
         <h2>Hubungi Saya</h2>
-        <p>Tertarik berdiskusi mengenai peluang kerja di bidang Digital Marketing, Performance Ads, atau E-Commerce? Hubungi saya langsung melalui kanal berikut.</p>
+        <p>Tertarik berdiskusi mengenai peluang kerja di bidang Digital Marketing, Social Media &amp; Campaign, atau E-Commerce? Hubungi saya langsung melalui kanal berikut.</p>
       </div>
 
       <div class="container">
         <div class="row gy-4 justify-content-center">
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
             <div class="contact-hub-card">
-              <div class="contact-hub-icon" style="background: rgba(22, 163, 74, 0.14); color: #22c55e;">
+              <div class="contact-hub-icon">
                 <i class="bi bi-whatsapp"></i>
               </div>
               <h4>WhatsApp</h4>
               <p>0822-4687-1839<br><small>Respon cepat untuk jadwal interview &amp; diskusi</small></p>
-              <a href="https://wa.me/6282246871839?text=Halo%20Ravendiartha,%20saya%20tertarik%20dengan%20profil%20portofolio%20Anda." target="_blank" class="btn-contact-action whatsapp-btn">
+              <a href="https://wa.me/6282246871839?text=Halo%20Ravendiartha,%20saya%20tertarik%20dengan%20profil%20portofolio%20Anda." target="_blank" class="btn-contact-action">
                 <i class="bi bi-chat-dots"></i> Chat via WhatsApp
               </a>
             </div>
@@ -1243,7 +1340,7 @@
         <p>© Copyright <strong class="px-1 sitename">Ravendiartha Muchlas Aldino, S.Bns.</strong> All Rights Reserved</p>
       </div>
       <div class="credits text-center">
-        Digital Marketing Ads &amp; E-Commerce Specialist | Kota Bandung, Jawa Barat
+        Social Media, Campaign &amp; E-Commerce Specialist | Kota Bandung, Jawa Barat
       </div>
     </div>
   </footer>
@@ -1265,7 +1362,7 @@
   <script src="assets/js/main.js"></script>
 
   <script>
-    // 1. Starfield Background Generator
+    // 1. Starfield Background Generator (Neon Green + Sky-Blue Particles)
     (function initStarfield() {
       const canvas = document.getElementById('starfield-canvas');
       if (!canvas) return;
@@ -1276,14 +1373,15 @@
         canvas.width = canvas.offsetWidth;
         canvas.height = canvas.offsetHeight;
         stars = [];
-        const count = Math.floor((canvas.width * canvas.height) / 14000);
+        const count = Math.floor((canvas.width * canvas.height) / 13500);
         for (let i = 0; i < count; i++) {
           stars.push({
             x: Math.random() * canvas.width,
             y: Math.random() * canvas.height,
-            r: Math.random() * 1.4 + 0.3,
-            alpha: Math.random() * 0.7 + 0.2,
-            speed: Math.random() * 0.015 + 0.005
+            r: Math.random() * 1.5 + 0.35,
+            alpha: Math.random() * 0.75 + 0.2,
+            speed: Math.random() * 0.015 + 0.005,
+            isNeon: Math.random() > 0.65
           });
         }
       }
@@ -1293,10 +1391,14 @@
         const isLight = document.documentElement.getAttribute('data-theme') === 'light';
         stars.forEach(s => {
           s.alpha += s.speed;
-          if (s.alpha > 0.9 || s.alpha < 0.15) s.speed = -s.speed;
+          if (s.alpha > 0.92 || s.alpha < 0.15) s.speed = -s.speed;
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = isLight ? `rgba(37, 99, 235, ${s.alpha * 0.35})` : `rgba(255, 255, 255, ${s.alpha})`;
+          if (isLight) {
+            ctx.fillStyle = `rgba(5, 150, 105, ${s.alpha * 0.32})`;
+          } else {
+            ctx.fillStyle = s.isNeon ? `rgba(0, 255, 136, ${s.alpha * 0.75})` : `rgba(255, 255, 255, ${s.alpha * 0.85})`;
+          }
           ctx.fill();
         });
         requestAnimationFrame(animateStars);
@@ -1427,8 +1529,7 @@
       navigator.clipboard.writeText("ravendiartha5@gmail.com");
       const btn = document.getElementById("copy-btn");
       btn.innerHTML = '<i class="bi bi-check2-circle"></i> Email Tersalin!';
-      btn.style.background = '#16a34a';
-      setTimeout(() => { btn.innerHTML = '<i class="bi bi-clipboard"></i> Salin Alamat Email'; btn.style.background = ''; }, 2500);
+      setTimeout(() => { btn.innerHTML = '<i class="bi bi-clipboard"></i> Salin Alamat Email'; }, 2500);
     }
 
     // 5. Interactive 3D Certificate Card Deck
@@ -1521,7 +1622,7 @@
         category: "E-Commerce & Conversion Rate Optimization (CRO)",
         title: "Deals Hub (E-Commerce Platform)",
         tags: ["E-Commerce", "CRO Funnel", "Web Development", "UI Layout"],
-        overview: "Perancangan dan pengembangan platform toko online berbasis web (Bian Shop / Deals Hub) yang difokuskan pada kemudahan navigasi katalog, penonjolan promo utama, serta alur checkout yang ringkas untuk meminimalkan keranjang ditinggalkan (cart abandonment).",
+        overview: "Perancangan dan pengembangan platform toko online berbasis web (Deals Hub) yang difokuskan pada kemudahan navigasi katalog, penonjolan promo utama, serta alur checkout yang ringkas untuk meminimalkan keranjang ditinggalkan (cart abandonment).",
         strategy: [
           "Menyusun hierarki visual hero banner & promo unggulan di area above-the-fold.",
           "Mengelompokkan kategori produk agar pelanggan menemukan barang dalam ≤ 2 klik.",
@@ -1540,11 +1641,11 @@
       easymoney: {
         category: "Mobile Application & Financial Tracking",
         title: "Easy Money App (Android)",
-        tags: ["Flutter", "Dart", "SQL Database", "RESTful API", "Fintech UI"],
+        tags: ["Flutter", "Dart", "SQL Database", "Fintech UI"],
         overview: "Aplikasi mobile manajemen keuangan pribadi berbasis Android yang membantu pengguna mencatat pemasukan, pengeluaran harian, serta memantau ringkasan saldo secara real-time dengan tampilan bersih.",
         strategy: [
           "Membangun antarmuka lintas layar yang responsif menggunakan framework Flutter & Dart.",
-          "Merancang skema database relasional SQL dan integrasi RESTful API untuk pencatatan cepat.",
+          "Merancang skema database relasional SQL untuk pencatatan cepat dan terstruktur.",
           "Menyediakan ringkasan visual arus kas agar pengguna mudah mengontrol anggaran."
         ],
         impact: "Mampu mencatat dan merekapitulasi transaksi harian secara real-time dengan alur input di bawah 10 detik.",
