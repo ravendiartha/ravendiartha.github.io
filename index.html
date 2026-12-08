@@ -362,15 +362,120 @@
     .cert-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--card-border); border: none; padding: 0; cursor: pointer; transition: all 0.3s ease; }
     .cert-dot.active { width: 26px; background: var(--primary-blue); }
 
-    /* Skills Bento */
-    .skill-bento-card { background: var(--bg-card); backdrop-filter: blur(12px); border: 1px solid var(--card-border); border-radius: 20px; padding: 26px; height: 100%; box-shadow: var(--shadow-card); transition: all 0.3s ease; }
-    .skill-bento-card:hover { transform: translateY(-5px); border-color: var(--card-border-hover); }
+    /* ==========================================================
+       SKILLS & TOOLS — DUAL MARQUEE + 3D SPOTLIGHT BENTO
+       ========================================================== */
+    @keyframes marqueeLeft {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marqueeRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+    @keyframes pulseGlowIcon {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.35); }
+      50% { box-shadow: 0 0 18px 4px rgba(59, 130, 246, 0.55); }
+    }
+
+    .tools-marquee-wrapper {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 36px;
+      padding: 10px 0;
+      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    }
+    .tools-marquee-track { display: flex; width: max-content; gap: 14px; margin-bottom: 14px; }
+    .tools-marquee-track.scroll-left { animation: marqueeLeft 28s linear infinite; }
+    .tools-marquee-track.scroll-right { animation: marqueeRight 32s linear infinite; margin-bottom: 0; }
+    .tools-marquee-wrapper:hover .tools-marquee-track { animation-play-state: paused; }
+
+    .tool-marquee-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      color: var(--text-heading);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+    .tool-marquee-chip i { font-size: 16px; color: var(--accent-sky); }
+    .tool-marquee-chip:hover {
+      transform: translateY(-3px) scale(1.05);
+      border-color: var(--primary-blue);
+      background: rgba(59, 130, 246, 0.16);
+      box-shadow: 0 10px 24px rgba(59, 130, 246, 0.3);
+    }
+
+    .skills-3d-grid { perspective: 1300px; }
+    .skill-bento-card {
+      position: relative;
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 26px;
+      height: 100%;
+      box-shadow: var(--shadow-card);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out, border-color 0.35s ease, box-shadow 0.35s ease;
+      overflow: hidden;
+    }
+    .skill-bento-card:hover { border-color: var(--card-border-hover); box-shadow: var(--shadow-card-hover); }
+    .skill-spotlight { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; z-index: 0; }
+    .skill-bento-card:hover .skill-spotlight { opacity: 1; }
+    .skill-bento-header, .skill-pill-wrap { position: relative; z-index: 1; }
+
     .skill-bento-header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-    .skill-bento-icon { width: 46px; height: 46px; border-radius: 12px; background: rgba(59, 130, 246, 0.14); color: var(--accent-sky); display: flex; align-items: center; justify-content: center; font-size: 20px; }
-    .skill-bento-header h4 { font-size: 16.5px; font-weight: 700; margin: 0; color: var(--text-heading); }
-    .skill-pill-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-    .skill-pill { background: var(--pill-bg); color: var(--pill-text); font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--pill-border); transition: all 0.2s ease; }
-    .skill-pill:hover { background: var(--primary-blue); color: #ffffff; }
+    .skill-bento-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(96, 165, 250, 0.08));
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      color: var(--accent-sky);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      animation: pulseGlowIcon 3.5s infinite ease-in-out;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .skill-bento-card:hover .skill-bento-icon { transform: rotate(-8deg) scale(1.1); background: var(--primary-blue); color: #ffffff; }
+    .skill-bento-header h4 { font-size: 16.5px; font-weight: 800; margin: 0; color: var(--text-heading); }
+
+    .skill-pill-wrap { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--pill-border);
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: default;
+    }
+    .skill-pill i { color: var(--accent-sky); transition: color 0.25s ease; }
+    .skill-pill:hover {
+      background: var(--primary-blue);
+      border-color: var(--primary-blue);
+      color: #ffffff;
+      transform: translateY(-4px) scale(1.06);
+      box-shadow: 0 8px 18px rgba(59, 130, 246, 0.38);
+    }
+    .skill-pill:hover i { color: #ffffff; }
 
     /* PORTFOLIO GRID */
     .portfolio-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; padding: 0; list-style: none; }
@@ -472,7 +577,7 @@
         <li><a href="#resume" onclick="closePillMenu()">Pendidikan &amp; Magang</a></li>
         <li><a href="#organization" onclick="closePillMenu()">Organisasi</a></li>
         <li><a href="#certificate" onclick="closePillMenu()">Sertifikasi</a></li>
-        <li><a href="#skills" onclick="closePillMenu()">Keahlian</a></li>
+        <li><a href="#skills" onclick="closePillMenu()">Keahlian &amp; Tools</a></li>
         <li><a href="#portfolio" onclick="closePillMenu()">Portofolio</a></li>
       </ul>
 
@@ -1010,23 +1115,73 @@
       </div>
     </section>
 
-    <!-- Keahlian Section -->
+    <!-- Keahlian & Tools Section -->
     <section id="skills" class="skills section light-background">
       <div class="container section-title" data-aos="fade-up">
         <h2>Keahlian &amp; Tools</h2>
-        <p>Kompetensi teknis di bidang Social Media &amp; Campaign, E-Commerce Operations, Data Analytics, dan Digital Product Development</p>
+        <p>Kompetensi teknis dan perangkat lunak di bidang Social Media &amp; Campaign, E-Commerce Operations, Data Analytics, dan Digital Product Development</p>
       </div>
 
-      <div class="container">
+      <!-- DUAL INFINITE MARQUEE TOOLS TICKER -->
+      <div class="container-fluid px-0" data-aos="fade-up" data-aos-delay="100">
+        <div class="tools-marquee-wrapper">
+          <!-- Baris 1: Bergerak ke Kiri -->
+          <div class="tools-marquee-track scroll-left">
+            <span class="tool-marquee-chip"><i class="bi bi-tiktok"></i> TikTok Ads Manager</span>
+            <span class="tool-marquee-chip"><i class="bi bi-shop"></i> Shopee Seller Center</span>
+            <span class="tool-marquee-chip"><i class="bi bi-bag-heart"></i> TikTok Seller Center</span>
+            <span class="tool-marquee-chip"><i class="bi bi-google"></i> Google Analytics (GA4)</span>
+            <span class="tool-marquee-chip"><i class="bi bi-pie-chart-fill"></i> Power BI</span>
+            <span class="tool-marquee-chip"><i class="bi bi-calculator-fill"></i> IBM SPSS Statistics</span>
+            <span class="tool-marquee-chip"><i class="bi bi-diagram-3-fill"></i> SAP ERP (Nilai A)</span>
+            <span class="tool-marquee-chip"><i class="bi bi-file-earmark-spreadsheet-fill"></i> Excel &amp; Google Sheets</span>
+            <!-- Duplikat untuk seamless loop -->
+            <span class="tool-marquee-chip"><i class="bi bi-tiktok"></i> TikTok Ads Manager</span>
+            <span class="tool-marquee-chip"><i class="bi bi-shop"></i> Shopee Seller Center</span>
+            <span class="tool-marquee-chip"><i class="bi bi-bag-heart"></i> TikTok Seller Center</span>
+            <span class="tool-marquee-chip"><i class="bi bi-google"></i> Google Analytics (GA4)</span>
+            <span class="tool-marquee-chip"><i class="bi bi-pie-chart-fill"></i> Power BI</span>
+            <span class="tool-marquee-chip"><i class="bi bi-calculator-fill"></i> IBM SPSS Statistics</span>
+            <span class="tool-marquee-chip"><i class="bi bi-diagram-3-fill"></i> SAP ERP (Nilai A)</span>
+            <span class="tool-marquee-chip"><i class="bi bi-file-earmark-spreadsheet-fill"></i> Excel &amp; Google Sheets</span>
+          </div>
+
+          <!-- Baris 2: Bergerak ke Kanan -->
+          <div class="tools-marquee-track scroll-right">
+            <span class="tool-marquee-chip"><i class="bi bi-vector-pen"></i> Figma UI/UX</span>
+            <span class="tool-marquee-chip"><i class="bi bi-palette-fill"></i> Canva &amp; Photopea</span>
+            <span class="tool-marquee-chip"><i class="bi bi-bezier2"></i> CorelDRAW X7</span>
+            <span class="tool-marquee-chip"><i class="bi bi-stars"></i> Google Flow AI</span>
+            <span class="tool-marquee-chip"><i class="bi bi-code-slash"></i> VS Code &amp; XAMPP</span>
+            <span class="tool-marquee-chip"><i class="bi bi-git"></i> Git &amp; GitHub Pages</span>
+            <span class="tool-marquee-chip"><i class="bi bi-filetype-php"></i> PHP, MySQL &amp; JS</span>
+            <span class="tool-marquee-chip"><i class="bi bi-phone-fill"></i> Flutter &amp; Dart</span>
+            <!-- Duplikat untuk seamless loop -->
+            <span class="tool-marquee-chip"><i class="bi bi-vector-pen"></i> Figma UI/UX</span>
+            <span class="tool-marquee-chip"><i class="bi bi-palette-fill"></i> Canva &amp; Photopea</span>
+            <span class="tool-marquee-chip"><i class="bi bi-bezier2"></i> CorelDRAW X7</span>
+            <span class="tool-marquee-chip"><i class="bi bi-stars"></i> Google Flow AI</span>
+            <span class="tool-marquee-chip"><i class="bi bi-code-slash"></i> VS Code &amp; XAMPP</span>
+            <span class="tool-marquee-chip"><i class="bi bi-git"></i> Git &amp; GitHub Pages</span>
+            <span class="tool-marquee-chip"><i class="bi bi-filetype-php"></i> PHP, MySQL &amp; JS</span>
+            <span class="tool-marquee-chip"><i class="bi bi-phone-fill"></i> Flutter &amp; Dart</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BENTO CARDS DENGAN 3D TILT & SPOTLIGHT -->
+      <div class="container skills-3d-grid">
         <div class="row gy-4">
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
             <div class="skill-bento-card">
+              <div class="skill-spotlight"></div>
               <div class="skill-bento-header">
                 <div class="skill-bento-icon"><i class="bi bi-bullseye"></i></div>
                 <h4>Social Media &amp; Campaign Marketing</h4>
               </div>
               <div class="skill-pill-wrap">
-                <span class="skill-pill">TikTok Ads Manager</span>
+                <span class="skill-pill"><i class="bi bi-tiktok"></i> TikTok Ads Manager</span>
+                <span class="skill-pill"><i class="bi bi-instagram"></i> Instagram &amp; TikTok Content</span>
                 <span class="skill-pill">Social Media Strategy</span>
                 <span class="skill-pill">Audience Research</span>
                 <span class="skill-pill">Creative A/B Testing</span>
@@ -1038,13 +1193,14 @@
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
             <div class="skill-bento-card">
+              <div class="skill-spotlight"></div>
               <div class="skill-bento-header">
                 <div class="skill-bento-icon"><i class="bi bi-bag-check"></i></div>
-                <h4>E-Commerce &amp; Marketplace Operations</h4>
+                <h4>E-Commerce &amp; Marketplace Tools</h4>
               </div>
               <div class="skill-pill-wrap">
-                <span class="skill-pill">Shopee Seller Center</span>
-                <span class="skill-pill">TikTok Seller Center</span>
+                <span class="skill-pill"><i class="bi bi-shop"></i> Shopee Seller Center</span>
+                <span class="skill-pill"><i class="bi bi-bag"></i> TikTok Seller Center</span>
                 <span class="skill-pill">Marketplace SEO &amp; Listing</span>
                 <span class="skill-pill">Promo &amp; Voucher Strategy</span>
                 <span class="skill-pill">Double-Date Campaign Setup</span>
@@ -1055,33 +1211,37 @@
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
             <div class="skill-bento-card">
+              <div class="skill-spotlight"></div>
               <div class="skill-bento-header">
                 <div class="skill-bento-icon"><i class="bi bi-bar-chart-line"></i></div>
-                <h4>Data Analytics &amp; Business Intelligence</h4>
+                <h4>Data Analytics &amp; Enterprise Tools</h4>
               </div>
               <div class="skill-pill-wrap">
-                <span class="skill-pill">Google Analytics (GA4)</span>
-                <span class="skill-pill">Power BI</span>
-                <span class="skill-pill">IBM SPSS Statistics</span>
-                <span class="skill-pill">R Programming</span>
-                <span class="skill-pill">Microsoft Excel &amp; Google Sheets</span>
-                <span class="skill-pill">ERP SAP (Nilai A)</span>
+                <span class="skill-pill"><i class="bi bi-google"></i> Google Analytics (GA4)</span>
+                <span class="skill-pill"><i class="bi bi-pie-chart"></i> Power BI</span>
+                <span class="skill-pill"><i class="bi bi-calculator"></i> IBM SPSS Statistics</span>
+                <span class="skill-pill"><i class="bi bi-terminal"></i> R Programming &amp; Colab</span>
+                <span class="skill-pill"><i class="bi bi-file-earmark-spreadsheet"></i> Excel &amp; Google Sheets</span>
+                <span class="skill-pill"><i class="bi bi-diagram-3"></i> SAP ERP (Nilai A) &amp; SIMA OPERASI</span>
               </div>
             </div>
           </div>
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
             <div class="skill-bento-card">
+              <div class="skill-spotlight"></div>
               <div class="skill-bento-header">
-                <div class="skill-bento-icon"><i class="bi bi-palette"></i></div>
-                <h4>Creative Design &amp; App Development</h4>
+                <div class="skill-bento-icon"><i class="bi bi-tools"></i></div>
+                <h4>Creative Design &amp; Development Tools</h4>
               </div>
               <div class="skill-pill-wrap">
-                <span class="skill-pill">Figma UI/UX Prototyping</span>
-                <span class="skill-pill">Canva, Photopea &amp; CorelDRAW X7</span>
-                <span class="skill-pill">HTML, CSS &amp; JavaScript</span>
-                <span class="skill-pill">PHP &amp; MySQL</span>
-                <span class="skill-pill">Flutter &amp; Dart</span>
+                <span class="skill-pill"><i class="bi bi-vector-pen"></i> Figma UI/UX</span>
+                <span class="skill-pill"><i class="bi bi-palette"></i> Canva &amp; Photopea</span>
+                <span class="skill-pill"><i class="bi bi-bezier2"></i> CorelDRAW X7</span>
+                <span class="skill-pill"><i class="bi bi-stars"></i> Google Flow AI</span>
+                <span class="skill-pill"><i class="bi bi-code-slash"></i> VS Code, XAMPP &amp; GitHub</span>
+                <span class="skill-pill">HTML, CSS, JS, PHP &amp; MySQL</span>
+                <span class="skill-pill"><i class="bi bi-phone"></i> Flutter &amp; Dart</span>
               </div>
             </div>
           </div>
@@ -1815,6 +1975,31 @@
         startDelay: 300,
         loop: true,
         smartBackspace: true
+      });
+    })();
+
+    // 9. Animasi 3D Tilt & Cursor Spotlight pada Kartu Keahlian & Tools
+    (function initSkills3DSpotlight() {
+      const skillCards = document.querySelectorAll('.skill-bento-card');
+      skillCards.forEach(card => {
+        const spotlight = card.querySelector('.skill-spotlight');
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -5.5;
+          const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 5.5;
+
+          card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+          if (spotlight) {
+            spotlight.style.background = `radial-gradient(circle 220px at ${x}px ${y}px, rgba(59, 130, 246, 0.22), transparent 80%)`;
+          }
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
       });
     })();
   </script>
