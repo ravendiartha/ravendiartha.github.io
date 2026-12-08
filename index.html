@@ -61,7 +61,7 @@
       --badge-front-bg: linear-gradient(160deg, #0f1d3a 0%, #091226 100%);
       --badge-back-bg: linear-gradient(160deg, #0b152c 0%, #060d1c 100%);
       --badge-border: rgba(96, 165, 250, 0.35);
-      --badge-slot-bg: #03060e;
+      --badge-slot-bg: #020617;
       --badge-pill-bg: #3b82f6;
       --badge-pill-text: #ffffff;
       --badge-year-text: #93c5fd;
@@ -102,7 +102,7 @@
       --badge-front-bg: linear-gradient(160deg, #ffffff 0%, #f1f5f9 100%);
       --badge-back-bg: linear-gradient(160deg, #f8fafc 0%, #e2e8f0 100%);
       --badge-border: rgba(37, 99, 235, 0.25);
-      --badge-slot-bg: #cbd5e1;
+      --badge-slot-bg: #0f172a;
       --badge-pill-bg: #2563eb;
       --badge-pill-text: #ffffff;
       --badge-year-text: #2563eb;
@@ -209,7 +209,6 @@
       touch-action: none;
     }
 
-    /* Canvas SVG Lanyard HD Full-Area agar tali tidak pernah terpotong/putus */
     .lanyard-svg-canvas {
       position: absolute;
       top: -180px;
@@ -225,7 +224,7 @@
     .lanyard-rig {
       position: relative;
       z-index: 4;
-      margin-top: 86px;
+      margin-top: 74px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -235,37 +234,38 @@
     }
     .lanyard-rig.is-dragging { cursor: grabbing; }
 
-    /* Pengait Logam HD (Swivel Lobster Clasp + Split Ring) menyatu dengan ujung tali */
+    /* Pengait Logam HD menyatu langsung ke ujung pita & menembus lubang slot ID card */
     .lanyard-hardware {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: -11px;
-      z-index: 5;
+      margin-bottom: -21px;
+      z-index: 6;
       pointer-events: none;
       filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
     }
     .clasp-buckle {
-      width: 30px;
-      height: 11px;
-      background: linear-gradient(180deg, #f8fafc 0%, #94a3b8 45%, #475569 100%);
-      border-radius: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.45);
+      width: 34px;
+      height: 12px;
+      background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 45%, #475569 100%);
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.45);
     }
     .clasp-swivel {
       width: 12px;
       height: 11px;
-      background: linear-gradient(90deg, #64748b, #f1f5f9, #475569);
-      border-radius: 3px;
+      background: linear-gradient(90deg, #475569, #f8fafc, #334155);
+      border-radius: 2px;
       margin-top: -1px;
     }
     .clasp-hook {
-      width: 16px;
-      height: 18px;
-      border: 3px solid #cbd5e1;
-      border-top-color: #f8fafc;
+      width: 15px;
+      height: 22px;
+      border: 3px solid #e2e8f0;
+      border-top-color: #ffffff;
       border-bottom-color: #64748b;
-      border-radius: 50%;
+      border-radius: 999px;
       margin-top: -3px;
       position: relative;
       background: transparent;
@@ -274,9 +274,9 @@
       content: "";
       position: absolute;
       right: -2px;
-      top: 4px;
+      top: 5px;
       width: 4px;
-      height: 7px;
+      height: 8px;
       background: #94a3b8;
       border-radius: 2px;
     }
@@ -295,7 +295,17 @@
     .id-back-barcode { text-align: center; padding-top: 8px; border-top: 1px dashed var(--badge-bottom-border); }
     .barcode-bars { height: 26px; width: 100%; background: repeating-linear-gradient(90deg, var(--badge-headline) 0px, var(--badge-headline) 2px, transparent 2px, transparent 5px, var(--badge-headline) 5px, var(--badge-headline) 6px, transparent 6px, transparent 9px); opacity: 0.75; margin-bottom: 4px; }
     .id-back-barcode small { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; color: var(--badge-year-text); }
-    .id-badge-slot { width: 46px; height: 7px; background: var(--badge-slot-bg); border-radius: 999px; margin: 0 auto 10px auto; border: 1px solid rgba(148, 163, 184, 0.25); }
+    .id-badge-slot {
+      width: 44px;
+      height: 8px;
+      background: var(--badge-slot-bg);
+      border-radius: 999px;
+      margin: 2px auto 10px auto;
+      border: 1.5px solid rgba(148, 163, 184, 0.4);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85);
+      position: relative;
+      z-index: 4;
+    }
     .id-badge-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .id-degree-pill { background: var(--badge-pill-bg); color: var(--badge-pill-text); font-size: 9px; font-weight: 800; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; }
     .id-year-code { font-size: 9.5px; font-weight: 700; color: var(--badge-year-text); }
@@ -382,24 +392,98 @@
     .stats .stats-item .stat-title { font-size: 15px; font-weight: 700; color: var(--text-heading); margin-bottom: 4px; }
     .stats .stats-item .stat-desc { font-size: 13.5px; color: var(--text-muted); }
 
-    /* Resume */
-    .resume .resume-title { font-size: 20px; font-weight: 800; color: var(--text-heading) !important; margin-top: 24px; margin-bottom: 16px; }
+    /* Resume (Pendidikan, Bootcamp & Pengalaman) */
+    .resume .resume-title { font-size: 20px; font-weight: 800; color: var(--text-heading) !important; margin-top: 24px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+    .resume .resume-title i { color: var(--accent-sky); font-size: 20px; }
     .resume .resume-item { background: var(--bg-card) !important; backdrop-filter: blur(12px); border: 1px solid var(--card-border); border-left: 4px solid var(--primary-blue) !important; border-radius: 16px; padding: 20px 22px !important; margin-bottom: 18px; box-shadow: var(--shadow-card); transition: all 0.3s ease; }
     .resume .resume-item::before { display: none !important; }
     .resume .resume-item:hover { transform: translateX(5px); border-color: var(--card-border-hover); }
-    .resume .resume-item h4 { color: var(--text-heading) !important; font-weight: 700; font-size: 16.5px; }
-    .resume .resume-item h5 { background: rgba(59, 130, 246, 0.14) !important; color: var(--accent-sky) !important; border-radius: 6px; font-weight: 600; font-size: 12.5px; padding: 4px 11px; display: inline-block; margin-bottom: 10px; }
-    .resume .resume-item p, .resume .resume-item ul li { color: var(--text-body) !important; font-size: 14px; line-height: 1.65; padding-bottom: 7px; }
+    .resume .resume-item h4 { color: var(--text-heading) !important; font-weight: 800; font-size: 16.5px; margin-bottom: 6px; }
+    .resume .resume-item h5 { background: rgba(59, 130, 246, 0.14) !important; color: var(--accent-sky) !important; border-radius: 6px; font-weight: 700; font-size: 12px; padding: 4px 11px; display: inline-block; margin-bottom: 10px; }
+    .resume .resume-item p, .resume .resume-item ul li { color: var(--text-body) !important; font-size: 13.8px; line-height: 1.65; padding-bottom: 6px; }
+    .bootcamp-tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .bootcamp-mini-tag { background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(96, 165, 250, 0.25); color: var(--accent-sky); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px; }
 
-    /* Organization */
-    .organization-item { background: var(--bg-card); backdrop-filter: blur(12px); border: 1px solid var(--card-border); border-radius: 18px; box-shadow: var(--shadow-card); padding: 20px; transition: all 0.3s ease; height: 100%; }
-    .organization-item:hover { transform: translateY(-6px); border-color: var(--card-border-hover); }
-    .organization-img { margin-bottom: 16px; border-radius: 12px; overflow: hidden; height: 240px; display: flex; align-items: center; justify-content: center; background: var(--bg-card-subtle); }
-    .organization-img img { width: 100%; height: 100%; object-fit: contain; }
-    .organization-content h4 { color: var(--text-heading); font-size: 17px; font-weight: 700; margin-bottom: 6px; }
-    .organization-content h5 { color: var(--accent-sky); font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
-    .organization-content .period { color: var(--text-muted); font-size: 12.5px; margin-bottom: 10px; }
-    .organization-content p:last-child { color: var(--text-body); font-size: 13.5px; line-height: 1.6; margin-bottom: 0; }
+    /* Organization (Full-Bleed Modern Photo Card) */
+    .organization-item {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .organization-item:hover {
+      transform: translateY(-7px);
+      border-color: var(--card-border-hover);
+      box-shadow: var(--shadow-card-hover);
+    }
+    .organization-img {
+      position: relative;
+      margin: 0;
+      height: 260px;
+      overflow: hidden;
+      background: var(--bg-card-subtle);
+      border-bottom: 1px solid var(--card-border);
+    }
+    .organization-img::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(5, 10, 24, 0.65) 100%);
+      pointer-events: none;
+    }
+    .organization-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .organization-item:hover .organization-img img {
+      transform: scale(1.06);
+    }
+    .organization-content {
+      padding: 24px 26px 26px 26px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .organization-content h4 {
+      color: var(--text-heading);
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .organization-content h5 {
+      color: var(--accent-sky);
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .organization-content .period {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.25);
+      color: var(--accent-sky);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .organization-content p:last-child {
+      color: var(--text-body);
+      font-size: 13.8px;
+      line-height: 1.68;
+      margin-bottom: 0;
+    }
 
     /* INTERACTIVE 3D CERTIFICATE CARD DECK */
     .cert-deck-wrapper { position: relative; max-width: 1040px; margin: 0 auto; padding: 10px 0 20px 0; user-select: none; }
@@ -735,38 +819,38 @@
 
                 <!-- Sisi Tali Kiri (Lipatan Belakang) -->
                 <path id="lanyard-path-left"
-                      d="M 248 -20 Q 262 140 280 264"
+                      d="M 248 -20 Q 262 140 280 272"
                       fill="none"
                       stroke="#1e3a8a"
                       stroke-width="26"
-                      stroke-linecap="round"
+                      stroke-linecap="butt"
                       filter="url(#lanyardDropShadow)" />
 
                 <!-- Sisi Tali Utama (Depan) -->
                 <path id="lanyard-path-main"
-                      d="M 312 -20 Q 298 140 280 264"
+                      d="M 312 -20 Q 298 140 280 272"
                       fill="none"
                       stroke="url(#lanyardFabricGrad)"
                       stroke-width="28"
-                      stroke-linecap="round"
+                      stroke-linecap="butt"
                       filter="url(#lanyardDropShadow)" />
 
                 <!-- Lapisan Tekstur Tenunan HD -->
                 <path id="lanyard-path-weave"
-                      d="M 312 -20 Q 298 140 280 264"
+                      d="M 312 -20 Q 298 140 280 272"
                       fill="none"
                       stroke="url(#nylonWeavePattern)"
                       stroke-width="28"
-                      stroke-linecap="round" />
+                      stroke-linecap="butt" />
 
                 <!-- Garis Jahitan Tepi (Stitching) -->
                 <path id="lanyard-path-stitch"
-                      d="M 312 -20 Q 298 140 280 264"
+                      d="M 312 -20 Q 298 140 280 272"
                       fill="none"
                       stroke="rgba(191, 219, 254, 0.35)"
                       stroke-width="19"
                       stroke-dasharray="3 4"
-                      stroke-linecap="round" />
+                      stroke-linecap="butt" />
               </svg>
 
               <div class="lanyard-rig" id="lanyard-rig">
@@ -968,26 +1052,86 @@
       </div>
     </section>
 
-    <!-- Pendidikan & Pengalaman Section -->
+    <!-- Pendidikan, Bootcamp & Pengalaman Section -->
     <section id="resume" class="resume section">
       <div class="container section-title" data-aos="fade-up">
         <h2>Pendidikan &amp; Pengalaman</h2>
-        <p>Riwayat pendidikan tinggi, pengalaman magang operasional, serta proyek bisnis digital dan pemasaran</p>
+        <p>Latar belakang akademik Sarjana Bisnis Digital, pelatihan intensif (Bootcamp Digital Marketing), pengalaman magang operasional, serta proyek bisnis digital</p>
       </div>
 
       <div class="container">
         <div class="row">
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">Pendidikan</h3>
+            <h3 class="resume-title"><i class="bi bi-mortarboard-fill"></i> Pendidikan Formal</h3>
             <div class="resume-item">
               <h4>Sarjana Bisnis Digital (S.Bns.)</h4>
-              <h5>2022 - 2026 (Lulus Resmi)</h5>
+              <h5>2022 – November 2026 (Lulus Resmi)</h5>
               <p><em>Universitas Logistik dan Bisnis Internasional (ULBI), Kota Bandung, Jawa Barat</em></p>
               <p><strong>IPK: 3,37 / 4,00</strong> (Predikat: Sangat Memuaskan)</p>
-              <p class="mb-0"><strong>Skripsi:</strong> Pengaruh Digital Marketing Terhadap Keputusan Penggunaan Jasa Transportasi Bus Metro Jabar Trans DAMRI Kota Bandung (Studi Kasus: Koridor IV Leuwi Panjang–Dago).</p>
+              <ul class="mb-0">
+                <li><strong>Skripsi Kuantitatif (IBM SPSS):</strong> Pengaruh Digital Marketing Terhadap Keputusan Penggunaan Jasa Transportasi Bus Metro Jabar Trans DAMRI Kota Bandung (Studi Kasus: Koridor IV Leuwi Panjang–Dago).</li>
+                <li><strong>Fokus Studi:</strong> Digital Marketing Strategy, E-Commerce Management, Conversion Rate Optimization (CRO), Business Analytics, dan Enterprise Resource Planning (SAP).</li>
+              </ul>
             </div>
 
-            <h3 class="resume-title">Pengalaman Magang</h3>
+            <h3 class="resume-title"><i class="bi bi-rocket-takeoff-fill"></i> Bootcamp &amp; Pelatihan Digital Marketing (2025–2026)</h3>
+            <div class="resume-item">
+              <h4>Bootcamp Full Stack Digital Marketing — MySkill</h4>
+              <h5>2026 • Intensive Bootcamp</h5>
+              <p><em>Pendalaman strategi end-to-end pemasaran digital berbasis data dan eksekusi kampanye</em></p>
+              <ul class="mb-2">
+                <li>Merancang strategi konten media sosial (Instagram &amp; TikTok), creative copywriting, pemetaan audience persona, serta kalender kampanye 31 hari.</li>
+                <li>Menganalisis funnel konversi, perencanaan budget iklan berbayar, serta evaluasi metrik kinerja (CTR, CPC, CPM, CVR, dan ROAS) menggunakan Google Analytics (GA4).</li>
+              </ul>
+              <div class="bootcamp-tag-row">
+                <span class="bootcamp-mini-tag">Social Media Strategy</span>
+                <span class="bootcamp-mini-tag">Campaign Funnel</span>
+                <span class="bootcamp-mini-tag">GA4 Analytics</span>
+              </div>
+            </div>
+
+            <div class="resume-item">
+              <h4>Bootcamp Digital Marketing — Karirnex</h4>
+              <h5>2026 • Career Readiness &amp; Digital Marketing</h5>
+              <p><em>Praktik langsung perencanaan kampanye digital, branding, dan optimasi konversi</em></p>
+              <ul class="mb-2">
+                <li>Menyusun strategi brand positioning, kampanye promosi digital, dan eksperimen materi kreatif (Creative A/B Testing) untuk meningkatkan engagement audiens.</li>
+                <li>Mengoptimalkan landing page dan alur perjalanan pelanggan (customer journey) dari tahap awareness hingga pembelian.</li>
+              </ul>
+              <div class="bootcamp-tag-row">
+                <span class="bootcamp-mini-tag">Brand Strategy</span>
+                <span class="bootcamp-mini-tag">Creative Copywriting</span>
+                <span class="bootcamp-mini-tag">CRO &amp; Landing Page</span>
+              </div>
+            </div>
+
+            <div class="resume-item">
+              <h4>Performance Marketing: TikTok Ads &amp; Marketplace Optimization — Bolehbelajar</h4>
+              <h5>Januari – Februari 2026 • Specialized Mini Class</h5>
+              <p><em>Spesialisasi iklan berbayar TikTok Ads Manager serta optimasi toko Shopee &amp; TikTok Shop</em></p>
+              <ul class="mb-2">
+                <li><strong>TikTok Ads Fundamental:</strong> Konfigurasi struktur kampanye (Campaign, Ad Group, Ad), targeting audiens, bidding strategy, dan pembacaan metrik ROAS.</li>
+                <li><strong>Marketplace Optimization:</strong> Optimasi SEO judul &amp; deskripsi produk, pengaturan promo voucher, dan strategi kampanye tanggal kembar (Double-Date) di Shopee &amp; TikTok Seller Center.</li>
+              </ul>
+              <div class="bootcamp-tag-row">
+                <span class="bootcamp-mini-tag">TikTok Ads Manager</span>
+                <span class="bootcamp-mini-tag">Shopee Seller Center</span>
+                <span class="bootcamp-mini-tag">TikTok Seller Center</span>
+              </div>
+            </div>
+
+            <div class="resume-item">
+              <h4>Sertifikasi Kompetensi Pendukung</h4>
+              <h5>2025 – 2026</h5>
+              <ul class="mb-0">
+                <li><strong>Sertifikat Kompetensi SAP Students:</strong> Nilai A – Enterprise System (2025)</li>
+                <li><strong>Sertifikat Bahasa Inggris (TOEFL Prediction Test):</strong> Skor Resmi 450 – Pusat Bahasa ULBI (2026)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+            <h3 class="resume-title"><i class="bi bi-briefcase-fill"></i> Pengalaman Magang</h3>
             <div class="resume-item">
               <h4>Staf Administrasi Operasional / Operations Officer (Magang)</h4>
               <h5>Juli 2024 – September 2024</h5>
@@ -999,23 +1143,7 @@
               </ul>
             </div>
 
-            <h3 class="resume-title">Pelatihan &amp; Sertifikasi (2025–2026)</h3>
-            <div class="resume-item">
-              <h4>Sertifikasi Profesi &amp; Bootcamp Digital Marketing</h4>
-              <h5>2025 - 2026</h5>
-              <ul class="mb-0">
-                <li><strong>Bootcamp Full Stack Digital Marketing:</strong> MySkill (2026)</li>
-                <li><strong>Bootcamp Digital Marketing:</strong> Karirnex (2026)</li>
-                <li><strong>Performance Marketing - TikTok Ads Fundamental:</strong> Bolehbelajar (2026)</li>
-                <li><strong>Marketplace Fundamentals &amp; Optimization:</strong> Bolehbelajar (2026)</li>
-                <li><strong>Sertifikat Kompetensi SAP Students:</strong> Nilai A – Enterprise System (2025)</li>
-                <li><strong>Sertifikat Bahasa Inggris (TOEFL Prediction Test):</strong> Skor Resmi 450 (2026)</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-            <h3 class="resume-title">Proyek Bisnis Digital &amp; Pemasaran</h3>
+            <h3 class="resume-title"><i class="bi bi-kanban-fill"></i> Proyek Bisnis Digital &amp; Pemasaran</h3>
 
             <div class="resume-item">
               <h4>Project Head &amp; Conversion Specialist</h4>
@@ -1690,7 +1818,7 @@
       if (!rig || !pathMain) return;
 
       const baseHookX = 280;
-      const baseHookY = 264;
+      const baseHookY = 272;
 
       let posX = 0, posY = 0, velX = 0, velY = 0, rotX = 0, rotY = 0, rotZ = -2, velRotY = 0, flipAngle = 0;
       let isDragging = false, hasMoved = false, pointerStartX = 0, pointerStartY = 0, initialPosX = 0, initialPosY = 0, prevClientX = 0, prevClientY = 0, idleTime = 0;
