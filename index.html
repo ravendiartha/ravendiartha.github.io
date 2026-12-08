@@ -1380,7 +1380,6 @@
       margin: 0;
     }
 
-    /* Controls Bar di Bawah Kartu */
     .cert-deck-controls {
       display: flex;
       align-items: center;
@@ -1498,92 +1497,181 @@
       color: #ffffff;
     }
 
-    /* Portfolio */
-    .portfolio-filters li {
-      border-radius: 50px !important;
-      padding: 7px 18px !important;
-      font-weight: 600 !important;
-      font-size: 13px !important;
-      color: var(--text-body) !important;
+    /* ==========================================================
+       PORTFOLIO - CLEAN 2x2 BENTO SHOWCASE
+       ========================================================== */
+    .portfolio-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 36px;
+      padding: 0;
+      list-style: none;
     }
 
-    .portfolio-filters li.filter-active, .portfolio-filters li:hover {
+    .portfolio-filters li {
+      background: var(--pill-bg) !important;
+      border: 1px solid var(--card-border) !important;
+      border-radius: 999px !important;
+      padding: 8px 18px !important;
+      font-weight: 600 !important;
+      font-size: 13px !important;
+      color: var(--text-muted) !important;
+      cursor: pointer;
+      transition: all 0.25s ease !important;
+    }
+
+    .portfolio-filters li:hover {
+      color: var(--text-heading) !important;
+      border-color: var(--card-border-hover) !important;
+    }
+
+    .portfolio-filters li.filter-active {
       background: var(--primary-blue) !important;
+      border-color: var(--primary-blue) !important;
       color: #ffffff !important;
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.3);
     }
 
     .portfolio-card {
       background: var(--bg-card);
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
       box-shadow: var(--shadow-card);
       border: 1px solid var(--card-border);
       height: 100%;
       display: flex;
       flex-direction: column;
-      transition: all 0.3s ease;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
     }
 
     .portfolio-card:hover {
       transform: translateY(-6px);
       border-color: var(--card-border-hover);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .portfolio-image {
+      position: relative;
+      background: var(--bg-card-subtle);
+      padding: 18px;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--card-border);
     }
 
     .portfolio-image img {
       width: 100%;
-      aspect-ratio: 16 / 10;
+      height: 100%;
       object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .portfolio-image.contain-mockup img {
+      object-fit: contain;
+      background: #ffffff;
+      padding: 8px;
+    }
+
+    .portfolio-card:hover .portfolio-image img {
+      transform: scale(1.035);
+    }
+
+    .portfolio-slide-badge {
+      position: absolute;
+      top: 26px;
+      right: 26px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      z-index: 2;
     }
 
     .portfolio-content {
-      padding: 20px 22px 22px 22px;
+      padding: 22px 24px 24px 24px;
       flex-grow: 1;
       display: flex;
       flex-direction: column;
     }
 
-    .portfolio-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text-heading);
+    .portfolio-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
       margin-bottom: 10px;
     }
 
+    .portfolio-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-heading);
+      margin: 0;
+      line-height: 1.35;
+    }
+
     .portfolio-tags {
-      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
     }
 
     .portfolio-tags .tag {
       display: inline-block;
-      background-color: rgba(59, 130, 246, 0.14);
+      background-color: rgba(59, 130, 246, 0.12);
       color: var(--accent-sky);
       padding: 4px 10px;
       border-radius: 6px;
       font-size: 11.5px;
-      font-weight: 600;
-      margin-right: 6px;
-      margin-bottom: 6px;
+      font-weight: 700;
     }
 
     .portfolio-description {
       font-size: 13.5px;
       color: var(--text-muted);
-      line-height: 1.6;
+      line-height: 1.65;
+      margin-bottom: 20px;
       flex-grow: 1;
+    }
+
+    .portfolio-actions {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .btn-portfolio {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       padding: 9px 18px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
       text-decoration: none;
-      border: 1.5px solid var(--card-border);
+      border: 1px solid var(--card-border);
       color: var(--text-heading);
-      background: var(--bg-card);
+      background: var(--pill-bg);
       transition: all 0.25s ease;
     }
 
@@ -1591,6 +1679,13 @@
       background: var(--primary-blue);
       border-color: var(--primary-blue);
       color: #ffffff;
+      transform: translateX(3px);
+    }
+
+    .portfolio-slide-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
     }
 
     /* Contact Cards */
@@ -2366,7 +2461,7 @@
       </div>
     </section><!-- /Skills Section -->
 
-    <!-- Portofolio Section -->
+    <!-- Portofolio Section (Clean 2x2 Bento Showcase) -->
     <section id="portfolio" class="portfolio section">
 
       <div class="container section-title" data-aos="fade-up">
@@ -2376,32 +2471,39 @@
 
       <div class="container">
 
-        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
+        <div class="isotope-layout" data-default-filter="*" data-layout="fitRows" data-sort="original-order">
 
           <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
-            <li data-filter="*" class="filter-active">All</li>
+            <li data-filter="*" class="filter-active">Semua (4)</li>
             <li data-filter=".filter-web">E-Commerce &amp; Web CRO</li>
             <li data-filter=".filter-app">Mobile App</li>
             <li data-filter=".filter-uiux">UI/UX &amp; Branding</li>
           </ul>
 
-          <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
+          <div class="row g-4 isotope-container" data-aos="fade-up" data-aos-delay="150">
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-web">
+            <!-- Proyek 1 -->
+            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
               <div class="portfolio-card">
-                <div class="portfolio-image">
+                <div class="portfolio-image contain-mockup">
+                  <span class="portfolio-slide-badge"><i class="bi bi-images"></i> 6 Tampilan</span>
                   <img src="assets/img/portfolio/bianshop-1.jpg" class="img-fluid" alt="Deals Hub E-Commerce">
                 </div>
                 <div class="portfolio-content">
-                  <h4 class="portfolio-title">Deals Hub (E-Commerce Platform)</h4>
+                  <div class="portfolio-header-row">
+                    <h4 class="portfolio-title">Deals Hub (E-Commerce Platform)</h4>
+                  </div>
                   <div class="portfolio-tags">
                     <span class="tag">E-Commerce</span>
                     <span class="tag">CRO</span>
-                    <span class="tag">Web</span>
+                    <span class="tag">Web Development</span>
                   </div>
                   <p class="portfolio-description">Platform e-commerce yang dirancang dengan struktur funnel penjualan dan tata letak katalog yang berorientasi pada konversi pengguna.</p>
                   <div class="portfolio-actions">
-                    <a href="assets/img/portfolio/bianshop-1.jpg" data-gallery="gallery-ecommerce" class="btn-portfolio glightbox"><i class="bi bi-eye"></i> Lihat Detail</a>
+                    <a href="assets/img/portfolio/bianshop-1.jpg" data-gallery="gallery-ecommerce" class="btn-portfolio glightbox">
+                      <i class="bi bi-eye"></i> Lihat Detail Proyek
+                    </a>
+                    <span class="portfolio-slide-count">Web &amp; CRO</span>
                     <a href="assets/img/portfolio/bianshop-2.jpg" data-gallery="gallery-ecommerce" class="glightbox" style="display:none;"></a>
                     <a href="assets/img/portfolio/bianshop-3.jpg" data-gallery="gallery-ecommerce" class="glightbox" style="display:none;"></a>
                     <a href="assets/img/portfolio/bianshop-4.jpg" data-gallery="gallery-ecommerce" class="glightbox" style="display:none;"></a>
@@ -2412,21 +2514,28 @@
               </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
+            <!-- Proyek 2 -->
+            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-app">
               <div class="portfolio-card">
-                <div class="portfolio-image">
+                <div class="portfolio-image contain-mockup">
+                  <span class="portfolio-slide-badge"><i class="bi bi-images"></i> 3 Tampilan</span>
                   <img src="assets/img/portfolio/app-1.jpg" class="img-fluid" alt="Easy Money App">
                 </div>
                 <div class="portfolio-content">
-                  <h4 class="portfolio-title">Easy Money App</h4>
+                  <div class="portfolio-header-row">
+                    <h4 class="portfolio-title">Easy Money App</h4>
+                  </div>
                   <div class="portfolio-tags">
                     <span class="tag">Fintech App</span>
-                    <span class="tag">Flutter</span>
-                    <span class="tag">UI/UX</span>
+                    <span class="tag">Flutter &amp; Dart</span>
+                    <span class="tag">SQL</span>
                   </div>
                   <p class="portfolio-description">Aplikasi mobile manajemen keuangan pribadi berbasis Android dengan antarmuka intuitif dan integrasi database real-time.</p>
                   <div class="portfolio-actions">
-                    <a href="assets/img/portfolio/app-1.jpg" data-gallery="portfolio-gallery-app" class="btn-portfolio glightbox"><i class="bi bi-eye"></i> Lihat Tampilan</a>
+                    <a href="assets/img/portfolio/app-1.jpg" data-gallery="portfolio-gallery-app" class="btn-portfolio glightbox">
+                      <i class="bi bi-eye"></i> Lihat Detail Proyek
+                    </a>
+                    <span class="portfolio-slide-count">Android App</span>
                     <a href="assets/img/portfolio/app-2.jpg" data-gallery="portfolio-gallery-app" class="glightbox" style="display:none;"></a>
                     <a href="assets/img/portfolio/app-3.jpg" data-gallery="portfolio-gallery-app" class="glightbox" style="display:none;"></a>
                   </div>
@@ -2434,20 +2543,28 @@
               </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-web">
+            <!-- Proyek 3 -->
+            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
               <div class="portfolio-card">
-                <div class="portfolio-image">
+                <div class="portfolio-image contain-mockup">
+                  <span class="portfolio-slide-badge"><i class="bi bi-images"></i> 3 Tampilan</span>
                   <img src="assets/img/portfolio/mobil-1.jpg" class="img-fluid" alt="Car-Rent Web Service">
                 </div>
                 <div class="portfolio-content">
-                  <h4 class="portfolio-title">Car-Rent Digital Service</h4>
+                  <div class="portfolio-header-row">
+                    <h4 class="portfolio-title">Car-Rent Digital Service</h4>
+                  </div>
                   <div class="portfolio-tags">
                     <span class="tag">Landing Page</span>
                     <span class="tag">Web Booking</span>
+                    <span class="tag">User Journey</span>
                   </div>
                   <p class="portfolio-description">Website layanan pemesanan sewa kendaraan dengan alur user journey yang ringkas untuk mempermudah konversi pemesanan pelanggan.</p>
                   <div class="portfolio-actions">
-                    <a href="assets/img/portfolio/mobil-1.jpg" data-gallery="gallery-carterulbi" class="btn-portfolio glightbox"><i class="bi bi-eye"></i> Lihat Detail</a>
+                    <a href="assets/img/portfolio/mobil-1.jpg" data-gallery="gallery-carterulbi" class="btn-portfolio glightbox">
+                      <i class="bi bi-eye"></i> Lihat Detail Proyek
+                    </a>
+                    <span class="portfolio-slide-count">Web Service</span>
                     <a href="assets/img/portfolio/mobil-2.jpg" data-gallery="gallery-carterulbi" class="glightbox" style="display:none;"></a>
                     <a href="assets/img/portfolio/mobil-3.jpg" data-gallery="gallery-carterulbi" class="glightbox" style="display:none;"></a>
                   </div>
@@ -2455,21 +2572,28 @@
               </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-uiux">
+            <!-- Proyek 4 -->
+            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-uiux">
               <div class="portfolio-card">
-                <div class="portfolio-image">
-                  <img src="assets/img/portfolio/ux-1.jpg" class="img-fluid" alt="UI/UX Scolar Ease">
+                <div class="portfolio-image contain-mockup">
+                  <span class="portfolio-slide-badge"><i class="bi bi-images"></i> 4 Tampilan</span>
+                  <img src="assets/img/portfolio/ux-1.jpg" class="img-fluid" alt="UI/UX Scholar Ease">
                 </div>
                 <div class="portfolio-content">
-                  <h4 class="portfolio-title">Scolar Ease (UI/UX Prototyping)</h4>
+                  <div class="portfolio-header-row">
+                    <h4 class="portfolio-title">Scholar Ease (UI/UX Prototyping)</h4>
+                  </div>
                   <div class="portfolio-tags">
-                    <span class="tag">UI/UX</span>
-                    <span class="tag">User Journey</span>
+                    <span class="tag">UI/UX Design</span>
+                    <span class="tag">User Research</span>
                     <span class="tag">Figma</span>
                   </div>
                   <p class="portfolio-description">Perancangan prototipe antarmuka dan pengalaman pengguna (UI/UX) aplikasi informasi beasiswa berbasis riset kebutuhan pengguna.</p>
                   <div class="portfolio-actions">
-                    <a href="assets/img/portfolio/ux-1.jpg" data-gallery="gallery-Scolar Ease" class="btn-portfolio glightbox"><i class="bi bi-eye"></i> Lihat Detail</a>
+                    <a href="assets/img/portfolio/ux-1.jpg" data-gallery="gallery-Scolar Ease" class="btn-portfolio glightbox">
+                      <i class="bi bi-eye"></i> Lihat Detail Proyek
+                    </a>
+                    <span class="portfolio-slide-count">Figma Prototype</span>
                     <a href="assets/img/portfolio/ux-2.jpg" data-gallery="gallery-Scolar Ease" class="glightbox" style="display:none;"></a>
                     <a href="assets/img/portfolio/ux-3.jpg" data-gallery="gallery-Scolar Ease" class="glightbox" style="display:none;"></a>
                     <a href="assets/img/portfolio/ux-4.jpg" data-gallery="gallery-Scolar Ease" class="glightbox" style="display:none;"></a>
@@ -2845,7 +2969,6 @@
       const total = cards.length;
       let autoTimer = null;
 
-      // Buat tombol dot indikator
       cards.forEach((_, idx) => {
         const dot = document.createElement('button');
         dot.type = 'button';
@@ -2890,7 +3013,6 @@
         updateDeck();
       }
 
-      // Klik kartu di samping untuk maju/mundur, atau buka gambar jika kartu tengah diklik
       cards.forEach((card, idx) => {
         card.addEventListener('click', (e) => {
           if (e.target.closest('.cert-zoom-pill')) return;
@@ -2902,7 +3024,6 @@
           }
         });
 
-        // Efek 3D Tilt & Kilau Cahaya pada kartu aktif saat mouse bergerak
         card.addEventListener('mousemove', (e) => {
           if (!card.classList.contains('is-center')) return;
           const rect = card.getBoundingClientRect();
@@ -2933,7 +3054,6 @@
       prevBtn.addEventListener('click', () => goToCard(activeIndex - 1));
       nextBtn.addEventListener('click', () => goToCard(activeIndex + 1));
 
-      // Swipe gesture di layar sentuh
       let touchStartX = 0;
       const stage = document.getElementById('cert-deck-stage');
       stage.addEventListener('touchstart', (e) => {
@@ -2946,7 +3066,6 @@
         }
       });
 
-      // Auto-slide halus setiap 4.2 detik, berhenti saat kursor di atas area kartu
       function startAutoPlay() {
         stopAutoPlay();
         autoTimer = setInterval(() => goToCard(activeIndex + 1), 4200);
