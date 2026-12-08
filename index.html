@@ -149,7 +149,7 @@
 
     .main { margin-left: 0 !important; width: 100% !important; position: relative; z-index: 1; }
 
-    /* SEMUA SECTION DIBUAT TRANSPARAN AGAR BINTANG & GRADASI TERLIHAT MERATA */
+    /* SEMUA SECTION TRANSPARAN AGAR BINTANG & GRADASI MENYATU */
     .section { background: transparent !important; padding: 84px 0; position: relative; z-index: 1; }
     .section.light-background { background: var(--bg-section-alt) !important; backdrop-filter: blur(2px); }
 
@@ -241,30 +241,59 @@
     .section-title h2::after { background: linear-gradient(90deg, var(--primary-blue), var(--accent-sky)); height: 4px; width: 55px; border-radius: 4px; }
     .section-title p { color: var(--text-muted) !important; font-size: 14.5px; line-height: 1.7; }
 
-    /* ABOUT SECTION */
-    @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
-    @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.55; } }
-    .about-photo-wrapper { position: relative; padding: 10px; border-radius: 26px; background: linear-gradient(145deg, rgba(59, 130, 246, 0.35), rgba(96, 165, 250, 0.06)); box-shadow: 0 22px 45px rgba(0, 0, 0, 0.35); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease; }
-    .about-photo-wrapper:hover { transform: translateY(-6px); box-shadow: 0 28px 55px rgba(59, 130, 246, 0.25); }
-    .about-photo-card { border-radius: 18px; overflow: hidden; position: relative; background: var(--bg-card-solid); }
-    .about-photo-card img { width: 100%; display: block; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-    .about-photo-wrapper:hover .about-photo-card img { transform: scale(1.04); }
-    .about-floating-chip { position: absolute; bottom: -14px; right: 16px; background: var(--bg-card-solid); border: 1px solid var(--card-border-hover); color: var(--text-heading); padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35); animation: floatSlow 3.8s ease-in-out infinite; z-index: 5; }
-    .about-floating-chip i { color: var(--accent-sky); font-size: 14px; }
-    .about-glass-panel { background: var(--bg-card); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--card-border); border-radius: 24px; padding: 32px 34px; box-shadow: var(--shadow-card); transition: border-color 0.35s ease, box-shadow 0.35s ease; }
+    /* ==========================================================
+       ABOUT SECTION — 3D INTERACTIVE PERSPECTIVE & GLASSMORPHISM
+       ========================================================== */
+    @keyframes floatBadge3D {
+      0%, 100% { transform: translate3d(0, 0px, 38px); }
+      50% { transform: translate3d(0, -8px, 38px); }
+    }
+    @keyframes floatBadgeTop3D {
+      0%, 100% { transform: translate3d(0, 0px, 32px); }
+      50% { transform: translate3d(0, 6px, 32px); }
+    }
+    @keyframes borderBeam {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      50% { transform: scale(1.35); opacity: 0.75; box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+    }
+
+    .about-3d-scene { perspective: 1400px; }
+    .about-photo-3d-card { position: relative; border-radius: 26px; padding: 12px; background: linear-gradient(145deg, rgba(59, 130, 246, 0.35), rgba(96, 165, 250, 0.08) 50%, rgba(59, 130, 246, 0.25)); border: 1px solid rgba(96, 165, 250, 0.38); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45), 0 0 35px rgba(59, 130, 246, 0.16); transform-style: preserve-3d; transition: transform 0.18s ease-out, box-shadow 0.35s ease; will-change: transform; cursor: pointer; }
+    .about-photo-3d-card:hover { box-shadow: 0 35px 75px rgba(0, 0, 0, 0.55), 0 0 45px rgba(59, 130, 246, 0.32); }
+    .about-photo-inner { border-radius: 18px; overflow: hidden; position: relative; background: var(--bg-card-solid); transform: translateZ(14px); }
+    .about-photo-inner img { width: 100%; display: block; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .about-photo-3d-card:hover .about-photo-inner img { transform: scale(1.05); }
+    .about-photo-glare { position: absolute; inset: 0; border-radius: 26px; background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.32), transparent 65%); opacity: 0; pointer-events: none; mix-blend-mode: overlay; transition: opacity 0.25s ease; z-index: 6; }
+    .about-photo-3d-card:hover .about-photo-glare { opacity: 1; }
+    .about-floating-chip-top { position: absolute; top: -14px; left: 16px; background: rgba(12, 22, 46, 0.92); backdrop-filter: blur(12px); border: 1px solid rgba(96, 165, 250, 0.45); color: #e0f2fe; padding: 7px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4); transform: translateZ(32px); animation: floatBadgeTop3D 4.2s ease-in-out infinite; z-index: 8; }
+    [data-theme="light"] .about-floating-chip-top { background: rgba(255, 255, 255, 0.95); color: #1e3a8a; }
+    .about-floating-chip-top i { color: var(--primary-blue); }
+    .about-floating-chip { position: absolute; bottom: -16px; right: 16px; background: linear-gradient(135deg, #1d4ed8, #2563eb); border: 1px solid rgba(255, 255, 255, 0.28); color: #ffffff; padding: 9px 17px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 0.02em; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 16px 32px rgba(37, 99, 235, 0.45); transform: translateZ(38px); animation: floatBadge3D 3.8s ease-in-out infinite; z-index: 8; }
+    .about-floating-chip i { color: #fde047; font-size: 14px; }
+
+    .about-glass-panel { position: relative; background: var(--bg-card); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--card-border); border-radius: 26px; padding: 34px 36px; box-shadow: var(--shadow-card); transform-style: preserve-3d; transition: transform 0.22s ease-out, border-color 0.35s ease, box-shadow 0.35s ease; overflow: hidden; }
+    .about-glass-panel::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, #3b82f6, #60a5fa, #38bdf8, transparent); background-size: 200% 200%; animation: borderBeam 5s ease infinite; }
     .about-glass-panel:hover { border-color: var(--card-border-hover); box-shadow: var(--shadow-card-hover); }
-    .about-kicker { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--accent-sky); background: rgba(59, 130, 246, 0.12); padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; }
-    .about-glass-panel h2 { color: var(--text-heading) !important; font-weight: 800; font-size: 22px; line-height: 1.35; margin-bottom: 12px; }
-    .about-lead-desc { color: var(--text-body) !important; font-size: 14px; line-height: 1.75; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--card-border); }
-    .about-info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .about-kicker { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--accent-sky); background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(96, 165, 250, 0.25); padding: 6px 14px; border-radius: 999px; margin-bottom: 14px; }
+    .about-glass-panel h2 { color: var(--text-heading) !important; font-weight: 800; font-size: clamp(20px, 2.2vw, 25px); line-height: 1.32; margin-bottom: 12px; letter-spacing: -0.01em; }
+    .about-lead-desc { color: var(--text-body) !important; font-size: 14px; line-height: 1.78; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--card-border); }
+    .about-info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; transform-style: preserve-3d; }
     @media (max-width: 576px) { .about-info-grid { grid-template-columns: 1fr; } .about-glass-panel { padding: 24px 20px; } }
-    .about-info-tile { display: flex; align-items: center; gap: 12px; background: var(--pill-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 12px 14px; transition: all 0.25s ease; }
-    .about-info-tile:hover { transform: translateY(-3px); border-color: var(--card-border-hover); background: rgba(59, 130, 246, 0.08); }
-    .about-tile-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(59, 130, 246, 0.14); color: var(--accent-sky); display: inline-flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .about-info-tile { display: flex; align-items: center; gap: 13px; background: var(--pill-bg); border: 1px solid var(--card-border); border-radius: 15px; padding: 13px 15px; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease, box-shadow 0.28s ease; position: relative; }
+    .about-info-tile:hover { transform: translate3d(0, -4px, 18px) scale(1.015); border-color: var(--card-border-hover); background: rgba(59, 130, 246, 0.11); box-shadow: 0 12px 24px rgba(37, 99, 235, 0.18); }
+    .about-tile-icon { width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(96, 165, 250, 0.08)); border: 1px solid rgba(96, 165, 250, 0.25); color: var(--accent-sky); display: inline-flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease; }
+    .about-info-tile:hover .about-tile-icon { background: var(--primary-blue); color: #ffffff; transform: rotateY(15deg) scale(1.06); }
     .about-tile-text { display: flex; flex-direction: column; min-width: 0; }
-    .about-tile-label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .about-tile-label { font-size: 10.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
     .about-tile-value { font-size: 13.5px; font-weight: 700; color: var(--text-heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .status-pulse-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; margin-right: 6px; animation: pulseDot 1.8s infinite; }
+    .about-tile-copyable { cursor: pointer; }
+    .status-tile-highlight { grid-column: 1 / -1; background: linear-gradient(90deg, rgba(34, 197, 94, 0.1), rgba(59, 130, 246, 0.08)); border-color: rgba(34, 197, 94, 0.28); }
+    .status-pulse-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #22c55e; margin-right: 7px; animation: pulseDot 1.8s infinite; }
 
     /* Stats */
     .stats .stats-item { background: var(--bg-card) !important; backdrop-filter: blur(12px); border: 1px solid var(--card-border); border-radius: 18px; padding: 24px 22px !important; box-shadow: var(--shadow-card); transition: all 0.3s ease; height: 100%; }
@@ -557,20 +586,29 @@
       </div>
     </section>
 
-    <!-- Tentang Saya Section -->
+    <!-- Tentang Saya Section (3D Interactive Tilt & Glassmorphism) -->
     <section id="about" class="about section">
       <div class="container section-title" data-aos="fade-up">
         <h2>Tentang Saya</h2>
         <p>Lulusan Sarjana Bisnis Digital (S.Bns.) dari Universitas Logistik dan Bisnis Internasional (ULBI) Bandung (IPK 3,37/4,00) dengan keahlian teknis dalam strategi kampanye media sosial, optimalisasi marketplace, perancangan funneling konversi (CRO), serta analitik pertumbuhan bisnis berbasis data kuantitatif.</p>
       </div>
 
-      <div class="container">
+      <div class="container about-3d-scene">
         <div class="row gy-5 align-items-center justify-content-center">
+          <!-- Kolom Kiri: Kartu Foto 3D Tilt -->
           <div class="col-lg-4 col-md-7" data-aos="fade-right" data-aos-delay="100">
-            <div class="about-photo-wrapper">
-              <div class="about-photo-card">
+            <div class="about-photo-3d-card" id="about-photo-3d">
+              <div class="about-photo-glare" id="about-photo-glare"></div>
+
+              <div class="about-floating-chip-top">
+                <i class="bi bi-building-check"></i>
+                <span>ULBI Bandung</span>
+              </div>
+
+              <div class="about-photo-inner">
                 <img src="assets/img/profile.jpg" class="img-fluid" alt="Ravendiartha Muchlas Aldino">
               </div>
+
               <div class="about-floating-chip">
                 <i class="bi bi-award-fill"></i>
                 <span>S.Bns. • IPK 3.37 / 4.00</span>
@@ -578,8 +616,9 @@
             </div>
           </div>
 
+          <!-- Kolom Kanan: Panel Kaca 3D -->
           <div class="col-lg-8" data-aos="fade-left" data-aos-delay="200">
-            <div class="about-glass-panel">
+            <div class="about-glass-panel" id="about-panel-3d">
               <span class="about-kicker"><i class="bi bi-stars"></i> Profil Profesional</span>
               <h2>Social Media, Campaign &amp; E-Commerce Specialist.</h2>
               <p class="about-lead-desc">
@@ -603,7 +642,7 @@
                   </div>
                 </div>
 
-                <div class="about-info-tile">
+                <div class="about-info-tile about-tile-copyable" onclick="quickCopyText('082246871839', this)" title="Klik untuk salin nomor WA">
                   <div class="about-tile-icon"><i class="bi bi-whatsapp"></i></div>
                   <div class="about-tile-text">
                     <span class="about-tile-label">Telepon / WA</span>
@@ -627,7 +666,7 @@
                   </div>
                 </div>
 
-                <div class="about-info-tile">
+                <div class="about-info-tile about-tile-copyable" onclick="quickCopyText('ravendiartha5@gmail.com', this)" title="Klik untuk salin Email">
                   <div class="about-tile-icon"><i class="bi bi-envelope"></i></div>
                   <div class="about-tile-text">
                     <span class="about-tile-label">Email</span>
@@ -635,8 +674,10 @@
                   </div>
                 </div>
 
-                <div class="about-info-tile" style="grid-column: 1 / -1;">
-                  <div class="about-tile-icon"><i class="bi bi-briefcase"></i></div>
+                <div class="about-info-tile status-tile-highlight">
+                  <div class="about-tile-icon" style="color: #22c55e; border-color: rgba(34,197,94,0.35); background: rgba(34,197,94,0.14);">
+                    <i class="bi bi-briefcase"></i>
+                  </div>
                   <div class="about-tile-text">
                     <span class="about-tile-label">Status Ketersediaan</span>
                     <span class="about-tile-value"><span class="status-pulse-dot"></span>Open to Work / Full-Time &amp; Management Trainee</span>
@@ -1295,7 +1336,7 @@
   <script src="assets/js/main.js"></script>
 
   <script>
-    // 1. Global Starfield Background Generator (Menyatu ke seluruh halaman)
+    // 1. Global Starfield Background Generator
     (function initStarfield() {
       const canvas = document.getElementById('starfield-canvas');
       if (!canvas) return;
@@ -1694,6 +1735,62 @@
       if (e.key === 'ArrowRight') stepModalImage(1);
       if (e.key === 'ArrowLeft') stepModalImage(-1);
     });
+
+    // 7. Interactive 3D Tilt & Glare untuk About Section
+    (function initAbout3DTilt() {
+      const photoCard = document.getElementById('about-photo-3d');
+      const photoGlare = document.getElementById('about-photo-glare');
+      const panelCard = document.getElementById('about-panel-3d');
+
+      if (photoCard) {
+        photoCard.addEventListener('mousemove', (e) => {
+          const rect = photoCard.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -11;
+          const rotateY = ((x - centerX) / centerX) * 11;
+
+          photoCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`;
+          if (photoGlare) {
+            photoGlare.style.background = `radial-gradient(circle at ${(x / rect.width) * 100}% ${(y / rect.height) * 100}%, rgba(255,255,255,0.38), transparent 65%)`;
+          }
+        });
+
+        photoCard.addEventListener('mouseleave', () => {
+          photoCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        });
+      }
+
+      if (panelCard) {
+        panelCard.addEventListener('mousemove', (e) => {
+          const rect = panelCard.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -3.5;
+          const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 3.5;
+          panelCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+        });
+
+        panelCard.addEventListener('mouseleave', () => {
+          panelCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      }
+    })();
+
+    function quickCopyText(text, el) {
+      navigator.clipboard.writeText(text);
+      const valSpan = el.querySelector('.about-tile-value');
+      if (!valSpan) return;
+      const original = valSpan.textContent;
+      valSpan.textContent = '✓ Tersalin ke clipboard!';
+      valSpan.style.color = '#60a5fa';
+      setTimeout(() => {
+        valSpan.textContent = original;
+        valSpan.style.color = '';
+      }, 1800);
+    }
   </script>
 
 </body>
