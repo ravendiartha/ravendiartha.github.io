@@ -2416,6 +2416,38 @@
     })();
   </script>
 
+  <style>
+    [data-aos] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  </style>
+
+  <script>
+    window.addEventListener('load', () => {
+      if (typeof AOS !== 'undefined') {
+        AOS.init({ once: true, duration: 500 });
+        AOS.refresh();
+      }
+
+      const isoContainer = document.querySelector('.isotope-container');
+      if (isoContainer && typeof Isotope !== 'undefined') {
+        const initIso = () => {
+          const iso = Isotope.data(isoContainer) || new Isotope(isoContainer, {
+            itemSelector: '.isotope-item',
+            layoutMode: 'masonry'
+          });
+          iso.layout();
+        };
+        if (typeof imagesLoaded !== 'undefined') {
+          imagesLoaded(isoContainer, initIso);
+        } else {
+          setTimeout(initIso, 300);
+        }
+      }
+    });
+  </script>
+  
 </body>
 
 </html>
