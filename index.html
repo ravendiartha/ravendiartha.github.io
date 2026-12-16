@@ -668,20 +668,313 @@
     .project-detail-box ul li { margin-bottom: 5px; }
     .project-detail-box p { padding-left: 0; }
 
-    /* Contact & Footer */
-    .contact-hub-card { background: var(--bg-card); backdrop-filter: blur(12px); border: 1px solid var(--card-border); border-radius: 20px; padding: 28px 22px; text-align: center; height: 100%; box-shadow: var(--shadow-card); transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
-    .contact-hub-card:hover { transform: translateY(-6px); border-color: var(--card-border-hover); box-shadow: var(--shadow-card-hover); }
-    .contact-hub-icon { width: 54px; height: 54px; border-radius: 14px; background: rgba(59, 130, 246, 0.14); color: var(--accent-sky); display: inline-flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 14px; }
-    .contact-hub-card h4 { font-size: 17px; font-weight: 700; color: var(--text-heading) !important; margin-bottom: 6px; }
-    .contact-hub-card p { font-size: 13.5px; color: var(--text-muted) !important; margin-bottom: 18px; }
-    .btn-contact-action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 11px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 600; text-decoration: none; background: var(--primary-blue); color: #ffffff; border: none; cursor: pointer; transition: all 0.25s ease; }
-    .btn-contact-action:hover { background: var(--primary-blue-hover); color: #ffffff; }
-    .btn-contact-action.whatsapp-btn { background: #16a34a; }
-    .btn-contact-action.whatsapp-btn:hover { background: #15803d; }
-    .footer.dark-background { background-color: rgba(3, 6, 14, 0.85) !important; backdrop-filter: blur(12px); color: #f8fafc; padding: 45px 0 28px 0; font-size: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); position: relative; z-index: 1; }
-    .footer .social-links a { font-size: 18px; display: inline-flex; align-items: center; justify-content: center; color: #f8fafc; margin: 0 8px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.15); transition: all 0.25s ease; }
-    .footer .social-links a:hover { background-color: var(--primary-blue); border-color: var(--primary-blue); }
-    .footer .sitename { color: var(--accent-sky) !important; }
+    /* ==========================================================
+       CONTACT & FOOTER — INTERAKTIF, MENYATU & FULL-WIDTH
+       ========================================================== */
+    @keyframes floatIconSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes pulseStatusRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+    }
+
+    .contact-3d-grid {
+      perspective: 1300px;
+    }
+
+    .contact-hub-card {
+      position: relative;
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 32px 24px 26px;
+      text-align: center;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .contact-hub-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--primary-blue), var(--accent-sky), transparent);
+      opacity: 0;
+      transition: opacity 0.35s ease, left 0.35s ease, right 0.35s ease;
+    }
+
+    .contact-hub-card:hover {
+      border-color: var(--card-border-hover);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .contact-hub-card:hover::before {
+      opacity: 1;
+      left: 8%;
+      right: 8%;
+    }
+
+    .contact-spotlight {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.3s ease;
+    }
+
+    .contact-card-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-hub-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      color: var(--accent-sky);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 16px;
+      animation: floatIconSoft 4s ease-in-out infinite;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .contact-hub-card:nth-child(2) .contact-hub-icon {
+      animation-delay: 0.6s;
+    }
+
+    .contact-hub-card:nth-child(3) .contact-hub-icon {
+      animation-delay: 1.2s;
+    }
+
+    .contact-hub-card:hover .contact-hub-icon {
+      animation-play-state: paused;
+      transform: translateY(-4px) scale(1.1) rotate(-4deg);
+      box-shadow: 0 12px 24px rgba(59, 130, 246, 0.25);
+    }
+
+    .contact-hub-card.wa-card:hover .contact-hub-icon {
+      box-shadow: 0 12px 24px rgba(34, 197, 94, 0.28);
+    }
+
+    .contact-hub-card h4 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-heading) !important;
+      margin-bottom: 6px;
+    }
+
+    .contact-value-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-body);
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .contact-hub-card small {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-muted) !important;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .btn-contact-action {
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      background: var(--primary-blue);
+      color: #ffffff !important;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.28);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-contact-action::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.55s ease;
+    }
+
+    .btn-contact-action:hover::after {
+      left: 140%;
+    }
+
+    .btn-contact-action:hover {
+      background: var(--primary-blue-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(59, 130, 246, 0.38);
+    }
+
+    .btn-contact-action:active {
+      transform: scale(0.97);
+    }
+
+    .btn-contact-action.whatsapp-btn {
+      background: #16a34a;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
+    }
+
+    .btn-contact-action.whatsapp-btn:hover {
+      background: #15803d;
+      box-shadow: 0 12px 26px rgba(22, 163, 74, 0.4);
+    }
+
+    /* FOOTER FULL-WIDTH MENYATU DENGAN BACKGROUND UTAMA */
+    #footer.footer {
+      margin: 0 !important;
+      margin-left: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      left: 0 !important;
+      right: 0 !important;
+      background: rgba(5, 10, 24, 0.78) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text-body) !important;
+      padding: 40px 16px 32px !important;
+      font-size: 13.5px;
+      border-top: 1px solid var(--card-border) !important;
+      position: relative;
+      z-index: 2;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    [data-theme="light"] #footer.footer {
+      background: rgba(241, 245, 249, 0.88) !important;
+    }
+
+    #footer.footer .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .footer-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-sky);
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.25);
+      margin-bottom: 16px;
+    }
+
+    .footer-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulseStatusRing 2s infinite;
+    }
+
+    #footer.footer .social-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    #footer.footer .social-links a {
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--pill-bg);
+      color: var(--text-heading) !important;
+      margin: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--card-border);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #footer.footer .social-links a:hover {
+      background-color: var(--primary-blue);
+      border-color: var(--primary-blue);
+      color: #ffffff !important;
+      transform: translateY(-4px) scale(1.08);
+      box-shadow: 0 10px 22px rgba(59, 130, 246, 0.35);
+    }
+
+    #footer.footer .copyright {
+      color: var(--text-body);
+      margin-bottom: 4px;
+    }
+
+    #footer.footer .copyright p {
+      margin: 0;
+    }
+
+    #footer.footer .sitename {
+      color: var(--accent-sky) !important;
+      font-weight: 800;
+    }
+
+    #footer.footer .credits {
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    /* TOMBOL SCROLL TOP */
+    #scroll-top.scroll-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary-blue) !important;
+      color: #ffffff !important;
+      box-shadow: 0 10px 24px rgba(59, 130, 246, 0.4);
+      z-index: 9999;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, visibility 0.28s ease, background 0.25s ease;
+    }
+
+    #scroll-top.scroll-top:hover {
+      background: var(--primary-blue-hover) !important;
+      transform: translateY(-4px) scale(1.06);
+    }
   </style>
 </head>
 <body class="index-page">
@@ -708,6 +1001,7 @@
         <li><a href="#certificate" onclick="closePillMenu()">Sertifikasi</a></li>
         <li><a href="#skills" onclick="closePillMenu()">Keahlian &amp; Tools</a></li>
         <li><a href="#portfolio" onclick="closePillMenu()">Portofolio</a></li>
+        <li><a href="#contact" onclick="closePillMenu()">Kontak</a></li>
       </ul>
 
       <span class="nav-divider d-none d-lg-inline-block"></span>
@@ -1009,7 +1303,6 @@
         </div>
       </div>
     </section>
-
     <!-- Pendidikan, Bootcamp & Pengalaman Section -->
     <section id="resume" class="resume section">
       <div class="container section-title" data-aos="fade-up">
@@ -1336,6 +1629,7 @@
         </div>
       </div>
     </section>
+
     <!-- Keahlian & Tools Section -->
     <section id="skills" class="skills section light-background">
       <div class="container section-title" data-aos="fade-up">
@@ -1703,7 +1997,6 @@
         </div>
       </div>
     </div>
-
     <!-- Hubungi Saya Section -->
     <section id="contact" class="contact section light-background">
       <div class="container section-title" data-aos="fade-up">
@@ -1711,16 +2004,20 @@
         <p>Tertarik berdiskusi mengenai peluang kerja di bidang Digital Marketing, Social Media &amp; Campaign, atau E-Commerce? Hubungi saya langsung melalui kanal berikut.</p>
       </div>
 
-      <div class="container">
+      <div class="container contact-3d-grid">
         <div class="row gy-4 justify-content-center">
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="contact-hub-card">
-              <div class="contact-hub-icon" style="background: rgba(22, 163, 74, 0.14); color: #22c55e;">
-                <i class="bi bi-whatsapp"></i>
+            <div class="contact-hub-card wa-card">
+              <div class="contact-spotlight"></div>
+              <div class="contact-card-inner">
+                <div class="contact-hub-icon" style="background: rgba(22, 163, 74, 0.14); border-color: rgba(34, 197, 94, 0.32); color: #22c55e;">
+                  <i class="bi bi-whatsapp"></i>
+                </div>
+                <h4>WhatsApp</h4>
+                <div class="contact-value-text">0822-4687-1839</div>
+                <small>Respon cepat untuk jadwal interview &amp; diskusi</small>
               </div>
-              <h4>WhatsApp</h4>
-              <p>0822-4687-1839<br><small>Respon cepat untuk jadwal interview &amp; diskusi</small></p>
-              <a href="https://wa.me/6282246871839?text=Halo%20Ravendiartha,%20saya%20tertarik%20dengan%20profil%20portofolio%20Anda." target="_blank" class="btn-contact-action whatsapp-btn">
+              <a href="https://wa.me/6282246871839?text=Halo%20Ravendiartha,%20saya%20tertarik%20dengan%20profil%20portofolio%20Anda." target="_blank" rel="noopener" class="btn-contact-action whatsapp-btn">
                 <i class="bi bi-chat-dots"></i> Chat via WhatsApp
               </a>
             </div>
@@ -1728,11 +2025,15 @@
 
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
             <div class="contact-hub-card">
-              <div class="contact-hub-icon">
-                <i class="bi bi-envelope-at"></i>
+              <div class="contact-spotlight"></div>
+              <div class="contact-card-inner">
+                <div class="contact-hub-icon">
+                  <i class="bi bi-envelope-at"></i>
+                </div>
+                <h4>Email</h4>
+                <div class="contact-value-text">ravendiartha5@gmail.com</div>
+                <small>Kirim detail lowongan atau penawaran kerja sama</small>
               </div>
-              <h4>Email</h4>
-              <p>ravendiartha5@gmail.com<br><small>Kirim detail lowongan atau penawaran kerja sama</small></p>
               <button type="button" onclick="copyEmail()" id="copy-btn" class="btn-contact-action">
                 <i class="bi bi-clipboard"></i> Salin Alamat Email
               </button>
@@ -1741,12 +2042,16 @@
 
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
             <div class="contact-hub-card">
-              <div class="contact-hub-icon">
-                <i class="bi bi-linkedin"></i>
+              <div class="contact-spotlight"></div>
+              <div class="contact-card-inner">
+                <div class="contact-hub-icon">
+                  <i class="bi bi-linkedin"></i>
+                </div>
+                <h4>LinkedIn</h4>
+                <div class="contact-value-text">linkedin.com/in/ravendiartha-aldino</div>
+                <small>Terhubung secara profesional di LinkedIn</small>
               </div>
-              <h4>LinkedIn</h4>
-              <p>linkedin.com/in/ravendiartha-aldino<br><small>Terhubung secara profesional di LinkedIn</small></p>
-              <a href="https://www.linkedin.com/in/ravendiartha-aldino/" target="_blank" class="btn-contact-action">
+              <a href="https://www.linkedin.com/in/ravendiartha-aldino/" target="_blank" rel="noopener" class="btn-contact-action">
                 <i class="bi bi-box-arrow-up-right"></i> Kunjungi LinkedIn
               </a>
             </div>
@@ -1758,22 +2063,26 @@
   </main>
 
   <footer id="footer" class="footer position-relative dark-background">
-    <div class="container">
-      <div class="social-links text-center mb-3">
-        <a href="https://www.instagram.com/ravndrtha?igsh=MWt6c2ZsdDk3b2MzZw==" class="instagram" target="_blank" title="Instagram"><i class="bi bi-instagram"></i></a>
-        <a href="https://wa.me/6282246871839" target="_blank" class="whatsapp" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-        <a href="https://www.linkedin.com/in/ravendiartha-aldino/" class="linkedin" target="_blank" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+    <div class="container text-center">
+      <div class="footer-status-pill">
+        <span class="footer-status-dot"></span>
+        <span>Open to Work • Digital Marketing &amp; E-Commerce</span>
       </div>
-      <div class="copyright text-center">
-        <p>© Copyright <strong class="px-1 sitename">Ravendiartha Muchlas Aldino, S.Bns.</strong> All Rights Reserved</p>
+      <div class="social-links">
+        <a href="https://www.instagram.com/ravndrtha?igsh=MWt6c2ZsdDk3b2MzZw==" class="instagram" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="https://wa.me/6282246871839" target="_blank" rel="noopener" class="whatsapp" title="WhatsApp" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        <a href="https://www.linkedin.com/in/ravendiartha-aldino/" class="linkedin" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
       </div>
-      <div class="credits text-center">
-        Social Media, Campaign &amp; E-Commerce Specialist | Kota Bandung, Jawa Barat
+      <div class="copyright">
+        <p>© 2026 <strong class="px-1 sitename">Ravendiartha Muchlas Aldino, S.Bns.</strong> All Rights Reserved</p>
+      </div>
+      <div class="credits">
+        Social Media, Campaign &amp; E-Commerce Specialist • Kota Bandung, Jawa Barat
       </div>
     </div>
   </footer>
 
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Kembali ke atas"><i class="bi bi-arrow-up-short"></i></a>
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
@@ -1961,6 +2270,9 @@
       const scrollTop = window.scrollY;
       let currentSection = 'hero';
       sections.forEach(sec => { if (scrollTop >= sec.offsetTop - 150) currentSection = sec.getAttribute('id'); });
+      if ((window.innerHeight + scrollTop) >= document.documentElement.scrollHeight - 40) {
+        currentSection = 'contact';
+      }
       pillLinks.forEach(link => {
         link.classList.remove('active');
         if (link.getAttribute('href') === '#' + currentSection) link.classList.add('active');
@@ -2451,11 +2763,12 @@
       });
     })();
 
-    // 9. Animasi 3D Tilt & Cursor Spotlight pada Kartu Keahlian & Tools
-    (function initSkills3DSpotlight() {
-      const skillCards = document.querySelectorAll('.skill-bento-card');
-      skillCards.forEach(card => {
-        const spotlight = card.querySelector('.skill-spotlight');
+    // 9. Animasi 3D Tilt & Cursor Spotlight pada Kartu Keahlian & Hubungi Saya
+    (function initCards3DSpotlight() {
+      const interactiveCards = document.querySelectorAll('.skill-bento-card, .contact-hub-card');
+      interactiveCards.forEach(card => {
+        const spotlight = card.querySelector('.skill-spotlight, .contact-spotlight');
+        const isWaCard = card.classList.contains('wa-card');
 
         card.addEventListener('mousemove', (e) => {
           const rect = card.getBoundingClientRect();
@@ -2464,14 +2777,18 @@
           const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -5.5;
           const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 5.5;
 
-          card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+          card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-5px)`;
           if (spotlight) {
-            spotlight.style.background = `radial-gradient(circle 220px at ${x}px ${y}px, rgba(59, 130, 246, 0.22), transparent 80%)`;
+            const glowColor = isWaCard ? 'rgba(34, 197, 94, 0.2)' : 'rgba(59, 130, 246, 0.22)';
+            spotlight.style.background = `radial-gradient(circle 220px at ${x}px ${y}px, ${glowColor}, transparent 80%)`;
           }
         });
 
         card.addEventListener('mouseleave', () => {
           card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+          if (spotlight) {
+            spotlight.style.background = 'none';
+          }
         });
       });
     })();
