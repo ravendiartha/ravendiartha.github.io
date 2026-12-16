@@ -607,9 +607,36 @@
     .skill-pill:hover { background: rgba(59, 130, 246, 0.16); border-color: var(--card-border-hover); }
 
     /* Portfolio Cards & Modal Styles */
-    .portfolio-filters { list-style: none; padding: 0; margin: 0 0 28px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    .portfolio-filters li { background: var(--bg-card); border: 1px solid var(--card-border); color: var(--text-body); font-size: 13px; font-weight: 700; padding: 8px 18px; border-radius: 999px; cursor: pointer; transition: all 0.25s ease; }
-    .portfolio-filters li:hover, .portfolio-filters li.filter-active { background: var(--primary-blue); border-color: var(--primary-blue); color: #ffffff; }
+    /* Portfolio Cards & Modal Styles */
+    .portfolio .portfolio-filters {
+      list-style: none !important;
+      padding: 0 !important;
+      margin: 0 0 32px 0 !important;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      gap: 12px !important;
+    }
+    .portfolio .portfolio-filters li {
+      background: var(--bg-card) !important;
+      border: 1px solid var(--card-border) !important;
+      color: var(--text-body) !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      line-height: 1.4 !important;
+      padding: 10px 22px !important;
+      margin: 0 !important;
+      border-radius: 999px !important;
+      cursor: pointer !important;
+      transition: all 0.25s ease !important;
+    }
+    .portfolio .portfolio-filters li:hover,
+    .portfolio .portfolio-filters li.filter-active {
+      background: var(--primary-blue) !important;
+      border-color: var(--primary-blue) !important;
+      color: #ffffff !important;
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35) !important;
+    }
     .portfolio-card { background: var(--bg-card); backdrop-filter: blur(12px); border: 1px solid var(--card-border); border-radius: 20px; overflow: hidden; height: 100%; display: flex; flex-direction: column; box-shadow: var(--shadow-card); transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
     .portfolio-card:hover { transform: translateY(-6px); border-color: var(--card-border-hover); box-shadow: var(--shadow-card-hover); }
     .portfolio-image { position: relative; height: 225px; overflow: hidden; background: var(--bg-card-subtle); cursor: pointer; }
