@@ -116,7 +116,6 @@
 
     html { scroll-behavior: smooth; }
 
-    /* LATAR BELAKANG GLOBAL UNTUK SELURUH HALAMAN */
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
       background-color: var(--bg-page) !important;
@@ -137,7 +136,6 @@
         radial-gradient(circle at 75% 85%, rgba(37, 99, 235, 0.08), transparent 52%) !important;
     }
 
-    /* CANVAS BINTANG FIXED DI BELAKANG SEMUA SECTION */
     #starfield-canvas {
       position: fixed;
       inset: 0;
@@ -149,13 +147,10 @@
 
     .main { margin-left: 0 !important; width: 100% !important; position: relative; z-index: 1; }
 
-    /* SEMUA SECTION TRANSPARAN AGAR BINTANG & GRADASI MENYATU */
     .section { background: transparent !important; padding: 84px 0; position: relative; z-index: 1; color: var(--text-body) !important; }
     .section.light-background { background: var(--bg-section-alt) !important; backdrop-filter: blur(2px); }
 
-    /* ==========================================================
-       ANIMASI SCROLL REVEAL & INTERAKSI (AMAN & HALUS)
-       ========================================================== */
+    /* ANIMASI SCROLL REVEAL */
     .reveal-anim {
       opacity: 0;
       transform: translateY(26px) scale(0.985);
@@ -220,9 +215,7 @@
     .find-me-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--pill-bg); backdrop-filter: blur(8px); border: 1px solid var(--card-border); color: var(--text-body); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; text-decoration: none; transition: all 0.25s ease; }
     .find-me-icon:hover { background: var(--primary-blue); border-color: var(--primary-blue); color: #ffffff; transform: translateY(-3px); }
 
-    /* ==========================================================
-       INTERACTIVE 3D SPRING LANYARD ID CARD (HD SVG CURVE + CLASP)
-       ========================================================== */
+    /* INTERACTIVE 3D SPRING LANYARD ID CARD */
     .lanyard-stage {
       position: relative;
       display: flex;
@@ -354,9 +347,7 @@
     .section-title h2::after { background: linear-gradient(90deg, var(--primary-blue), var(--accent-sky)); height: 4px; width: 55px; border-radius: 4px; }
     .section-title p { color: var(--text-muted) !important; font-size: 14.5px; line-height: 1.7; }
 
-    /* ==========================================================
-       ABOUT SECTION — 3D INTERACTIVE PERSPECTIVE & GLASSMORPHISM
-       ========================================================== */
+    /* ABOUT SECTION */
     @keyframes floatBadge3D {
       0%, 100% { transform: translate3d(0, 0px, 38px); }
       50% { transform: translate3d(0, -8px, 38px); }
@@ -408,9 +399,7 @@
     .status-tile-highlight { grid-column: 1 / -1; background: linear-gradient(90deg, rgba(34, 197, 94, 0.1), rgba(59, 130, 246, 0.08)); border-color: rgba(34, 197, 94, 0.28); }
     .status-pulse-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #22c55e; margin-right: 7px; animation: pulseDot 1.8s infinite; }
 
-    /* ==========================================================
-       STATS SECTION — FIX KONTRAS ANGKA & POSISI TENGAH
-       ========================================================== */
+    /* STATS SECTION */
     .stats .stats-item {
       background: var(--bg-card) !important;
       backdrop-filter: blur(12px);
@@ -467,9 +456,7 @@
       line-height: 1.5;
     }
 
-    /* ==========================================================
-       RESUME SECTION — FIX JUDUL GELAP & BULLET BAWAAN TEMPLATE
-       ========================================================== */
+    /* RESUME SECTION */
     .resume .resume-title {
       font-size: 19px !important;
       font-weight: 800 !important;
@@ -612,9 +599,9 @@
     .portfolio-filters li:hover, .portfolio-filters li.filter-active { background: var(--primary-blue); border-color: var(--primary-blue); color: #ffffff; }
     .portfolio-card { background: var(--bg-card); backdrop-filter: blur(12px); border: 1px solid var(--card-border); border-radius: 20px; overflow: hidden; height: 100%; display: flex; flex-direction: column; box-shadow: var(--shadow-card); transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
     .portfolio-card:hover { transform: translateY(-6px); border-color: var(--card-border-hover); box-shadow: var(--shadow-card-hover); }
-    .portfolio-image { position: relative; height: 225px; overflow: hidden; background: var(--bg-card-subtle); cursor: pointer; }
-    .portfolio-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
-    .portfolio-card:hover .portfolio-image img { transform: scale(1.05); }
+    .portfolio-image { position: relative; aspect-ratio: 16 / 10; min-height: 225px; overflow: hidden; background: var(--bg-card-subtle); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .portfolio-image img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.45s ease; }
+    .portfolio-card:hover .portfolio-image img { transform: scale(1.04); }
     .portfolio-slide-badge { position: absolute; top: 12px; right: 12px; background: rgba(15, 23, 42, 0.82); backdrop-filter: blur(6px); color: #f8fafc; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); z-index: 2; }
     .portfolio-content { padding: 20px 22px; display: flex; flex-direction: column; flex: 1; }
     .portfolio-title { font-size: 17px; font-weight: 800; color: var(--text-heading) !important; margin-bottom: 10px; line-height: 1.35; }
@@ -668,9 +655,7 @@
     .project-detail-box ul li { margin-bottom: 5px; }
     .project-detail-box p { padding-left: 0; }
 
-    /* ==========================================================
-       CONTACT & FOOTER — INTERAKTIF, MENYATU & FULL-WIDTH
-       ========================================================== */
+    /* CONTACT & FOOTER */
     @keyframes floatIconSoft {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-5px); }
@@ -681,9 +666,7 @@
       50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
     }
 
-    .contact-3d-grid {
-      perspective: 1300px;
-    }
+    .contact-3d-grid { perspective: 1300px; }
 
     .contact-hub-card {
       position: relative;
@@ -735,10 +718,7 @@
       transition: opacity 0.3s ease;
     }
 
-    .contact-card-inner {
-      position: relative;
-      z-index: 2;
-    }
+    .contact-card-inner { position: relative; z-index: 2; }
 
     .contact-hub-icon {
       width: 60px;
@@ -756,13 +736,8 @@
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .contact-hub-card:nth-child(2) .contact-hub-icon {
-      animation-delay: 0.6s;
-    }
-
-    .contact-hub-card:nth-child(3) .contact-hub-icon {
-      animation-delay: 1.2s;
-    }
+    .contact-hub-card:nth-child(2) .contact-hub-icon { animation-delay: 0.6s; }
+    .contact-hub-card:nth-child(3) .contact-hub-icon { animation-delay: 1.2s; }
 
     .contact-hub-card:hover .contact-hub-icon {
       animation-play-state: paused;
@@ -831,9 +806,7 @@
       transition: left 0.55s ease;
     }
 
-    .btn-contact-action:hover::after {
-      left: 140%;
-    }
+    .btn-contact-action:hover::after { left: 140%; }
 
     .btn-contact-action:hover {
       background: var(--primary-blue-hover);
@@ -841,9 +814,7 @@
       box-shadow: 0 12px 26px rgba(59, 130, 246, 0.38);
     }
 
-    .btn-contact-action:active {
-      transform: scale(0.97);
-    }
+    .btn-contact-action:active { transform: scale(0.97); }
 
     .btn-contact-action.whatsapp-btn {
       background: #16a34a;
@@ -855,7 +826,7 @@
       box-shadow: 0 12px 26px rgba(22, 163, 74, 0.4);
     }
 
-    /* FOOTER FULL-WIDTH MENYATU DENGAN BACKGROUND UTAMA */
+    /* FOOTER */
     #footer.footer {
       margin: 0 !important;
       margin-left: 0 !important;
@@ -879,10 +850,7 @@
       background: rgba(241, 245, 249, 0.88) !important;
     }
 
-    #footer.footer .container {
-      max-width: 1140px;
-      margin: 0 auto;
-    }
+    #footer.footer .container { max-width: 1140px; margin: 0 auto; }
 
     .footer-status-pill {
       display: inline-flex;
@@ -937,24 +905,10 @@
       box-shadow: 0 10px 22px rgba(59, 130, 246, 0.35);
     }
 
-    #footer.footer .copyright {
-      color: var(--text-body);
-      margin-bottom: 4px;
-    }
-
-    #footer.footer .copyright p {
-      margin: 0;
-    }
-
-    #footer.footer .sitename {
-      color: var(--accent-sky) !important;
-      font-weight: 800;
-    }
-
-    #footer.footer .credits {
-      color: var(--text-muted);
-      font-size: 12.5px;
-    }
+    #footer.footer .copyright { color: var(--text-body); margin-bottom: 4px; }
+    #footer.footer .copyright p { margin: 0; }
+    #footer.footer .sitename { color: var(--accent-sky) !important; font-weight: 800; }
+    #footer.footer .credits { color: var(--text-muted); font-size: 12.5px; }
 
     /* TOMBOL SCROLL TOP */
     #scroll-top.scroll-top {
@@ -1170,7 +1124,7 @@
       </div>
     </section>
 
-    <!-- Tentang Saya Section (3D Interactive Tilt & Glassmorphism) -->
+    <!-- Tentang Saya Section -->
     <section id="about" class="about section">
       <div class="container section-title" data-aos="fade-up">
         <h2>Tentang Saya</h2>
@@ -1303,6 +1257,7 @@
         </div>
       </div>
     </section>
+
     <!-- Pendidikan, Bootcamp & Pengalaman Section -->
     <section id="resume" class="resume section">
       <div class="container section-title" data-aos="fade-up">
@@ -1441,7 +1396,6 @@
         </div>
       </div>
     </section>
-
     <!-- Organisasi Section -->
     <section id="organization" class="organization section light-background">
       <div class="container section-title" data-aos="fade-up">
@@ -2818,7 +2772,6 @@
 
         targets.forEach(el => io.observe(el));
 
-        // Fallback agar elemen tidak pernah tertahan tersembunyi
         setTimeout(() => targets.forEach(reveal), 1500);
       } else {
         targets.forEach(reveal);
