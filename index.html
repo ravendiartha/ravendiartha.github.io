@@ -116,6 +116,12 @@
 
     html { scroll-behavior: smooth; }
 
+    /* Memastikan elemen AOS tidak pernah terjebak opacity: 0 */
+    [data-aos] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
     /* LATAR BELAKANG GLOBAL UNTUK SELURUH HALAMAN */
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
@@ -206,7 +212,7 @@
       min-height: 510px;
       perspective: 1400px;
       user-select: none;
-      touch-action: none;
+      touch-action: pan-y;
     }
 
     .lanyard-svg-canvas {
@@ -230,6 +236,7 @@
       align-items: center;
       transform-style: preserve-3d;
       cursor: grab;
+      touch-action: none;
       will-change: transform;
     }
     .lanyard-rig.is-dragging { cursor: grabbing; }
@@ -309,8 +316,8 @@
     .id-degree-pill { background: var(--badge-pill-bg); color: var(--badge-pill-text); font-size: 9px; font-weight: 800; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; }
     .id-year-code { font-size: 9.5px; font-weight: 700; color: var(--badge-year-text); }
     .id-role-headline { font-size: 22px; font-weight: 800; color: var(--badge-headline); letter-spacing: 0.02em; line-height: 1.05; margin-bottom: 9px; text-transform: uppercase; }
-    .id-photo-frame { position: relative; flex: 1; border-radius: 10px; overflow: hidden; background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 100%); margin-bottom: 10px; pointer-events: none; }
-    .id-photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; pointer-events: none; }
+    .id-photo-frame { position: relative; flex: 1; border-radius: 10px; overflow: hidden; background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%); margin-bottom: 10px; pointer-events: none; }
+    .id-photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; pointer-events: none; display: block; }
     .id-sticker-badge { position: absolute; right: 8px; bottom: 10px; background: #2563eb; color: #ffffff; font-size: 8px; font-weight: 800; padding: 4px 7px; border-radius: 6px; transform: rotate(-8deg); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.4); }
     .id-name-ribbon { background: var(--badge-ribbon-bg); border: 1px solid var(--badge-ribbon-border); color: var(--badge-ribbon-text); font-size: 9.5px; font-weight: 800; letter-spacing: 0.05em; text-align: center; padding: 5px 8px; border-radius: 4px; margin-bottom: 8px; text-transform: uppercase; }
     .id-card-bottom { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--badge-bottom-border); padding-top: 7px; }
@@ -353,7 +360,7 @@
     .about-3d-scene { perspective: 1400px; }
     .about-photo-3d-card { position: relative; border-radius: 26px; padding: 12px; background: linear-gradient(145deg, rgba(59, 130, 246, 0.35), rgba(96, 165, 250, 0.08) 50%, rgba(59, 130, 246, 0.25)); border: 1px solid rgba(96, 165, 250, 0.38); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45), 0 0 35px rgba(59, 130, 246, 0.16); transform-style: preserve-3d; transition: transform 0.18s ease-out, box-shadow 0.35s ease; will-change: transform; cursor: pointer; }
     .about-photo-3d-card:hover { box-shadow: 0 35px 75px rgba(0, 0, 0, 0.55), 0 0 45px rgba(59, 130, 246, 0.32); }
-    .about-photo-inner { border-radius: 18px; overflow: hidden; position: relative; background: var(--bg-card-solid); transform: translateZ(14px); }
+    .about-photo-inner { border-radius: 18px; overflow: hidden; position: relative; background: var(--bg-card-solid); transform: translateZ(14px); min-height: 280px; }
     .about-photo-inner img { width: 100%; display: block; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
     .about-photo-3d-card:hover .about-photo-inner img { transform: scale(1.05); }
     .about-photo-glare { position: absolute; inset: 0; border-radius: 26px; background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.32), transparent 65%); opacity: 0; pointer-events: none; mix-blend-mode: overlay; transition: opacity 0.25s ease; z-index: 6; }
@@ -464,7 +471,7 @@
     .portfolio-card { background: var(--bg-card); backdrop-filter: blur(12px); border: 1px solid var(--card-border); border-radius: 20px; overflow: hidden; height: 100%; display: flex; flex-direction: column; box-shadow: var(--shadow-card); transition: all 0.3s ease; }
     .portfolio-card:hover { transform: translateY(-6px); border-color: var(--card-border-hover); box-shadow: var(--shadow-card-hover); }
     .portfolio-image { position: relative; height: 225px; overflow: hidden; background: var(--bg-card-subtle); cursor: pointer; }
-    .portfolio-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
+    .portfolio-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; display: block; }
     .portfolio-card:hover .portfolio-image img { transform: scale(1.05); }
     .portfolio-slide-badge { position: absolute; top: 12px; right: 12px; background: rgba(15, 23, 42, 0.82); backdrop-filter: blur(6px); color: #f8fafc; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); z-index: 2; }
     .portfolio-content { padding: 20px 22px; display: flex; flex-direction: column; flex: 1; }
@@ -646,7 +653,7 @@
                     </div>
                     <div class="id-role-headline">DIGITAL<br>MARKETING</div>
                     <div class="id-photo-frame">
-                      <img src="assets/img/profile/profile-2.webp" alt="Ravendiartha Muchlas Aldino">
+                      <img src="assets/img/profile/profile-2.webp" alt="Ravendiartha Muchlas Aldino" onerror="handleProfileFallback(this)">
                       <span class="id-sticker-badge">IPK 3.37</span>
                     </div>
                     <div class="id-name-ribbon">RAVENDIRTHA MUCHLAS ALDINO</div>
@@ -698,7 +705,7 @@
                 <span>S1 Bisnis Digital • ULBI</span>
               </div>
               <div class="about-photo-inner">
-                <img src="assets/img/profile/profile-2.webp" alt="Ravendiartha Muchlas Aldino">
+                <img src="assets/img/profile/profile-2.webp" alt="Ravendiartha Muchlas Aldino" onerror="handleProfileFallback(this)">
               </div>
               <div class="about-floating-chip">
                 <i class="bi bi-award-fill"></i>
@@ -920,7 +927,7 @@
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
             <div class="organization-item">
               <div class="organization-img">
-                <img src="assets/img/organization/himabig.jpg" alt="Himpunan Mahasiswa Bisnis Digital ULBI" onerror="this.src='assets/img/portfolio/project-1.jpg'">
+                <img src="assets/img/organization/himabig.jpg" alt="Himpunan Mahasiswa Bisnis Digital ULBI" onerror="this.onerror=null; this.src='assets/portfolio/nevra-coffee/nevra-1_2.jpg';">
               </div>
               <div class="organization-content">
                 <h4>Himpunan Mahasiswa Bisnis Digital (HIMABIG) ULBI</h4>
@@ -934,7 +941,7 @@
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
             <div class="organization-item">
               <div class="organization-img">
-                <img src="assets/img/organization/rp-ulbi.jpg" alt="RP-ULBI Entrepreneurship Student Exchange" onerror="this.src='assets/img/portfolio/project-2.jpg'">
+                <img src="assets/img/organization/rp-ulbi.jpg" alt="RP-ULBI Entrepreneurship Student Exchange" onerror="this.onerror=null; this.src='assets/portfolio/social-media-marketing/socmed-1_2.jpg';">
               </div>
               <div class="organization-content">
                 <h4>RP–ULBI Entrepreneurship Student Exchange Programme</h4>
@@ -962,7 +969,7 @@
             <div class="cert-deck-card" data-cert-idx="0">
               <div class="cert-card-shimmer"></div>
               <div class="cert-deck-media">
-                <img src="assets/img/certificates/myskill-dm.jpg" alt="Sertifikat MySkill Full Stack Digital Marketing" onerror="this.src='assets/img/portfolio/project-1.jpg'">
+                <img src="assets/img/certificates/myskill-dm.jpg" alt="Sertifikat MySkill Full Stack Digital Marketing" onerror="this.onerror=null; this.src='assets/portfolio/creative-copywriting/copy-1_2.jpg';">
                 <a href="assets/img/certificates/myskill-dm.jpg" class="glightbox cert-zoom-pill" data-gallery="certGallery">
                   <i class="bi bi-arrows-fullscreen"></i> Perbesar
                 </a>
@@ -981,7 +988,7 @@
             <div class="cert-deck-card" data-cert-idx="1">
               <div class="cert-card-shimmer"></div>
               <div class="cert-deck-media">
-                <img src="assets/img/certificates/karirnex-dm.jpg" alt="Sertifikat KarirNex Digital Marketing" onerror="this.src='assets/img/portfolio/project-2.jpg'">
+                <img src="assets/img/certificates/karirnex-dm.jpg" alt="Sertifikat KarirNex Digital Marketing" onerror="this.onerror=null; this.src='assets/portfolio/social-media-marketing/socmed-1_2.jpg';">
                 <a href="assets/img/certificates/karirnex-dm.jpg" class="glightbox cert-zoom-pill" data-gallery="certGallery">
                   <i class="bi bi-arrows-fullscreen"></i> Perbesar
                 </a>
@@ -1000,7 +1007,7 @@
             <div class="cert-deck-card" data-cert-idx="2">
               <div class="cert-card-shimmer"></div>
               <div class="cert-deck-media">
-                <img src="assets/img/certificates/bolehbelajar-tiktok.jpg" alt="Sertifikat Bolehbelajar TikTok Ads" onerror="this.src='assets/img/portfolio/project-3.jpg'">
+                <img src="assets/img/certificates/bolehbelajar-tiktok.jpg" alt="Sertifikat Bolehbelajar TikTok Ads" onerror="this.onerror=null; this.src='assets/portfolio/tiktok-ads/tiktok-1_2.jpg';">
                 <a href="assets/img/certificates/bolehbelajar-tiktok.jpg" class="glightbox cert-zoom-pill" data-gallery="certGallery">
                   <i class="bi bi-arrows-fullscreen"></i> Perbesar
                 </a>
@@ -1019,7 +1026,7 @@
             <div class="cert-deck-card" data-cert-idx="3">
               <div class="cert-card-shimmer"></div>
               <div class="cert-deck-media">
-                <img src="assets/img/certificates/bolehbelajar-marketplace.jpg" alt="Sertifikat Bolehbelajar Marketplace" onerror="this.src='assets/img/portfolio/project-4.jpg'">
+                <img src="assets/img/certificates/bolehbelajar-marketplace.jpg" alt="Sertifikat Bolehbelajar Marketplace" onerror="this.onerror=null; this.src='assets/portfolio/shopee-seller/shopee-1_2.jpg';">
                 <a href="assets/img/certificates/bolehbelajar-marketplace.jpg" class="glightbox cert-zoom-pill" data-gallery="certGallery">
                   <i class="bi bi-arrows-fullscreen"></i> Perbesar
                 </a>
@@ -1038,7 +1045,7 @@
             <div class="cert-deck-card" data-cert-idx="4">
               <div class="cert-card-shimmer"></div>
               <div class="cert-deck-media">
-                <img src="assets/img/certificates/sap-cert.jpg" alt="Sertifikat SAP Grade A" onerror="this.src='assets/img/portfolio/project-5.jpg'">
+                <img src="assets/img/certificates/sap-cert.jpg" alt="Sertifikat SAP Grade A" onerror="this.onerror=null; this.src='assets/portfolio/sim-bisnis/sim-1_2.jpg';">
                 <a href="assets/img/certificates/sap-cert.jpg" class="glightbox cert-zoom-pill" data-gallery="certGallery">
                   <i class="bi bi-arrows-fullscreen"></i> Perbesar
                 </a>
@@ -1057,7 +1064,7 @@
             <div class="cert-deck-card" data-cert-idx="5">
               <div class="cert-card-shimmer"></div>
               <div class="cert-deck-media">
-                <img src="assets/img/certificates/toefl-cert.jpg" alt="Sertifikat TOEFL 450" onerror="this.src='assets/img/portfolio/project-6.jpg'">
+                <img src="assets/img/certificates/toefl-cert.jpg" alt="Sertifikat TOEFL 450" onerror="this.onerror=null; this.src='assets/portfolio/skripsi-damri/damri-1_2.jpg';">
                 <a href="assets/img/certificates/toefl-cert.jpg" class="glightbox cert-zoom-pill" data-gallery="certGallery">
                   <i class="bi bi-arrows-fullscreen"></i> Perbesar
                 </a>
@@ -1247,7 +1254,7 @@
             <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-marketing" data-project-id="creative_copywriting">
               <div class="portfolio-card">
                 <div class="portfolio-image" onclick="openProjectModal('creative_copywriting')">
-                  <img src="assets/portfolio/creative-copywriting/copy-1_2.jpg" alt="Creative Copywriting MySkill Intensive Bootcamp" loading="lazy">
+                  <img src="assets/portfolio/creative-copywriting/copy-1_2.jpg" alt="Creative Copywriting MySkill Intensive Bootcamp">
                   <span class="portfolio-slide-badge">12 Tampilan</span>
                 </div>
                 <div class="portfolio-content">
@@ -1272,7 +1279,7 @@
             <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-marketing" data-project-id="social_media_marketing">
               <div class="portfolio-card">
                 <div class="portfolio-image" onclick="openProjectModal('social_media_marketing')">
-                  <img src="assets/portfolio/social-media-marketing/socmed-1_2.jpg" alt="Social Media & Content Marketing MySkill Intensive Bootcamp" loading="lazy">
+                  <img src="assets/portfolio/social-media-marketing/socmed-1_2.jpg" alt="Social Media & Content Marketing MySkill Intensive Bootcamp">
                   <span class="portfolio-slide-badge">20 Tampilan</span>
                 </div>
                 <div class="portfolio-content">
@@ -1297,7 +1304,7 @@
             <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-ads" data-project-id="tiktok_ads_marketing">
               <div class="portfolio-card">
                 <div class="portfolio-image" onclick="openProjectModal('tiktok_ads_marketing')">
-                  <img src="assets/portfolio/tiktok-ads/tiktok-1_2.jpg" alt="TikTok Ads & Performance Marketing MySkill Intensive Bootcamp" loading="lazy">
+                  <img src="assets/portfolio/tiktok-ads/tiktok-1_2.jpg" alt="TikTok Ads & Performance Marketing MySkill Intensive Bootcamp">
                   <span class="portfolio-slide-badge">16 Tampilan</span>
                 </div>
                 <div class="portfolio-content">
@@ -1322,7 +1329,7 @@
             <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-ecommerce" data-project-id="cro_ecommerce">
               <div class="portfolio-card">
                 <div class="portfolio-image" onclick="openProjectModal('cro_ecommerce')">
-                  <img src="assets/portfolio/cro-ecommerce/cro-1_2.jpg" alt="Conversion Rate Optimization & E-Commerce MySkill Intensive Bootcamp" loading="lazy">
+                  <img src="assets/portfolio/cro-ecommerce/cro-1_2.jpg" alt="Conversion Rate Optimization & E-Commerce MySkill Intensive Bootcamp">
                   <span class="portfolio-slide-badge">13 Tampilan</span>
                 </div>
                 <div class="portfolio-content">
@@ -1347,7 +1354,7 @@
             <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-marketing" data-project-id="nevra_coffee">
               <div class="portfolio-card">
                 <div class="portfolio-image" onclick="openProjectModal('nevra_coffee')">
-                  <img src="assets/portfolio/nevra-coffee/nevra-1_2.jpg" alt="Kampanye Digital Marketing Nevra Coffee" loading="lazy">
+                  <img src="assets/portfolio/nevra-coffee/nevra-1_2.jpg" alt="Kampanye Digital Marketing Nevra Coffee">
                   <span class="portfolio-slide-badge">6 Tampilan</span>
                 </div>
                 <div class="portfolio-content">
@@ -1372,7 +1379,7 @@
             <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-ecommerce" data-project-id="shopee_seller">
               <div class="portfolio-card">
                 <div class="portfolio-image" onclick="openProjectModal('shopee_seller')">
-                  <img src="assets/portfolio/shopee-seller/shopee-1_2.jpg" alt="Optimasi Toko & Kampanye Shopee Seller Center" loading="lazy">
+                  <img src="assets/portfolio/shopee-seller/shopee-1_2.jpg" alt="Optimasi Toko & Kampanye Shopee Seller Center">
                   <span class="portfolio-slide-badge">6 Tampilan</span>
                 </div>
                 <div class="portfolio-content">
@@ -1397,7 +1404,7 @@
             <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-research" data-project-id="skripsi_damri">
               <div class="portfolio-card">
                 <div class="portfolio-image" onclick="openProjectModal('skripsi_damri')">
-                  <img src="assets/portfolio/skripsi-damri/damri-1_2.jpg" alt="Skripsi Pengaruh Digital Marketing Terhadap Keputusan Penggunaan Jasa DAMRI" loading="lazy">
+                  <img src="assets/portfolio/skripsi-damri/damri-1_2.jpg" alt="Skripsi Pengaruh Digital Marketing Terhadap Keputusan Penggunaan Jasa DAMRI">
                   <span class="portfolio-slide-badge">3 Tampilan</span>
                 </div>
                 <div class="portfolio-content">
@@ -1422,7 +1429,7 @@
             <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-research" data-project-id="sim_bisnis">
               <div class="portfolio-card">
                 <div class="portfolio-image" onclick="openProjectModal('sim_bisnis')">
-                  <img src="assets/portfolio/sim-bisnis/sim-1_2.jpg" alt="Sistem Informasi Manajemen Bisnis Web App PHP MySQL" loading="lazy">
+                  <img src="assets/portfolio/sim-bisnis/sim-1_2.jpg" alt="Sistem Informasi Manajemen Bisnis Web App PHP MySQL">
                   <span class="portfolio-slide-badge">2 Tampilan</span>
                 </div>
                 <div class="portfolio-content">
@@ -1578,6 +1585,34 @@
 
   <!-- Script Portofolio, Modal Interaktif, 3D Lanyard & Theme Switcher -->
   <script>
+    // Fallback otomatis untuk foto profil jika profile-2.webp tidak ditemukan
+    function handleProfileFallback(img) {
+      const step = Number(img.dataset.fallbackStep || 0);
+      if (step === 0) {
+        img.dataset.fallbackStep = "1";
+        img.src = "assets/img/profile/profile-1.jpg";
+      } else if (step === 1) {
+        img.dataset.fallbackStep = "2";
+        img.src = "assets/img/my-profile-img.jpg";
+      } else {
+        img.onerror = null;
+        img.src = "data:image/svg+xml;utf8," + encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1e3a8a"/>
+                <stop offset="100%" stop-color="#0f172a"/>
+              </linearGradient>
+            </defs>
+            <rect width="300" height="360" fill="url(#g)"/>
+            <circle cx="150" cy="128" r="52" fill="#60a5fa" opacity="0.85"/>
+            <path d="M68 300 C68 232, 232 232, 232 300 Z" fill="#60a5fa" opacity="0.85"/>
+            <text x="150" y="336" font-family="sans-serif" font-size="16" font-weight="bold" fill="#e2e8f0" text-anchor="middle">RAVENDIRTHA M.A.</text>
+          </svg>`
+        );
+      }
+    }
+
     const portfolioProjects = {
       creative_copywriting: {
         title: "Creative Copywriting — MySkill Intensive Bootcamp",
@@ -1899,7 +1934,7 @@
 
       thumbsContainer.innerHTML = imgs.map((src, idx) => `
         <button type="button" class="project-thumb-btn ${idx === currentImgIndex ? 'active' : ''}" onclick="selectModalImage(${idx})" aria-label="Slide ${idx + 1}">
-          <img src="${src}" alt="Thumbnail ${idx + 1}" loading="lazy">
+          <img src="${src}" alt="Thumbnail ${idx + 1}">
         </button>
       `).join('');
 
@@ -2049,17 +2084,20 @@
       });
     }, { passive: true });
 
-    // Typed.js Role Loop
+    // Typed.js Role Loop (cek agar tidak duplikat jika main.js sudah jalan)
     const typedEl = document.querySelector('.typed-role-text');
-    if (typedEl && typeof Typed !== 'undefined') {
+    if (typedEl && typeof Typed !== 'undefined' && !typedEl.dataset.typedInit) {
+      typedEl.dataset.typedInit = '1';
       const items = (typedEl.getAttribute('data-typed-items') || '').split(',').map(s => s.trim()).filter(Boolean);
       if (items.length) {
+        typedEl.textContent = '';
         new Typed('.typed-role-text', {
           strings: items,
           typeSpeed: 55,
           backSpeed: 32,
           backDelay: 1800,
-          loop: true
+          loop: true,
+          showCursor: false
         });
       }
     }
@@ -2174,7 +2212,7 @@
         if (strapBackStripe) strapBackStripe.setAttribute('d', dBack);
       }
 
-      stage.addEventListener('pointerdown', (e) => {
+      rig.addEventListener('pointerdown', (e) => {
         if (e.button !== undefined && e.button !== 0) return;
         isDragging = true;
         rig.classList.add('is-dragging');
@@ -2414,16 +2452,10 @@
         });
       });
     })();
-  </script>
 
-  <style>
-    [data-aos] {
-      opacity: 1 !important;
-      transform: none !important;
-    }
-  </style>
-
-  <script>
+    // ==========================================================
+    // AOS & ISOTOPE PORTFOLIO FILTER SAFE INIT
+    // ==========================================================
     window.addEventListener('load', () => {
       if (typeof AOS !== 'undefined') {
         AOS.init({ once: true, duration: 500 });
@@ -2431,23 +2463,35 @@
       }
 
       const isoContainer = document.querySelector('.isotope-container');
+      const filterItems = document.querySelectorAll('.portfolio-filters li');
       if (isoContainer && typeof Isotope !== 'undefined') {
-        const initIso = () => {
+        const setupIso = () => {
           const iso = Isotope.data(isoContainer) || new Isotope(isoContainer, {
             itemSelector: '.isotope-item',
             layoutMode: 'masonry'
           });
           iso.layout();
+
+          filterItems.forEach(btn => {
+            if (btn.dataset.isoBound) return;
+            btn.dataset.isoBound = '1';
+            btn.addEventListener('click', function () {
+              filterItems.forEach(el => el.classList.remove('filter-active'));
+              this.classList.add('filter-active');
+              iso.arrange({ filter: this.getAttribute('data-filter') });
+            });
+          });
         };
+
         if (typeof imagesLoaded !== 'undefined') {
-          imagesLoaded(isoContainer, initIso);
+          imagesLoaded(isoContainer, setupIso);
         } else {
-          setTimeout(initIso, 300);
+          setTimeout(setupIso, 300);
         }
       }
     });
   </script>
-  
+
 </body>
 
 </html>
